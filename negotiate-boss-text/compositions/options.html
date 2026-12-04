@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-dark, #111111);
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: #FAF9F6;
+    }
+    .op-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .op-kicker {
+      position: absolute;
+      left: 180px;
+      top: 130px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #FF5A36;
+    }
+    .op-title {
+      position: absolute;
+      left: 180px;
+      top: 184px;
+      font-size: 84px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #FAF9F6;
+    }
+    .op-rule {
+      position: absolute;
+      left: 180px;
+      top: 306px;
+      width: 1560px;
+      height: 5px;
+      background: #FAF9F6;
+      transform-origin: left center;
+    }
+    .op-binary {
+      position: absolute;
+      left: 180px;
+      top: 376px;
+      font-size: 52px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .op-binary-strike {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 7px;
+      background: #FF5A36;
+      transform-origin: left center;
+    }
+    .op-grid {
+      position: absolute;
+      left: 180px;
+      top: 500px;
+      width: 1560px;
+      height: 320px;
+      display: flex;
+      gap: 80px;
+    }
+    .op-col {
+      flex: 1;
+      border-top: 6px solid #FF5A36;
+      padding-top: 28px;
+    }
+    .op-col-b {
+      border-top-color: #60A5FA;
+    }
+    .op-tag {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 32px;
+      font-weight: 700;
+      color: #FF5A36;
+      margin-bottom: 16px;
+    }
+    .op-col-b .op-tag {
+      color: #60A5FA;
+    }
+    .op-copy {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #FAF9F6;
+    }
+    .op-foot {
+      position: absolute;
+      left: 180px;
+      top: 865px;
+      font-size: 40px;
+      font-weight: 600;
+      color: #D4D4D8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="options" data-width="1920" data-height="1080">
+    <div id="op-stage" class="clip op-stage" data-start="0" data-duration="6.8" data-beat="options">
+      <div id="op-kicker" class="op-kicker">NGUYÊN TẮC 3</div>
+      <h2 id="op-title" class="op-title">ĐƯA HAI PHƯƠNG ÁN</h2>
+      <div id="op-rule" class="op-rule"></div>
+
+      <div id="op-binary" class="op-binary">
+        Đừng hỏi: “Sếp đồng ý không?”
+        <span id="op-binary-strike" class="op-binary-strike"></span>
+      </div>
+
+      <div class="op-grid">
+        <div id="op-a" class="op-col">
+          <div class="op-tag">PHƯƠNG ÁN A</div>
+          <div class="op-copy">Thêm 1 người, giữ đúng tiến độ.</div>
+        </div>
+
+        <div id="op-b" class="op-col op-col-b">
+          <div class="op-tag">PHƯƠNG ÁN B</div>
+          <div class="op-copy">Giữ nguyên người, giảm 2 đầu việc.</div>
+        </div>
+      </div>
+
+      <p id="op-foot" class="op-foot">Thay câu hỏi Có/Không bằng quyền lựa chọn giải pháp.</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#op-kicker",
+      { opacity: 0.85, y: 6 },
+      { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" },
+      0,
+    );
+    tl.fromTo(
+      "#op-title",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" },
+      0.08,
+    );
+    tl.fromTo(
+      "#op-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.4, ease: "power3.out" },
+      0.1,
+    );
+    tl.fromTo(
+      "#op-binary",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" },
+      0.28,
+    );
+
+    tl.fromTo(
+      "#op-binary-strike",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.28, ease: "power3.out" },
+      1.85,
+    );
+    tl.fromTo(
+      "#op-binary",
+      { opacity: 1 },
+      { opacity: 0.42, duration: 0.22, ease: "power2.out", immediateRender: false },
+      1.9,
+    );
+
+    tl.fromTo(
+      "#op-a",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" },
+      2.35,
+    );
+    tl.fromTo(
+      "#op-b",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" },
+      2.75,
+    );
+    tl.fromTo(
+      "#op-foot",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" },
+      3.65,
+    );
+
+    window.__timelines["options"] = tl;
+    tl.seek(0);
+  </script>
+</template>

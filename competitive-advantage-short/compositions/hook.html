@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #FAF9F6);
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: var(--color-ink, #111111);
+    }
+    .hk-stage { position: absolute; inset: 0; }
+    .hk-kicker {
+      position: absolute;
+      left: 120px;
+      top: 296px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--color-metric, #1D4ED8);
+    }
+    .hk-title {
+      position: absolute;
+      left: 120px;
+      top: 344px;
+      width: 740px;
+      font-size: 66px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .hk-accent { color: var(--color-accent, #D9381E); }
+    .hk-rule {
+      position: absolute;
+      left: 120px;
+      top: 516px;
+      width: 740px;
+      height: 5px;
+      background: #111111;
+      transform-origin: left center;
+    }
+    .hk-claim {
+      position: absolute;
+      left: 120px;
+      top: 544px;
+      width: 740px;
+      font-size: 38px;
+      font-weight: 700;
+      color: #52525B;
+    }
+    .hk-card {
+      position: absolute;
+      left: 120px;
+      top: 644px;
+      width: 740px;
+      height: 540px;
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      box-shadow: 10px 10px 0px rgba(17, 17, 17, 0.12);
+      padding: 28px;
+    }
+    .hk-svg {
+      width: 680px;
+      height: 480px;
+      overflow: visible;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="3.2" data-beat="hook">
+      <div id="hk-kicker" class="hk-kicker">GLOBAL ECONOMICS</div>
+      <h1 id="hk-title" class="hk-title">
+        WHY COUNTRIES<br />
+        <span class="hk-accent">DON'T MAKE ALL.</span>
+      </h1>
+      <div id="hk-rule" class="hk-rule"></div>
+      <p id="hk-claim" class="hk-claim">Specialize. Trade. Both win.</p>
+
+      <div id="hk-card" class="hk-card">
+        <svg class="hk-svg" viewBox="0 0 680 480" fill="none">
+          <!-- Nation A Block -->
+          <g id="hk-nat-a">
+            <rect x="24" y="120" width="220" height="220" rx="14" fill="#FAF9F6" stroke="#111111" stroke-width="5" />
+            <text x="134" y="182" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono" font-size="28" font-weight="700">NATION A</text>
+            <rect x="64" y="214" width="140" height="72" rx="8" fill="#1D4ED8" />
+            <text x="134" y="260" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat" font-size="28" font-weight="900">FOOD</text>
+          </g>
+
+          <!-- Nation B Block -->
+          <g id="hk-nat-b">
+            <rect x="436" y="120" width="220" height="220" rx="14" fill="#FAF9F6" stroke="#111111" stroke-width="5" />
+            <text x="546" y="182" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono" font-size="28" font-weight="700">NATION B</text>
+            <rect x="476" y="214" width="140" height="72" rx="8" fill="#D9381E" />
+            <text x="546" y="260" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat" font-size="28" font-weight="900">TECH</text>
+          </g>
+
+          <!-- Two-way Trade Arrows -->
+          <path id="hk-arr-top" d="M262 190 H414 M390 168 L418 190 L390 212" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="240" stroke-dashoffset="240" />
+          <path id="hk-arr-bot" d="M418 278 H266 M290 256 L262 278 L290 300" stroke="#D9381E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="240" stroke-dashoffset="240" />
+
+          <text id="hk-badge" x="340" y="426" text-anchor="middle" fill="#111111" font-family="JetBrains Mono" font-size="30" font-weight="700">SHARED ADVANTAGE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 composed and legible
+    tl.fromTo("#hk-title", { opacity: 0.9, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
+    tl.fromTo("#hk-rule", { scaleX: 0.3 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, 0);
+    tl.fromTo("#hk-claim", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0.35);
+
+    tl.fromTo("#hk-nat-a", { opacity: 0.85, x: -18 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 0.1);
+    tl.fromTo("#hk-nat-b", { opacity: 0.85, x: 18 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 0.15);
+    tl.fromTo("#hk-arr-top", { strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 0.7);
+    tl.fromTo("#hk-arr-bot", { strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 0.9);
+    tl.fromTo("#hk-badge", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 1.35);
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

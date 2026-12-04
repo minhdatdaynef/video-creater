@@ -1,0 +1,145 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Màu nền giấy","default":"#F4EFE6"},
+    {"id":"color-ink","type":"color","label":"Mực chính","default":"#15295E"},
+    {"id":"color-muted","type":"color","label":"Mực phụ","default":"#475569"},
+    {"id":"color-accent","type":"color","label":"Màu lực tác dụng","default":"#E04826"},
+    {"id":"color-teal","type":"color","label":"Màu phản lực / kết quả","default":"#0F766E"},
+    {"id":"font-display","type":"string","label":"Font tiêu đề","default":"Montserrat"},
+    {"id":"font-mono","type":"string","label":"Font công thức","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #F4EFE6;
+        --color-ink: #15295E;
+        --color-muted: #475569;
+        --color-accent: #E04826;
+        --color-teal: #0F766E;
+        --font-display: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-display);
+        color: var(--color-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #stage-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-color: var(--color-ground);
+        background-image:
+          linear-gradient(to right, rgba(21, 41, 94, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(21, 41, 94, 0.08) 1px, transparent 1px),
+          linear-gradient(to right, rgba(21, 41, 94, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(21, 41, 94, 0.14) 1px, transparent 1px);
+        background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="stage-grid" data-layout-ignore></div>
+
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="law1"
+        data-composition-id="law1"
+        data-composition-src="compositions/law1.html"
+        data-start="3"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="law2"
+        data-composition-id="law2"
+        data-composition-src="compositions/law2.html"
+        data-start="10.5"
+        data-duration="8.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="law3"
+        data-composition-id="law3"
+        data-composition-src="compositions/law3.html"
+        data-start="19"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="outro"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-start="26.5"
+        data-duration="3.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

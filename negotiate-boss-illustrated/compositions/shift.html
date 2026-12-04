@@ -1,0 +1,215 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #FAF9F6);
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: var(--color-ink, #111111);
+    }
+    .sh-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .sh-kicker {
+      position: absolute;
+      left: 160px;
+      top: 110px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--color-accent, #D9381E);
+    }
+    .sh-title {
+      position: absolute;
+      left: 160px;
+      top: 162px;
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .sh-rule {
+      position: absolute;
+      left: 160px;
+      top: 274px;
+      width: 1600px;
+      height: 5px;
+      background: var(--color-ink, #111111);
+      transform-origin: left center;
+    }
+    .sh-old-wrap {
+      position: absolute;
+      left: 160px;
+      top: 340px;
+      display: inline-block;
+    }
+    .sh-old {
+      font-size: 46px;
+      font-weight: 700;
+      color: #52525B;
+    }
+    .sh-old-strike {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 52%;
+      height: 8px;
+      background: var(--color-accent, #D9381E);
+      transform-origin: left center;
+    }
+    .sh-arrow {
+      position: absolute;
+      left: 160px;
+      top: 446px;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--color-metric, #1D4ED8);
+    }
+    .sh-new {
+      position: absolute;
+      left: 160px;
+      top: 506px;
+      width: 920px;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+    }
+    .sh-hl {
+      position: relative;
+      display: inline-block;
+      color: var(--color-accent, #D9381E);
+      white-space: nowrap;
+    }
+    .sh-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 9px;
+      background: var(--color-accent, #D9381E);
+      transform-origin: left center;
+    }
+    .sh-note {
+      position: absolute;
+      left: 160px;
+      top: 816px;
+      width: 920px;
+      font-size: 36px;
+      font-weight: 600;
+      color: #52525B;
+    }
+    .sh-diagram {
+      position: absolute;
+      left: 1120px;
+      top: 340px;
+      width: 640px;
+      height: 540px;
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      box-shadow: 10px 10px 0px rgba(17, 17, 17, 0.12);
+      padding: 32px;
+    }
+    .sh-diag-title {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 28px;
+      font-weight: 700;
+      color: #52525B;
+      margin-bottom: 12px;
+    }
+    .sh-scale-svg {
+      width: 576px;
+      height: 410px;
+      overflow: visible;
+    }
+    .sh-scale-beam {
+      transform-origin: 288px 236px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="shift" data-width="1920" data-height="1080">
+    <div id="sh-stage" class="clip sh-stage" data-start="0" data-duration="6.4" data-beat="shift">
+      <div id="sh-kicker" class="sh-kicker">NGUYÊN TẮC 1</div>
+      <h2 id="sh-title" class="sh-title">ĐẶT LỢI ÍCH ĐỘI NGŨ LÊN TRƯỚC</h2>
+      <div id="sh-rule" class="sh-rule"></div>
+
+      <div id="sh-old-wrap" class="sh-old-wrap">
+        <span id="sh-old" class="sh-old">“Em đã làm việc rất chăm chỉ.”</span>
+        <span id="sh-old-strike" class="sh-old-strike"></span>
+      </div>
+
+      <div id="sh-arrow" class="sh-arrow">CHUYỂN TRỌNG TÂM SANG</div>
+
+      <div id="sh-new" class="sh-new">
+        “Phương án giúp<br />
+        <span class="sh-hl">
+          tiết kiệm 15% thời gian
+          <span id="sh-underline" class="sh-underline"></span>
+        </span><br />
+        cho cả nhóm.”
+      </div>
+
+      <p id="sh-note" class="sh-note">Cấp trên lắng nghe kết quả, không lắng nghe than phiền.</p>
+
+      <!-- Balance scale / Weight shift diagram -->
+      <div id="sh-diagram" class="sh-diagram">
+        <div class="sh-diag-title">TRỌNG LƯỢNG THUYẾT PHỤC</div>
+        <svg class="sh-scale-svg" viewBox="0 0 576 410" fill="none">
+          <!-- Fulcrum & base -->
+          <rect x="188" y="366" width="200" height="16" rx="4" fill="#111111" />
+          <path d="M288 236 L252 366 H324 Z" fill="#111111" />
+
+          <!-- Tilting balance beam -->
+          <g id="sh-beam" class="sh-scale-beam">
+            <line x1="114" y1="236" x2="444" y2="236" stroke="#111111" stroke-width="10" stroke-linecap="round" />
+            <circle cx="288" cy="236" r="14" fill="#FAF9F6" stroke="#111111" stroke-width="6" />
+
+            <!-- Left pan: Cá nhân -->
+            <rect x="48" y="148" width="166" height="72" rx="10" fill="#E4E4E7" stroke="#111111" stroke-width="4" />
+            <text x="131" y="194" text-anchor="middle" fill="#111111" font-family="Montserrat" font-size="28" font-weight="800">CÁ NHÂN</text>
+
+            <!-- Right pan: Đội ngũ +15% -->
+            <rect x="336" y="102" width="176" height="118" rx="12" fill="#D9381E" stroke="#111111" stroke-width="5" />
+            <text x="424" y="152" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat" font-size="28" font-weight="900">ĐỘI NGŨ</text>
+            <text x="424" y="198" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono" font-size="30" font-weight="700">+15%</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#sh-kicker", { opacity: 0.85, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
+    tl.fromTo("#sh-title", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.08);
+    tl.fromTo("#sh-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.fromTo("#sh-old-wrap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0.15);
+    tl.fromTo("#sh-diagram", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.25);
+
+    // Beam starts tilted slightly left (personal focus)
+    tl.fromTo("#sh-beam", { rotation: -8 }, { rotation: -8, duration: 0.01 }, 0);
+
+    // Strike out old framing after reading hold
+    tl.fromTo("#sh-old-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 2.3);
+    tl.fromTo("#sh-old", { opacity: 1 }, { opacity: 0.55, duration: 0.25, ease: "power2.out" }, 2.35);
+
+    // Tip the balance scale decisively toward Team Benefit
+    tl.fromTo(
+      "#sh-beam",
+      { rotation: -8 },
+      { rotation: 9, duration: 0.65, ease: "back.out(1.4)", immediateRender: false },
+      2.55,
+    );
+
+    tl.fromTo("#sh-arrow", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.22, ease: "power4.out" }, 2.6);
+    tl.fromTo("#sh-new", { opacity: 0, filter: "blur(8px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "power4.out" }, 2.75);
+    tl.fromTo("#sh-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 3.15);
+    tl.fromTo("#sh-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 3.45);
+
+    window.__timelines["shift"] = tl;
+    tl.seek(0);
+  </script>
+</template>

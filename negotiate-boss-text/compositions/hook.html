@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #FAF9F6);
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: var(--color-ink, #111111);
+    }
+    .hk-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .hk-kicker {
+      position: absolute;
+      left: 180px;
+      top: 170px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--color-metric, #1D4ED8);
+    }
+    .hk-rule {
+      position: absolute;
+      left: 180px;
+      top: 232px;
+      width: 1560px;
+      height: 6px;
+      background: var(--color-ink, #111111);
+      transform-origin: left center;
+    }
+    .hk-line1 {
+      position: absolute;
+      left: 180px;
+      top: 320px;
+      font-size: 112px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .hk-strike-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .hk-strike {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 56%;
+      height: 12px;
+      background: var(--color-accent, #D9381E);
+      transform-origin: left center;
+    }
+    .hk-line2 {
+      position: absolute;
+      left: 180px;
+      top: 520px;
+      font-size: 128px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--color-accent, #D9381E);
+    }
+    .hk-sub {
+      position: absolute;
+      left: 180px;
+      top: 740px;
+      font-size: 42px;
+      font-weight: 600;
+      color: #52525B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="3.2" data-beat="hook">
+      <div id="hk-kicker" class="hk-kicker">ĐÀM PHÁN VỚI CẤP TRÊN</div>
+      <div id="hk-rule" class="hk-rule"></div>
+
+      <h1 id="hk-line1" class="hk-line1">
+        Đừng nói:
+        <span class="hk-strike-wrap">
+          <span id="hk-bad">EM MUỐN.</span>
+          <span id="hk-strike" class="hk-strike"></span>
+        </span>
+      </h1>
+
+      <h2 id="hk-line2" class="hk-line2">HÃY ĐỀ XUẤT.</h2>
+
+      <p id="hk-sub" class="hk-sub">4 nguyên tắc thuyết phục cấp trên.</p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 already composed and readable
+    tl.fromTo(
+      "#hk-rule",
+      { scaleX: 0.2 },
+      { scaleX: 1, duration: 0.4, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#hk-line1",
+      { opacity: 0.9, y: 10 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" },
+      0,
+    );
+    tl.fromTo(
+      "#hk-strike",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.3, ease: "power3.out" },
+      0.85,
+    );
+    tl.fromTo(
+      "#hk-bad",
+      { opacity: 1 },
+      { opacity: 0.42, duration: 0.22, ease: "power2.out" },
+      0.95,
+    );
+    tl.fromTo(
+      "#hk-line2",
+      { opacity: 0, filter: "blur(8px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.32, ease: "power4.out" },
+      1.15,
+    );
+    tl.fromTo(
+      "#hk-sub",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" },
+      0.7,
+    );
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Nền sáng","default":"#FAF9F6"},
+    {"id":"color-dark","type":"color","label":"Nền tối","default":"#111111"},
+    {"id":"color-ink","type":"color","label":"Chữ chính","default":"#111111"},
+    {"id":"color-accent","type":"color","label":"Màu nhấn đỏ","default":"#D9381E"},
+    {"id":"color-metric","type":"color","label":"Màu số liệu","default":"#1D4ED8"},
+    {"id":"font-display","type":"string","label":"Font tiêu đề","default":"Montserrat"},
+    {"id":"font-mono","type":"string","label":"Font số liệu","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #FAF9F6;
+        --color-dark: #111111;
+        --color-ink: #111111;
+        --color-accent: #D9381E;
+        --color-metric: #1D4ED8;
+        --font-display: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-display);
+        color: var(--color-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #paper-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="paper-bg" data-layout-ignore></div>
+
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="shift"
+        data-composition-id="shift"
+        data-composition-src="compositions/shift.html"
+        data-start="3.2"
+        data-duration="6.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="numbers"
+        data-composition-id="numbers"
+        data-composition-src="compositions/numbers.html"
+        data-start="9.6"
+        data-duration="6.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="options"
+        data-composition-id="options"
+        data-composition-src="compositions/options.html"
+        data-start="16"
+        data-duration="6.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="close"
+        data-composition-id="close"
+        data-composition-src="compositions/close.html"
+        data-start="22.8"
+        data-duration="7.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

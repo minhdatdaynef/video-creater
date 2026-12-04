@@ -1,0 +1,345 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: var(--color-ink, #15295E);
+    }
+    .l3-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .l3-header {
+      position: absolute;
+      left: 160px;
+      top: 90px;
+      width: 1600px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .l3-badge {
+      display: inline-block;
+      background: var(--color-accent, #E04826);
+      color: #FFFDF8;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 28px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .l3-title {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .l3-formula-box {
+      background: #FFFDF8;
+      border: 4px solid var(--color-ink, #15295E);
+      border-radius: 12px;
+      padding: 18px 34px;
+      box-shadow: 7px 7px 0px rgba(21, 41, 94, 0.14);
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 52px;
+      font-weight: 700;
+    }
+    .l3-f12 { color: var(--color-accent, #E04826); }
+    .l3-f21 { color: var(--color-teal, #0F766E); }
+    .l3-caption-a,
+    .l3-caption-b {
+      position: absolute;
+      left: 160px;
+      top: 282px;
+      width: 1380px;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .l3-caption-a { color: var(--color-muted, #475569); }
+    .l3-caption-b { color: var(--color-ink, #15295E); }
+    .l3-arena {
+      position: absolute;
+      left: 160px;
+      top: 430px;
+      width: 1600px;
+      height: 460px;
+    }
+    .l3-bench {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 340px;
+      height: 10px;
+      background: var(--color-ink, #15295E);
+    }
+    .l3-wall {
+      position: absolute;
+      left: 1380px;
+      top: 136px;
+      width: 140px;
+      height: 204px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #15295E,
+        #15295E 12px,
+        #2B468B 12px,
+        #2B468B 24px
+      );
+      border: 5px solid var(--color-ink, #15295E);
+      border-radius: 6px;
+    }
+    .l3-wall-label {
+      position: absolute;
+      left: 1398px;
+      top: 360px;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .l3-spring {
+      position: absolute;
+      left: 1290px;
+      top: 204px;
+      width: 90px;
+      height: 70px;
+      transform-origin: right center;
+    }
+    .l3-block {
+      position: absolute;
+      left: 110px;
+      top: 158px;
+      width: 180px;
+      height: 180px;
+      background: #FFFDF8;
+      border: 5px solid var(--color-ink, #15295E);
+      border-radius: 10px;
+      box-shadow: 8px 8px 0px rgba(21, 41, 94, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .l3-block-mass {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 46px;
+      font-weight: 700;
+    }
+    .l3-block-tag {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-ink, #15295E);
+    }
+    .l3-vec-right {
+      position: absolute;
+      left: 1330px;
+      top: 34px;
+      width: 270px;
+      transform-origin: left center;
+    }
+    .l3-vec-left {
+      position: absolute;
+      left: 980px;
+      top: 34px;
+      width: 270px;
+      transform-origin: right center;
+      text-align: right;
+    }
+    .l3-vec-label-r {
+      display: inline-block;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-accent, #E04826);
+      background: #FFFDF8;
+      border: 2px solid var(--color-accent, #E04826);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .l3-vec-label-l {
+      display: inline-block;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-teal, #0F766E);
+      background: #FFFDF8;
+      border: 2px solid var(--color-teal, #0F766E);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .l3-impact-arc {
+      position: absolute;
+      left: 1246px;
+      top: 130px;
+      width: 90px;
+      height: 180px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="law3" data-width="1920" data-height="1080">
+    <div id="l3-stage" class="clip l3-stage" data-start="0" data-duration="7.5" data-beat="law3">
+      <div id="l3-header" class="l3-header">
+        <div>
+          <div class="l3-badge">ĐỊNH LUẬT III</div>
+          <h2 class="l3-title">TÁC DỤNG & PHẢN LỰC</h2>
+        </div>
+        <div class="l3-formula-box">
+          <span class="l3-f12">F₁₂</span> = <span class="l3-f21">-F₂₁</span>
+        </div>
+      </div>
+
+      <p id="l3-cap-a" class="l3-caption-a">
+        Khối A đẩy vào tường B lực F₁₂...
+      </p>
+      <p id="l3-cap-b" class="l3-caption-b">
+        ...tường B đáp trả phản lực F₂₁ bằng nhau, ngược chiều.
+      </p>
+
+      <div class="l3-arena">
+        <div class="l3-wall"></div>
+        <div class="l3-wall-label">TƯỜNG B</div>
+
+        <svg id="l3-spring" class="l3-spring" viewBox="0 0 90 70" fill="none">
+          <path
+            d="M4 35 L16 10 L30 60 L44 10 L58 60 L72 10 L86 35"
+            stroke="#15295E"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="4" y1="6" x2="4" y2="64" stroke="#15295E" stroke-width="6" stroke-linecap="round" />
+        </svg>
+
+        <svg id="l3-impact-arc" class="l3-impact-arc" viewBox="0 0 90 180" fill="none">
+          <path d="M45 20 L25 5 M45 90 L10 90 M45 160 L25 175" stroke="#E04826" stroke-width="6" stroke-linecap="round" />
+        </svg>
+
+        <div id="l3-vec-right" class="l3-vec-right">
+          <div class="l3-vec-label-r">F₁₂ = +30 N</div>
+          <svg width="260" height="44" viewBox="0 0 260 44" fill="none">
+            <path d="M4 22 H244 M218 6 L250 22 L218 38" stroke="#E04826" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="l3-vec-left" class="l3-vec-left">
+          <div class="l3-vec-label-l">F₂₁ = -30 N</div>
+          <svg width="260" height="44" viewBox="0 0 260 44" fill="none">
+            <path d="M256 22 H16 M42 6 L10 22 L42 38" stroke="#0F766E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="l3-block" class="l3-block">
+          <div class="l3-block-mass">2 kg</div>
+          <div class="l3-block-tag">KHỐI A</div>
+        </div>
+
+        <div class="l3-bench"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#l3-header",
+      { opacity: 0, y: -16 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+      0,
+    );
+    tl.fromTo(
+      "#l3-cap-a",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" },
+      0.1,
+    );
+
+    // Block travels right into spring bumper
+    tl.fromTo(
+      "#l3-block",
+      { x: 0 },
+      { x: 1000, duration: 2.0, ease: "power1.in" },
+      0.45,
+    );
+
+    // Spring compression at contact (2.45s -> 2.70s)
+    tl.fromTo(
+      "#l3-spring",
+      { scaleX: 1 },
+      { scaleX: 0.45, duration: 0.25, ease: "power2.out" },
+      2.45,
+    );
+    tl.fromTo(
+      "#l3-block",
+      { x: 1000 },
+      { x: 1048, duration: 0.25, ease: "power2.out", immediateRender: false },
+      2.45,
+    );
+
+    // Impact sparks pop once
+    tl.fromTo(
+      "#l3-impact-arc",
+      { opacity: 0, scale: 0.7 },
+      { opacity: 1, scale: 1.05, duration: 0.16, ease: "power4.out" },
+      2.45,
+    );
+    tl.fromTo(
+      "#l3-impact-arc",
+      { opacity: 1, scale: 1.05 },
+      { opacity: 0, scale: 1.25, duration: 0.28, ease: "power2.out", immediateRender: false },
+      2.65,
+    );
+
+    // Equal and opposite force vectors erupt simultaneously
+    tl.fromTo(
+      "#l3-vec-right",
+      { opacity: 0, scaleX: 0 },
+      { opacity: 1, scaleX: 1, duration: 0.3, ease: "back.out(1.4)" },
+      2.48,
+    );
+    tl.fromTo(
+      "#l3-vec-left",
+      { opacity: 0, scaleX: 0 },
+      { opacity: 1, scaleX: 1, duration: 0.3, ease: "back.out(1.4)" },
+      2.48,
+    );
+
+    // Spring rebounds and block bounces back left
+    tl.fromTo(
+      "#l3-spring",
+      { scaleX: 0.45 },
+      { scaleX: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false },
+      2.7,
+    );
+    tl.fromTo(
+      "#l3-block",
+      { x: 1048 },
+      { x: 220, duration: 2.6, ease: "power2.out", immediateRender: false },
+      2.7,
+    );
+
+    // Caption transition after 3.1s hold
+    tl.fromTo(
+      "#l3-cap-a",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false },
+      3.25,
+    );
+    tl.fromTo(
+      "#l3-cap-b",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.45,
+    );
+
+    window.__timelines["law3"] = tl;
+    tl.seek(0);
+  </script>
+</template>
