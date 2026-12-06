@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display,"Montserrat",sans-serif); color: var(--color-ink,#111); }
+    .hk-stage { position: absolute; inset: 0; }
+    .hk-head { position: absolute; left: 120px; top: 300px; width: 760px; }
+    .hk-kicker { font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-hot,#D9381E); margin-bottom: 20px; }
+    .hk-title { font-size: 76px; font-weight: 900; line-height: 1.08; letter-spacing: -.035em; }
+    .hk-title .good { color: var(--color-cool,#0F766E); }
+    .hk-title .bad { color: var(--color-hot,#D9381E); }
+    .hk-col { position: absolute; width: 300px; text-align: center; }
+    .hk-cookie { width: 180px; height: 180px; margin: 0 auto; overflow: visible; }
+    .hk-rate { font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 56px; font-weight: 700; margin-top: 10px; }
+    .hk-lab { font-size: 32px; font-weight: 700; margin-top: 2px; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="4" data-beat="hook">
+      <div class="hk-head">
+        <div id="hk-kicker" class="hk-kicker">The science of craving</div>
+        <h1 id="hk-title" class="hk-title">BITE 1: <span class="good">AMAZING</span>.<br />BITE 10: <span class="bad">BORING</span>.<br />WHY?</h1>
+      </div>
+
+      <div id="hk-col1" class="hk-col" style="left: 160px; top: 920px;">
+        <svg class="hk-cookie" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="86" r="62" fill="#0F766E" stroke="#111" stroke-width="5" />
+          <circle cx="142" cy="46" r="26" fill="#FAF9F6" stroke="#111" stroke-width="5" />
+          <circle cx="72" cy="74" r="7" fill="#111" /><circle cx="100" cy="104" r="7" fill="#111" /><circle cx="64" cy="108" r="7" fill="#111" />
+        </svg>
+        <div class="hk-rate" style="color:#0F766E;">5★</div>
+        <div class="hk-lab" style="color:#0F766E;">BITE 1</div>
+      </div>
+
+      <div id="hk-col2" class="hk-col" style="left: 620px; top: 920px;">
+        <svg class="hk-cookie" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="86" r="62" fill="#D4D4D8" stroke="#111" stroke-width="5" />
+          <circle cx="142" cy="46" r="26" fill="#FAF9F6" stroke="#111" stroke-width="5" />
+          <circle cx="72" cy="74" r="7" fill="#111" /><circle cx="100" cy="104" r="7" fill="#111" /><circle cx="64" cy="108" r="7" fill="#111" />
+        </svg>
+        <div class="hk-rate" style="color:#52525B;">1★</div>
+        <div class="hk-lab" style="color:#52525B;">BITE 10</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-kicker", { opacity: 0.85, y: 4 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+    tl.fromTo("#hk-title", { opacity: 0.9, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.05);
+    tl.fromTo("#hk-col1", { opacity: 0, scale: 0.8, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)", transformOrigin: "center center" }, 0.7);
+    tl.fromTo("#hk-col2", { opacity: 0, scale: 0.8, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)", transformOrigin: "center center" }, 1.0);
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

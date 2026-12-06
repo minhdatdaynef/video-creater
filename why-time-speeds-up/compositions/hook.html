@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-display, "Montserrat", sans-serif);
+      color: var(--color-ink, #111111);
+    }
+    .hk-stage { position: absolute; inset: 0; }
+    .hk-header { position: absolute; left: 120px; top: 300px; width: 760px; }
+    .hk-kicker {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 30px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-accent, #D9381E); margin-bottom: 20px;
+    }
+    .hk-title {
+      font-size: 78px; font-weight: 900; line-height: 1.06; letter-spacing: -0.035em;
+      color: var(--color-ink, #111111);
+    }
+    .hk-title .accent { color: var(--color-accent, #D9381E); }
+    .hk-clock-wrap {
+      position: absolute; left: 120px; top: 820px; width: 760px; height: 480px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hk-clock { width: 460px; height: 460px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="3.5" data-beat="hook">
+      <div class="hk-header">
+        <div id="hk-kicker" class="hk-kicker">The psychology of time</div>
+        <h1 id="hk-title" class="hk-title">
+          WHY TIME<br /><span class="accent">SPEEDS UP</span><br />AS YOU AGE
+        </h1>
+      </div>
+
+      <div class="hk-clock-wrap">
+        <svg id="hk-clock" class="hk-clock" viewBox="0 0 300 300" fill="none">
+          <circle cx="150" cy="150" r="135" fill="#FFFFFF" stroke="#111111" stroke-width="7" />
+          <circle cx="150" cy="150" r="135" fill="none" stroke="#111111" stroke-width="7" />
+          <g stroke="#111111" stroke-width="5" stroke-linecap="round">
+            <line x1="150" y1="28" x2="150" y2="52" />
+            <line x1="272" y1="150" x2="248" y2="150" />
+            <line x1="150" y1="272" x2="150" y2="248" />
+            <line x1="28" y1="150" x2="52" y2="150" />
+          </g>
+          <g id="hk-hour" style="transform-box: view-box; transform-origin: 150px 150px;">
+            <line x1="150" y1="150" x2="150" y2="92" stroke="#111111" stroke-width="10" stroke-linecap="round" />
+          </g>
+          <g id="hk-min" style="transform-box: view-box; transform-origin: 150px 150px;">
+            <line x1="150" y1="150" x2="150" y2="52" stroke="#D9381E" stroke-width="8" stroke-linecap="round" />
+          </g>
+          <circle cx="150" cy="150" r="12" fill="#111111" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hk-kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+    tl.fromTo("#hk-title", { opacity: 0.0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.1);
+
+    // Clock hands accelerate — time running away
+    tl.fromTo("#hk-min", { rotation: 0 }, { rotation: 1440, duration: 3.2, ease: "power1.in" }, 0.2);
+    tl.fromTo("#hk-hour", { rotation: 0 }, { rotation: 240, duration: 3.2, ease: "power1.in" }, 0.2);
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display,"Montserrat",sans-serif); color: var(--color-ink,#111); }
+    .mc-stage { position: absolute; inset: 0; }
+    .mc-head { position: absolute; left: 120px; top: 300px; width: 760px; }
+    .mc-kicker { font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-hot,#D9381E); margin-bottom: 18px; }
+    .mc-claim { font-size: 54px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
+    .mc-claim .cool { color: var(--color-cool,#0F766E); }
+    .mc-rule { position: absolute; left: 120px; top: 620px; width: 760px; height: 5px; background: var(--color-ink,#111); transform-origin: left center; }
+    .mc-chart { position: absolute; left: 120px; top: 720px; width: 760px; height: 500px; overflow: visible; }
+    .mc-ylab { position: absolute; left: 70px; top: 696px; font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 28px; font-weight: 700; letter-spacing: .04em; color: var(--color-muted,#52525B); }
+    .mc-xlab { position: absolute; left: 640px; top: 1150px; font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 28px; font-weight: 700; letter-spacing: .04em; color: var(--color-muted,#52525B); }
+    .mc-dot { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--color-cool,#0F766E); border: 4px solid #111; }
+    .mc-m { position: absolute; width: 120px; text-align: center; font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 34px; font-weight: 700; color: var(--color-metric,#1D4ED8); }
+  </style>
+
+  <div id="root" data-composition-id="mechanism" data-width="1080" data-height="1920">
+    <div id="mc-stage" class="clip mc-stage" data-start="0" data-duration="14" data-beat="mechanism" data-hold>
+      <div class="mc-head">
+        <div id="mc-kicker" class="mc-kicker">Bite by bite</div>
+        <h2 id="mc-claim" class="mc-claim">Every bite, the <span class="cool">thrill</span> drops.</h2>
+      </div>
+      <div id="mc-rule" class="mc-rule"></div>
+
+      <div id="mc-ylab" class="mc-ylab">PLEASURE</div>
+      <div id="mc-xlab" class="mc-xlab">BITES →</div>
+
+      <svg class="mc-chart" viewBox="0 0 760 500" fill="none">
+        <line id="mc-axisV" x1="70" y1="40" x2="70" y2="420" stroke="#111" stroke-width="4" style="transform-box:view-box; transform-origin:70px 420px;" />
+        <line id="mc-axisH" x1="70" y1="420" x2="740" y2="420" stroke="#111" stroke-width="4" style="transform-box:view-box; transform-origin:70px 420px;" />
+        <path id="mc-line" d="M110 60 L232 204 L354 290 L476 341 L598 370 L720 388" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle class="mc-pt" cx="110" cy="60" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+        <circle class="mc-pt" cx="232" cy="204" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+        <circle class="mc-pt" cx="354" cy="290" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+        <circle class="mc-pt" cx="476" cy="341" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+        <circle class="mc-pt" cx="598" cy="370" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+        <circle class="mc-pt" cx="720" cy="388" r="9" fill="#0F766E" stroke="#111" stroke-width="3" />
+      </svg>
+
+      <div id="mc-dot" class="mc-dot" style="left:215px; top:765px;"></div>
+
+      <div id="mc-m1" class="mc-m" style="left:238px; top:736px;">100%</div>
+      <div id="mc-m2" class="mc-m" style="left:360px; top:880px;">60%</div>
+      <div id="mc-m3" class="mc-m" style="left:482px; top:966px;">36%</div>
+      <div id="mc-m4" class="mc-m" style="left:604px; top:1017px;">22%</div>
+      <div id="mc-m5" class="mc-m" style="left:654px; top:1040px;">14%</div>
+      <div id="mc-m6" class="mc-m" style="left:782px; top:1070px;">9%</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const line = document.getElementById("mc-line");
+    const L = line.getTotalLength();
+
+    tl.fromTo("#mc-kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+    tl.fromTo("#mc-claim", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.1);
+    tl.fromTo("#mc-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.35);
+
+    tl.fromTo("#mc-axisV", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out" }, 0.9);
+    tl.fromTo("#mc-axisH", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.1);
+    tl.fromTo(["#mc-ylab", "#mc-xlab"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power4.out" }, 1.4);
+
+    tl.fromTo("#mc-line", { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.4, ease: "power1.inOut" }, 1.8);
+    tl.fromTo(".mc-pt", { scale: 0, transformOrigin: "center center" }, { scale: 1, duration: 0.3, ease: "back.out(1.6)", stagger: 0.38 }, 1.9);
+    tl.fromTo("#mc-m1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out", immediateRender: false }, 2.2);
+
+    // walking dot: one bite at a time (fills the 13s, shows "each bite")
+    tl.fromTo("#mc-dot", { opacity: 0, scale: 0.6, x: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", transformOrigin: "center center" }, 4.4);
+    const hops = [[122,144,"#mc-m2"],[244,230,"#mc-m3"],[366,281,"#mc-m4"],[488,310,"#mc-m5"],[610,328,"#mc-m6"]];
+    let t = 4.8;
+    hops.forEach(([x, y, m]) => {
+      tl.to("#mc-dot", { x: x, y: y, duration: 0.55, ease: "power1.inOut" }, t);
+      tl.fromTo(m, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out", immediateRender: false }, t + 0.45);
+      t += 0.8;
+    });
+
+    // final emphasis + hold
+    tl.fromTo("#mc-m6", { scale: 1 }, { scale: 1.25, duration: 0.3, yoyo: true, repeat: 1, transformOrigin: "center center", ease: "sine.inOut", immediateRender: false }, t + 1.2);
+
+    window.__timelines["mechanism"] = tl;
+    tl.seek(0);
+  </script>
+</template>

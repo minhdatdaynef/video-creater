@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-display,"Montserrat",sans-serif); color: #FAF9F6; }
+    .dk-stage { position: absolute; inset: 0; background: var(--color-dark,#111); }
+    .dk-head { position: absolute; left: 120px; top: 300px; width: 760px; }
+    .dk-kicker { font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FF5A36; margin-bottom: 18px; }
+    .dk-claim { font-size: 54px; font-weight: 800; line-height: 1.18; letter-spacing: -.025em; color: #FAF9F6; }
+    .dk-sub { margin-top: 16px; font-size: 32px; font-weight: 600; color: #A1A1AA; }
+    .dk-rule { position: absolute; left: 120px; top: 660px; width: 760px; height: 5px; background: #FAF9F6; transform-origin: left center; }
+    .dk-chart { position: absolute; left: 120px; top: 760px; width: 760px; height: 440px; overflow: visible; }
+    .dk-normlab { position: absolute; left: 640px; top: 1118px; font-family: var(--font-mono,"JetBrains Mono",monospace); font-size: 28px; font-weight: 700; letter-spacing: .04em; color: #FF5A36; }
+    .dk-cap { position: absolute; left: 120px; top: 1150px; width: 760px; text-align: center; font-size: 34px; font-weight: 800; color: #FAF9F6; }
+  </style>
+
+  <div id="root" data-composition-id="dark" data-width="1080" data-height="1920">
+    <div id="dk-stage" class="clip dk-stage" data-start="0" data-duration="11" data-beat="dark" data-hold>
+      <div class="dk-head">
+        <div id="dk-kicker" class="dk-kicker">It's not just food</div>
+        <h2 id="dk-claim" class="dk-claim">This is why nothing stays exciting.</h2>
+        <div id="dk-sub" class="dk-sub">A new phone. A new song. A new city.</div>
+      </div>
+      <div id="dk-rule" class="dk-rule"></div>
+
+      <svg class="dk-chart" viewBox="0 0 760 440" fill="none">
+        <line id="dk-base" x1="40" y1="360" x2="740" y2="360" stroke="#FF5A36" stroke-width="6" style="transform-box:view-box; transform-origin:40px 360px;" />
+        <path id="dk-cA" d="M70 80 C 250 110, 410 340, 740 354" stroke="#FAF9F6" stroke-width="5" stroke-linecap="round" />
+        <path id="dk-cB" d="M70 150 C 270 180, 430 346, 740 356" stroke="#FAF9F6" stroke-width="5" stroke-linecap="round" />
+        <path id="dk-cC" d="M70 220 C 290 250, 450 350, 740 358" stroke="#FAF9F6" stroke-width="5" stroke-linecap="round" />
+      </svg>
+      <div id="dk-normlab" class="dk-normlab">NORMAL</div>
+
+      <div id="dk-cap" class="dk-cap">Everything new fades to normal.</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const pA = document.getElementById("dk-cA"), pB = document.getElementById("dk-cB"), pC = document.getElementById("dk-cC");
+    const LA = pA.getTotalLength(), LB = pB.getTotalLength(), LC = pC.getTotalLength();
+
+    tl.fromTo("#dk-kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+    tl.fromTo("#dk-claim", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.1);
+    tl.fromTo("#dk-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.4);
+    tl.fromTo("#dk-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.6);
+
+    tl.fromTo("#dk-base", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#dk-normlab", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power4.out" }, 1.5);
+
+    tl.fromTo("#dk-cA", { strokeDasharray: LA, strokeDashoffset: LA }, { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, 1.8);
+    tl.fromTo("#dk-cB", { strokeDasharray: LB, strokeDashoffset: LB }, { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, 3.3);
+    tl.fromTo("#dk-cC", { strokeDasharray: LC, strokeDashoffset: LC }, { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, 4.8);
+
+    tl.fromTo("#dk-cap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out", immediateRender: false }, 6.6);
+    tl.fromTo("#dk-base", { opacity: 1 }, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 7.8);
+
+    window.__timelines["dark"] = tl;
+    tl.seek(0);
+  </script>
+</template>
