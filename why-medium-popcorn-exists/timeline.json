@@ -1,0 +1,37 @@
+{
+  "slug": "why-medium-popcorn-exists",
+  "durationSec": 75,
+  "snapshots": [
+    { "at": 0, "hold": 1.3 },
+    { "at": 1.4, "hold": 1.3 },
+    { "at": 2.7, "hold": 2.8 },
+    { "at": 6.5, "hold": 4.8 },
+    { "at": 13.2, "hold": 5.8 },
+    { "at": 18.5, "hold": 6.2 },
+    { "at": 24.8, "hold": 5.2 },
+    { "at": 30.5, "hold": 5.5 },
+    { "at": 35.8, "hold": 5.8 },
+    { "at": 41.5, "hold": 5.7 },
+    { "at": 47.5, "hold": 6.2 },
+    { "at": 53.2, "hold": 4.5 },
+    { "at": 57.6, "hold": 4.9 },
+    { "at": 62.4, "hold": 4.0 },
+    { "at": 66.2, "hold": 4.5 },
+    { "at": 70.2, "hold": 2.8 },
+    { "at": 72.8, "hold": 3.7 }
+  ],
+  "audioClips": [
+    { "src": "assets/vo/b1.mp3", "start": 0.1, "text": "Small popcorn: $4. Medium: $7. Large: $7.50. Why does the medium exist if nobody should ever buy it?" },
+    { "src": "assets/vo/b2.mp3", "start": 10.4, "text": "It looks like stupid pricing. It's actually genius math. With only two choices, small for $4 and large for $7.50, most customers happily grab the $4 cup." },
+    { "src": "assets/vo/b3.mp3", "start": 22.4, "text": "Economist Dan Ariely tested this with Economist magazine subscriptions. Digital only for $59, or print plus digital for $125. Almost everyone picked $59. Then he added a decoy: print only for $125." },
+    { "src": "assets/vo/b4.mp3", "start": 38.9, "text": "Nobody bought the print only decoy. Here's what flipped: $125 print plus digital suddenly felt like a free upgrade, and sales of the expensive plan jumped over 2.5 times." },
+    { "src": "assets/vo/b5.mp3", "start": 50.8, "text": "That's the Decoy Effect. Coffee shops, software pricing pages, and phone storage tiers all use a terrible middle option so you feel smart paying nearly double." },
+    { "src": "assets/vo/b6.mp3", "start": 60.2, "text": "Next time you see three tiers, cover the weird middle one with your thumb. Compare the smallest option directly against zero. Do you even need the upgrade?" },
+    { "src": "assets/vo/b7.mp3", "start": 68.7, "text": "The $7 medium isn't popcorn. It's bait. Where's the worst decoy price you've seen this week?" }
+  ],
+  "thumbnails": [
+    { "at": 6.5, "file": "thumb-hook.png" },
+    { "at": 47.5, "file": "thumb-mechanism.png" },
+    { "at": 57.6, "file": "thumb-dark.png" }
+  ]
+}

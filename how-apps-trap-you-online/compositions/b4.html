@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
+    .metric { color: #1D4ED8; }
+    .hot { color: #D9381E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b4" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="9.0" data-beat="b4" data-hold>
+      <div class="head">
+        <div class="kicker">Confirmshaming Proof</div>
+        <h2 class="title">GUILT STALLS CLICKS:<br /><span class="metric">11%</span> TO <span class="hot">42% TRAPPED.</span></h2>
+      </div>
+      <div id="b4-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <rect x="44" y="24" width="652" height="456" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+        <line x1="90" y1="358" x2="650" y2="358" stroke="#111111" stroke-width="4" />
+
+        <!-- Baseline Column 11% -->
+        <g id="b4-c1" opacity="0">
+          <rect x="148" y="284" width="160" height="74" rx="10" fill="#1D4ED8" />
+          <text x="228" y="256" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="38" font-weight="700">11%</text>
+          <text x="228" y="408" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">CLEAN UI</text>
+        </g>
+
+        <!-- Aggressive Dark Pattern Column 42% -->
+        <g id="b4-c2" opacity="0">
+          <rect x="432" y="88" width="160" height="270" rx="10" fill="#D9381E" />
+          <text x="512" y="68" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700">42%</text>
+          <text x="512" y="408" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">DARK UI</text>
+        </g>
+
+        <!-- Multiplier Callout -->
+        <g id="b4-mult" opacity="0">
+          <rect x="110" y="426" width="520" height="42" rx="8" fill="#FEF2F2" />
+          <text x="370" y="456" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">~4X KEPT UNWANTED PLAN</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b4-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#b4-c1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.8);
+    tl.fromTo("#b4-c2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.0);
+    tl.fromTo("#b4-mult", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 6.3);
+
+    window.__timelines["b4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

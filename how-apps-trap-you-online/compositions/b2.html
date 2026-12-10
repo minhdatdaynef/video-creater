@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
+    .hot { color: #D9381E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b2" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="7.6" data-beat="b2" data-hold>
+      <div class="head">
+        <div class="kicker">Intentional Friction</div>
+        <h2 class="title">NOT CLUMSY CODING.<br /><span class="hot">NOT THE REAL TRAP.</span></h2>
+      </div>
+      <div id="b2-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <!-- Part 1: Maze Decoy (at beat t=0) -->
+        <g id="b2-p1">
+          <rect x="44" y="24" width="652" height="144" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+          <text x="82" y="84" fill="#111111" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">20-CLICK EXIT MAZE</text>
+          <text x="82" y="134" fill="#D9381E" font-family="Montserrat, sans-serif" font-size="30" font-weight="800">≠ THE REAL CASH GRAB ?</text>
+        </g>
+
+        <!-- Part 2: User Drop-off Staircase (at beat t=2.1) -->
+        <g id="b2-p2" opacity="0">
+          <rect x="44" y="194" width="652" height="286" rx="16" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <text x="82" y="246" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">TIRED USERS DROP HALFWAY</text>
+          <rect x="82" y="276" width="120" height="156" rx="8" fill="#1D4ED8" />
+          <rect x="226" y="314" width="120" height="118" rx="8" fill="#1D4ED8" />
+          <rect x="370" y="352" width="120" height="80" rx="8" fill="#D9381E" />
+          <rect x="514" y="392" width="120" height="40" rx="8" fill="#D9381E" />
+          <text x="142" y="464" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">S1</text>
+          <text x="286" y="464" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">S3</text>
+          <text x="430" y="464" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">S5</text>
+          <text x="574" y="464" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">QUIT</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b2-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#b2-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.1);
+    tl.to("#b2-p2", { y: -6, duration: 0.35, ease: "power2.out", immediateRender: false }, 4.6);
+
+    window.__timelines["b2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

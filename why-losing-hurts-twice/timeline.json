@@ -1,0 +1,37 @@
+{
+  "slug": "why-losing-hurts-twice",
+  "durationSec": 73,
+  "snapshots": [
+    { "at": 0, "hold": 1.2 },
+    { "at": 1.3, "hold": 1.2 },
+    { "at": 2.6, "hold": 2.6 },
+    { "at": 6.2, "hold": 4.5 },
+    { "at": 12.2, "hold": 4.5 },
+    { "at": 16.4, "hold": 5.0 },
+    { "at": 21.5, "hold": 5.0 },
+    { "at": 26.8, "hold": 5.0 },
+    { "at": 31.8, "hold": 5.5 },
+    { "at": 37.2, "hold": 5.5 },
+    { "at": 43.0, "hold": 6.0 },
+    { "at": 48.6, "hold": 4.5 },
+    { "at": 53.0, "hold": 5.0 },
+    { "at": 58.0, "hold": 4.2 },
+    { "at": 62.2, "hold": 4.8 },
+    { "at": 66.8, "hold": 3.5 },
+    { "at": 70.2, "hold": 5.0 }
+  ],
+  "audioClips": [
+    { "src": "assets/vo/b1.mp3", "start": 0.15, "text": "Find a $20 bill on the street: you smile for five minutes. Drop $20 through a hole in your pocket: your whole afternoon is ruined. Why?" },
+    { "src": "assets/vo/b2.mp3", "start": 9.75, "text": "On a calculator, plus $20 and minus $20 are mirror twins. Same numbers. Same coffee money. Zero logical difference." },
+    { "src": "assets/vo/b3.mp3", "start": 19.25, "text": "In 1979, psychologists Daniel Kahneman and Amos Tversky tested coin flip bets. Heads you win $100. Tails you lose $100. Most people refused. How much did heads need to pay before they played? $200." },
+    { "src": "assets/vo/b4.mp3", "start": 34.75, "text": "They discovered Prospect Theory. The rule: psychologically, a loss hits roughly twice as hard as an equal gain, because human survival punished mistakes far worse than missed bonuses." },
+    { "src": "assets/vo/b5.mp3", "start": 46.25, "text": "Marketers weaponize that ratio daily. Free trials force you to give up features you already own. Countdown timers scream what you're about to lose, never what you'll gain." },
+    { "src": "assets/vo/b6.mp3", "start": 55.75, "text": "Whenever fear rushes a decision, run the Zero Reset test: if you didn't already have this offer or stock today, would you pay full price to buy it right now?" },
+    { "src": "assets/vo/b7.mp3", "start": 64.75, "text": "Your brain guards what it holds twice as fiercely as it chases what's new. What's the hardest thing for you to let go of?" }
+  ],
+  "thumbnails": [
+    { "at": 6.2, "file": "thumb-hook.png" },
+    { "at": 43.0, "file": "thumb-mechanism.png" },
+    { "at": 53.0, "file": "thumb-dark.png" }
+  ]
+}

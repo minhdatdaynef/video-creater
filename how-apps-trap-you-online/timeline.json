@@ -1,0 +1,50 @@
+{
+  "slug": "how-apps-trap-you-online",
+  "durationSec": 61.1,
+  "snapshots": [
+    { "at": 0, "hold": 1.3 },
+    { "at": 1.3, "hold": 1.3 },
+    { "at": 2.6, "hold": 1.3 },
+    { "at": 3.9, "hold": 1.3 },
+    { "at": 5.2, "hold": 1.3 },
+    { "at": 6.5, "hold": 2.5 },
+    { "at": 9.0, "hold": 2.5 },
+    { "at": 11.5, "hold": 2.6 },
+    { "at": 14.1, "hold": 2.4 },
+    { "at": 16.5, "hold": 2.4 },
+    { "at": 18.9, "hold": 2.4 },
+    { "at": 21.3, "hold": 2.2 },
+    { "at": 23.5, "hold": 2.2 },
+    { "at": 25.7, "hold": 2.3 },
+    { "at": 28.0, "hold": 2.3 },
+    { "at": 30.3, "hold": 2.6 },
+    { "at": 32.9, "hold": 2.6 },
+    { "at": 35.5, "hold": 2.6 },
+    { "at": 38.1, "hold": 2.1 },
+    { "at": 40.2, "hold": 2.1 },
+    { "at": 42.3, "hold": 2.1 },
+    { "at": 44.4, "hold": 2.2 },
+    { "at": 46.6, "hold": 2.4 },
+    { "at": 49.0, "hold": 2.3 },
+    { "at": 51.3, "hold": 2.4 },
+    { "at": 53.7, "hold": 1.9 },
+    { "at": 55.6, "hold": 1.9 },
+    { "at": 57.5, "hold": 1.8 },
+    { "at": 59.3, "hold": 1.8 }
+  ],
+  "audioClips": [
+    { "src": "assets/vo/b1.mp3", "start": 0.05, "text": "One bright button locks your card inside a seven-screen maze. Joining takes one second. Leaving takes twenty clicks." },
+    { "src": "assets/vo/b2.mp3", "start": 6.55, "text": "That friction isn't clumsy coding—yet those twenty clicks aren't the real cash grab. Every extra screen simply sheds exhausted users halfway." },
+    { "src": "assets/vo/b3.mp3", "start": 14.15, "text": "Survive the maze, and the app springs a sharper ambush: a glowing 'Keep My Benefits' beside 'No thanks, I hate saving money.'" },
+    { "src": "assets/vo/b4.mp3", "start": 21.35, "text": "That guilt-trip is Confirmshaming—engineered to stall your click. On clean UI, eleven percent kept an unwanted paid plan; dark patterns quadrupled it to forty-two." },
+    { "src": "assets/vo/b5.mp3", "start": 30.35, "text": "Still, those menus are decoys for the real moneymaker: Forced Continuity. Right before day seven hits, the app goes completely silent." },
+    { "src": "assets/vo/b6.mp3", "start": 38.15, "text": "Zero reminder emails. Zero push alerts. Twelve dollars here, nineteen there—quietly draining every month for apps unopened on page four of your phone." },
+    { "src": "assets/vo/b7.mp3", "start": 46.65, "text": "Auto-renewal isn't a billing glitch—it's the business model. You aren't paying for software anymore; you're paying a tax on busy weeks." },
+    { "src": "assets/vo/b8.mp3", "start": 53.75, "text": "Flip the trap: cancel any free trial five seconds after starting. Keep full access, block the charge, and save this move before" }
+  ],
+  "thumbnails": [
+    { "at": 3.9, "file": "thumb-hook.png" },
+    { "at": 28.0, "file": "thumb-proof.png" },
+    { "at": 35.5, "file": "thumb-dark.png" }
+  ]
+}

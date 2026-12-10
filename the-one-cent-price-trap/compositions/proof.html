@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .pr-stage { position: absolute; inset: 0; }
+    .pr-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .pr-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-cool, #0F766E); margin-bottom: 18px; }
+    .pr-title { font-size: 52px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+    .pr-title .cool { color: var(--color-cool, #0F766E); }
+    .pr-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .pr-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="proof" data-width="1080" data-height="1920">
+    <div id="pr-stage" class="clip pr-stage" data-start="0" data-duration="8.6" data-beat="proof" data-hold>
+      <div class="pr-head">
+        <div id="pr-kicker" class="pr-kicker">Field Experiment</div>
+        <h2 id="pr-title" class="pr-title">ONE ENDING.<br /><span class="cool">+8% MORE SALES.</span></h2>
+      </div>
+      <div id="pr-rule" class="pr-rule"></div>
+
+      <svg class="pr-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Chart Frame -->
+        <rect x="30" y="24" width="680" height="456" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+        <line x1="90" y1="358" x2="650" y2="358" stroke="#111111" stroke-width="4" />
+
+        <!-- Baseline Column: Round Price .00 -->
+        <g id="pr-col1">
+          <rect x="150" y="168" width="160" height="190" rx="10" fill="#52525B" />
+          <text x="230" y="144" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">100%</text>
+          <text x="230" y="408" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">$XX.00</text>
+        </g>
+
+        <!-- Winner Column: Charm Price .99 -->
+        <g id="pr-col2">
+          <rect x="430" y="128" width="160" height="230" rx="10" fill="#0F766E" />
+          <text x="510" y="102" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="38" font-weight="700">+8% SALES</text>
+          <text x="510" y="408" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">$XX.99</text>
+        </g>
+
+        <!-- Study Citation Pill -->
+        <g id="pr-cite" opacity="0">
+          <rect x="90" y="426" width="560" height="42" rx="8" fill="#EFF6FF" />
+          <text x="370" y="456" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">SCHINDLER &amp; KIBARIAN (1996)</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pr-rule", { scaleX: 0.4 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#pr-col2", { opacity: 0.65, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.2);
+    tl.fromTo("#pr-cite", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.5);
+
+    window.__timelines["proof"] = tl;
+    tl.seek(0);
+  </script>
+</template>

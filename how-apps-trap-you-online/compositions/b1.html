@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 56px; font-weight: 800; line-height: 1.13; letter-spacing: -.03em; }
+    .cool { color: #0F766E; }
+    .hot { color: #D9381E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b1" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="6.5" data-beat="b1" data-hold>
+      <div class="head">
+        <div class="kicker">UX Trap</div>
+        <h1 class="title"><span class="cool">1 TAP IN.</span><br /><span class="hot">7 SCREENS OUT.</span></h1>
+      </div>
+      <div id="b1-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <!-- Frame 0.0: START FREE button + ripple -->
+        <g id="b1-s1">
+          <rect x="44" y="24" width="652" height="170" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+          <rect x="84" y="54" width="380" height="82" rx="14" fill="#0F766E" />
+          <text x="274" y="106" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="34" font-weight="800">START FREE</text>
+          <circle cx="570" cy="95" r="36" fill="none" stroke="#1D4ED8" stroke-width="5" />
+          <text x="570" y="106" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">1s</text>
+          <text x="370" y="170" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">JOINING TAKES 1 SECOND</text>
+        </g>
+
+        <!-- Frame 1.3: CARD LOCKED badge -->
+        <g id="b1-s2" opacity="0">
+          <rect x="44" y="216" width="652" height="118" rx="16" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
+          <text x="370" y="270" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">CARD LOCKED INSIDE</text>
+          <text x="370" y="312" text-anchor="middle" fill="#111111" font-family="Montserrat, sans-serif" font-size="28" font-weight="700">7-SCREEN EXIT MAZE</text>
+        </g>
+
+        <!-- Frame 2.6: 20 CLICKS zig-zag steps -->
+        <g id="b1-s3" opacity="0">
+          <rect x="44" y="356" width="652" height="136" rx="16" fill="#111111" />
+          <text x="80" y="414" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">JOIN: 1 SEC</text>
+          <text x="660" y="414" text-anchor="end" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">LEAVE: 20 CLICKS</text>
+          <rect id="b1-bar1" x="80" y="438" width="90" height="24" rx="6" fill="#2DD4BF" />
+          <rect id="b1-bar2" x="80" y="438" width="580" height="24" rx="6" fill="#FF5A36" opacity="0" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b1-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#b1-s2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.9);
+    tl.fromTo("#b1-s3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.2);
+    tl.fromTo("#b1-bar2", { opacity: 0, scaleX: 0.25 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out", transformOrigin: "left center" }, 3.5);
+    tl.to("#b1-bar1", { opacity: 0, duration: 0.2 }, 3.5);
+    tl.to("#b1-s3", { y: -6, duration: 0.3, ease: "power2.out", immediateRender: false }, 4.8);
+
+    window.__timelines["b1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

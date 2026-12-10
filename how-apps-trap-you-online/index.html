@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #FAF9F6;
+        --color-dark: #111111;
+        --color-ink: #111111;
+        --color-muted: #52525B;
+        --color-hot: #D9381E;
+        --color-cool: #0F766E;
+        --color-metric: #1D4ED8;
+        --color-hot-dark: #FF5A36;
+        --color-cool-dark: #2DD4BF;
+        --color-metric-dark: #60A5FA;
+        --font-display: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); font-family: var(--font-display); color: var(--color-ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); }
+      .scene-slot { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.1" data-width="1080" data-height="1920">
+      <div id="scene-b1" class="clip scene-slot" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="0" data-duration="6.5" data-track-index="0"></div>
+      <div id="scene-b2" class="clip scene-slot" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="6.5" data-duration="7.6" data-track-index="0"></div>
+      <div id="scene-b3" class="clip scene-slot" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="14.1" data-duration="7.2" data-track-index="0"></div>
+      <div id="scene-b4" class="clip scene-slot" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="21.3" data-duration="9.0" data-track-index="0"></div>
+      <div id="scene-b5" class="clip scene-slot" data-composition-id="b5" data-composition-src="compositions/b5.html" data-start="30.3" data-duration="7.8" data-track-index="0"></div>
+      <div id="scene-b6" class="clip scene-slot" data-composition-id="b6" data-composition-src="compositions/b6.html" data-start="38.1" data-duration="8.5" data-track-index="0"></div>
+      <div id="scene-b7" class="clip scene-slot" data-composition-id="b7" data-composition-src="compositions/b7.html" data-start="46.6" data-duration="7.1" data-track-index="0"></div>
+      <div id="scene-b8" class="clip scene-slot" data-composition-id="b8" data-composition-src="compositions/b8.html" data-start="53.7" data-duration="7.4" data-track-index="0"></div>
+
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.05" data-duration="6.23" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="6.55" data-duration="7.33" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="14.15" data-duration="6.87" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b4" class="clip" src="assets/vo/b4.mp3" data-start="21.35" data-duration="8.78" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="30.35" data-duration="7.55" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="38.15" data-duration="8.22" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b7" class="clip" src="assets/vo/b7.mp3" data-start="46.65" data-duration="6.81" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b8" class="clip" src="assets/vo/b8.mp3" data-start="53.75" data-duration="7.24" data-volume="1" data-track-index="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .mc-stage { position: absolute; inset: 0; }
+    .mc-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .mc-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted, #52525B); margin-bottom: 18px; }
+    .mc-title-a, .mc-title-b { font-size: 54px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+    .mc-title-b { position: absolute; left: 0; top: 54px; }
+    .mc-title-b .hot { color: var(--color-hot, #D9381E); }
+    .mc-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .mc-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="mechanism" data-width="1080" data-height="1920">
+    <div id="mc-stage" class="clip mc-stage" data-start="0" data-duration="11.5" data-beat="mechanism" data-hold>
+      <div class="mc-head">
+        <div id="mc-kicker" class="mc-kicker">Prospect Theory</div>
+        <h2 id="mc-title-a" class="mc-title-a">WINNING FEELS GOOD.<br />LOSING STINGS HARDER.</h2>
+        <h2 id="mc-title-b" class="mc-title-b" style="opacity:0;">LOSS PAIN =<br /><span class="hot">2× STRONGER.</span></h2>
+      </div>
+      <div id="mc-rule" class="mc-rule"></div>
+
+      <svg class="mc-svg" viewBox="0 0 740 520" fill="none">
+        <line x1="60" y1="416" x2="680" y2="416" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+        <text x="370" y="38" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">PSYCHOLOGICAL IMPACT</text>
+
+        <!-- Left Bar: Gain 1x -->
+        <rect x="116" y="128" width="180" height="288" rx="12" fill="#ECFDF5" stroke="#0F766E" stroke-width="4" />
+        <rect id="mc-bar-a" x="122" y="414" width="168" height="0" rx="8" fill="#0F766E" />
+        <g id="mc-badge-a">
+          <rect x="116" y="62" width="180" height="50" rx="12" fill="#0F766E" />
+          <text x="206" y="98" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">1× JOY</text>
+        </g>
+        <text x="206" y="468" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">WIN +$20</text>
+
+        <!-- Right Bar: Loss 2x -->
+        <rect x="444" y="128" width="180" height="288" rx="12" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+        <rect id="mc-bar-b" x="450" y="414" width="168" height="0" rx="8" fill="#D9381E" />
+        <g id="mc-badge-b">
+          <rect x="434" y="62" width="200" height="50" rx="12" fill="#D9381E" />
+          <text x="534" y="98" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">2× PAIN</text>
+        </g>
+        <text x="534" y="468" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">LOSE -$20</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mc-kicker", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+    tl.fromTo("#mc-title-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.12);
+    tl.fromTo("#mc-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.35);
+
+    tl.fromTo("#mc-bar-a", { attr: { y: 414, height: 0 } }, { attr: { y: 274, height: 140 }, duration: 0.7, ease: "power2.out" }, 1.4);
+    tl.fromTo("#mc-badge-a", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.1);
+
+    tl.to("#mc-title-a", { opacity: 0, duration: 0.3 }, 4.8);
+    tl.fromTo("#mc-title-b", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 5.1);
+    tl.fromTo("#mc-bar-b", { attr: { y: 414, height: 0 } }, { attr: { y: 134, height: 280 }, duration: 0.85, ease: "power3.out" }, 5.5);
+    tl.fromTo("#mc-badge-b", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 6.4);
+    tl.to("#mc-badge-b", { y: -6, duration: 0.4, ease: "power2.out", immediateRender: false }, 9.2);
+
+    window.__timelines["mechanism"] = tl;
+    tl.seek(0);
+  </script>
+</template>

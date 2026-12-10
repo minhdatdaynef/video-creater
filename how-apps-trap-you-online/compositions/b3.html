@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
+    .hot { color: #D9381E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b3" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="7.2" data-beat="b3" data-hold>
+      <div class="head">
+        <div class="kicker">Trap #2 · Ambush</div>
+        <h2 class="title">SURVIVED THE MAZE?<br /><span class="hot">SHAME POP-UP HITS.</span></h2>
+      </div>
+      <div id="b3-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <rect x="44" y="24" width="652" height="456" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <text x="370" y="92" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">EXIT POP-UP MODAL</text>
+
+        <!-- Glowing Accept CTA -->
+        <g id="b3-yes" opacity="0">
+          <rect x="94" y="132" width="552" height="106" rx="14" fill="#0F766E" />
+          <text x="370" y="198" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="36" font-weight="800">KEEP MY BENEFITS</text>
+        </g>
+
+        <!-- Shame Decline Link -->
+        <g id="b3-no" opacity="0">
+          <rect x="94" y="274" width="552" height="104" rx="14" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <text x="370" y="338" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">"No thanks, I hate saving money"</text>
+        </g>
+
+        <text x="370" y="440" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">BLOCKING YOUR EXIT</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b3-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#b3-yes", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 2.0);
+    tl.fromTo("#b3-no", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 4.4);
+
+    window.__timelines["b3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

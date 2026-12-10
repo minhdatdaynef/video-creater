@@ -1,11 +1,14 @@
 <!doctype html>
 <html
   lang="en"
+  data-resolution="portrait"
   data-composition-variables='[
     {"id":"color-ground","type":"color","label":"Light ground","default":"#FAF9F6"},
     {"id":"color-dark","type":"color","label":"Dark ground","default":"#111111"},
     {"id":"color-ink","type":"color","label":"Primary ink","default":"#111111"},
-    {"id":"color-accent","type":"color","label":"Vermilion accent","default":"#D9381E"},
+    {"id":"color-muted","type":"color","label":"Muted ink","default":"#52525B"},
+    {"id":"color-hot","type":"color","label":"Hot problem/cause","default":"#D9381E"},
+    {"id":"color-cool","type":"color","label":"Cool solution/rule","default":"#0F766E"},
     {"id":"color-metric","type":"color","label":"Cobalt metric","default":"#1D4ED8"},
     {"id":"font-display","type":"string","label":"Display font","default":"Montserrat"},
     {"id":"font-mono","type":"string","label":"Mono font","default":"JetBrains Mono"}
@@ -14,14 +17,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
         --color-ground: #FAF9F6;
         --color-dark: #111111;
         --color-ink: #111111;
-        --color-accent: #D9381E;
+        --color-muted: #52525B;
+        --color-hot: #D9381E;
+        --color-cool: #0F766E;
         --color-metric: #1D4ED8;
+        --color-hot-dark: #FF5A36;
+        --color-cool-dark: #2DD4BF;
+        --color-metric-dark: #60A5FA;
         --font-display: "Montserrat", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
       }
@@ -47,11 +61,11 @@
         overflow: hidden;
         background: var(--color-ground);
       }
-      #paper-bg {
+      .scene-slot {
         position: absolute;
         inset: 0;
-        z-index: 0;
-        background: var(--color-ground);
+        width: 1080px;
+        height: 1920px;
       }
     </style>
   </head>
@@ -60,15 +74,23 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="30"
+      data-duration="75"
       data-width="1080"
       data-height="1920"
     >
-      <div id="paper-bg" data-layout-ignore></div>
-      <!-- Mount sequential 9:16 sub-compositions here (data-width="1080" data-height="1920") -->
+      <!-- Standard 7-beat 75s (1m15s) layout; adjust durations per measured edge-tts VO clips -->
+      <div id="scene-hook" class="clip scene-slot" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="7" data-track-index="0"></div>
+      <div id="scene-setup" class="clip scene-slot" data-composition-id="setup" data-composition-src="compositions/setup.html" data-start="7" data-duration="10" data-track-index="0"></div>
+      <div id="scene-experiment" class="clip scene-slot" data-composition-id="experiment" data-composition-src="compositions/experiment.html" data-start="17" data-duration="13" data-track-index="0"></div>
+      <div id="scene-mechanism" class="clip scene-slot" data-composition-id="mechanism" data-composition-src="compositions/mechanism.html" data-start="30" data-duration="13" data-track-index="0"></div>
+      <div id="scene-dark" class="clip scene-slot" data-composition-id="dark" data-composition-src="compositions/dark.html" data-start="43" data-duration="12" data-track-index="0"></div>
+      <div id="scene-rule" class="clip scene-slot" data-composition-id="rule" data-composition-src="compositions/rule.html" data-start="55" data-duration="10" data-track-index="0"></div>
+      <div id="scene-takeaway" class="clip scene-slot" data-composition-id="takeaway" data-composition-src="compositions/takeaway.html" data-start="65" data-duration="10" data-track-index="0"></div>
     </div>
     <script>
-      window.__timelines["main"] = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
     </script>
   </body>
 </html>

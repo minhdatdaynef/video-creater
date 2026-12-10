@@ -13,18 +13,29 @@ Turn a user-provided script into a `1080x1920` (`30 fps`, English) HyperFrames Y
 
 ## Core Standards
 - **Design System:** Read [frame.md](./resources/frame.md) first and copy it into every new project root as `frame.md`. Never deviate from its hex palette, fonts (`Montserrat` + `JetBrains Mono`), hard offset shadows, or vertical safe zone.
+- **Locked Presets:** Read [video-config.json](./resources/video-config.json) for all locked parameters (`1080x1920`, `30 fps`, `min 60s / target 75s`, `7-beat` durations, safe zone bounds, `edge-tts` voice `en-US-AndrewNeural --rate=+6%`, and Option B capture settings).
 - **HyperFrames Contract:** Follow the HyperFrames CLI & format rules (`C:\Users\datnxm\Downloads\hyperframes\skills\hyperframes\SKILL.md`, `references/types/vertical.md`, `references/format.md`). Run CLI commands via:
   `node "C:\Users\datnxm\Downloads\hyperframes\skills\hyperframes\scripts\plugin-cli.mjs" <command>`
-- **Language & Format:** English text only, `1080x1920` (`9:16`), `30 fps`, `<= 60s`.
+- **Language & Format:** English text only, `1080x1920` (`9:16`), `30 fps`, **60–75s** (minimum `60s`, target `75s` / `1m15s` per video).
 
 ## Workflow
 
+### 0. Mandatory Pre-Build Script ↔ Audit Loop (`Creator -> Anti-Linear Critic -> Revise`)
+- Follow [TWO-AGENT-WORKFLOW.md](file:///c:/Data/agency%20project/.agents/TWO-AGENT-WORKFLOW.md) before authoring any HTML/TTS/MP4 for a new video:
+  1. Invoke `shorts-content-creator` to draft ONE complete non-linear episode (`60–75s`, `24–32` SVG beat transitions, clean Title without hashtags, Pinned Comment).
+  2. Invoke `anti-linear-critic` to **audit the draft** against current `Nội dung ... WiredBias/*.csv` metrics, `video-config.json` cadence (`<= 2.6s` body), and the 5 Audit Gates (no textbook opening, no early mechanism spoil, no academic name lists / dead air `14–35s`, no AI cliché repeats, causal Seam-Loop `<= 0.2s` end silence).
+  3. **Loop on `REVISE`:** Whenever the Critic returns `REVISE` (or scores `< 9/10`), feed every critique back to `shorts-content-creator` via `send_message` and **re-run the Critic audit** until Verdict = `PASS` (`>= 9/10`, max 3 rounds before escalating to the user). Never skip straight to `edge-tts` or `build_option_b.ps1` with an unaudited script.
+
 ### 1. Break the Script into Visual Beats
-- Convert the user's script into a fast vertical beat sequence:
-  - **Hook (0–2.5s):** Already composed on Frame 0 (never blank). Bold claim or myth slash + opening visual.
-  - **Core Beats (2–4s each):** Each beat pairs **1 short English text statement** (`<= 6 words/line`) in the upper safe zone with **1 animated SVG diagram card** in the lower-middle safe zone (`y: 720..1240`).
-  - **Contrast Beat:** Flip one pivotal beat to the dark `#111111` colour-flood register (`#FAF9F6` text, `#FF5A36` / `#60A5FA` accents).
-  - **Takeaway / End:** Return to `#FAF9F6` ground and hold the closing line cleanly for `>= 2s`.
+- **Industry-Leader Scriptwriting North Star (mandatory for every episode — never start with textbook intros like `"In 1951, psychologists..."`):**
+  - *Group 1 (Traps, Money & Deceptive Design) — Leaders: **Design Theory**, **Nerdwriter1**, **Practical Psychology** + **Business Decoded Daily** pacing:* Side with the viewer to **expose & warn** (`"How Apps/Stores Trick You"`, `"Control Your Mind"`, `"The 1-Cent Trap"`). Point straight at an everyday object/price/UI at `t=0`, show one verified proof/mechanism, expose the wider system in the Dark Climax, and end with an immediate self-defense rule.
+  - *Group 2 (Self-Psychology, Habits & Social Dynamics) — Leaders: **The School of Life**, **Psych2Go**, **TopThink** + **TikTok Micro-Habits**:* Trigger the *"Wait, is that just me?"* Barnum recognition using warm second-person `"you"`, contrast false gut feelings vs. real brain defense wiring, and close on a self-check comment question.
+  - *Group 3 (Brain Glitches, Sleep & Real Experiments) — Leaders: **PBS BrainCraft**, **Veritasium**, **AsapSCIENCE**:* Open with an everyday paradox or live 5-second visual/mental test embedded right inside the SVG diagram, explain the neural shortcut simply, and close with a seamless rewatch loop back to `t=0`.
+- Convert the user's script into a dynamic 60–75s **non-linear** visual beat sequence (`result-first-loop`, `nested-escalation`, or `live-test-interrupt` — never predictable textbook order `Setup -> Study -> Mechanism -> Moral`):
+  - **Hook (0–5.0s, fast visual rhythm `1.0–1.4s / frame`):** Already composed on Frame 0 (never blank), opening with a live paradox/test/conflict at `t=0` WITHOUT spoiling the mechanism early.
+  - **Core Segments (`1.8–2.6s / SVG micro-reveal`, never static `>= 3.0s`):** Pair **short English text statements** (`<= 6 words/line`) in the upper safe zone with **animated SVG diagram cards** in `y: 720..1240`; plant an unresolved Open Loop by `8s`, flip expectations mid-video (keep proof citations `<= 4s` without academic name lists).
+  - **Dark Escalation Beat:** Flip one pivotal twist to `#111111` ground (`#FAF9F6` text, `#FF5A36` / `#60A5FA` accents) to raise the stakes.
+  - **Seam-Loop End (`<= 0.2s` trailing silence):** Avoid preachy slowdown; snap from a punchy counter-rule directly into an incomplete lead-in phrase that reconnects grammatically into `t=0.0s`.
 - **Visual Metaphor Rule:** Every beat must animate a real diagram (bar chart, radial timer, balance lever, decision fork, flow arrows, stamped summary card) — never static text slides and no human figures unless explicitly requested.
 
 ### 2. Scaffold & Author
@@ -37,18 +48,20 @@ Turn a user-provided script into a `1080x1920` (`30 fps`, English) HyperFrames Y
    - Use `tl.fromTo(...)` with explicit timestamps, put `immediateRender: false` on any repeated `fromTo` targeting the same element, and register `window.__timelines["<id>"] = tl;` last.
 4. If the user provides an audio/voiceover/BGM file, place it in `assets/` and mount `<audio id="..." data-start="..." data-volume="...">` in `index.html`; otherwise render silent and note how to attach audio.
 
-### 3. Single-Pass Validate & Review
+### 3. Single-Pass Validate & Keyframe Snapshot
 1. Run structural, layout, contrast, and YouTube Shorts safe-zone checks:
    `check --json --safe-zone shorts --timeout 90000`
-2. Capture beat frames:
+2. Capture keyframe PNGs in two dynamic tiers (`~24–32` frames total for `60–75s`, avoiding PowerPoint-like `>= 3.0s` static holds):
+   - **Hook `0–5s`:** fast snapshots every `1.0–1.4s` (prevents static-frame swipe-away drop).
+   - **Body `5s–end`:** progressive SVG micro-reveals every `1.8–2.6s` (max `2.8s`).
    `snapshot --at <t1,t2,...> --timeout 90000`
-3. Open the generated `contact-sheet.jpg` and verify:
+3. Open the generated snapshot contact sheet / frames and verify:
    - Zero `content_overlap`, `outside_safe_zone`, `line_unread`, or `text_below_floor`.
    - Zero SVG clipping or contrast issues.
-4. Fix any issues found in one clean pass (re-verify changed frames only if a critical overlap/clip was fixed).
+4. Fix any issues found in one clean pass and re-snapshot only if needed.
 
-### 4. Render & Verify Delivery
-1. Render the final vertical MP4:
-   `render --quality delivery -o <slug>.mp4`
-2. Verify resolution (`1080x1920`), `30 fps`, and duration with `ffprobe`, plus inspect one decoded frame via `ffmpeg`.
-3. Deliver clickable links to the MP4 and project files.
+### 4. Fast FFmpeg Assembly & Verify Delivery (Option B + SFX/BGM)
+1. Author a `timeline.json` inside `<project>/` (see `why-you-cant-stop-scrolling/timeline.json`) and run the reusable builder:
+   `powershell -ExecutionPolicy Bypass -File "c:\Data\agency project\.agents\skills\yt-shorts-swiss-vector\scripts\build_option_b.ps1" -ProjectDir "<project>"`
+   It automatically generates `edge-tts` VO (`en-US-AndrewNeural --rate=+6%`), runs `check --safe-zone shorts`, captures `~17–20` keyframe snapshots via Chrome, synthesizes tactile slide-transition `pop` SFX at every frame cut + mixes BGM (`assets/bgm.mp3` / `resources/bgm.mp3` or subtle rhythmic clock pulse via FFmpeg), assembles `1080x1920` `30 fps` MP4, extracts `thumbnails/`, and probes streams via `ffprobe`.
+2. Inspect the contact sheet / decoded thumbnails via `read_file`, save `DANG-BAI-TAP-0X.md`, and **always output the complete, ready-to-copy YouTube Studio upload sheet + Hashtags directly in the final chat response** right after generating the MP4 (Title A/B/C, Description, YouTube Hashtags, Tags, Playlist, Audience, Altered content, Video Language `English (United States)`, Category `Education`, Related Video, mobile Shorts cover timestamp, **US/EU Schedule: `01:30–03:00 AM VN` Mon–Sat or `20:00–22:00 PM VN` Sunday, `1 video/day`**, and Pinned Comment).

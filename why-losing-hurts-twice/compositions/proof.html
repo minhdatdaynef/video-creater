@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .pf-stage { position: absolute; inset: 0; }
+    .pf-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .pf-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-metric, #1D4ED8); margin-bottom: 18px; }
+    .pf-title-a, .pf-title-b { font-size: 54px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+    .pf-title-b { position: absolute; left: 0; top: 54px; }
+    .pf-title-b .metric { color: var(--color-metric, #1D4ED8); }
+    .pf-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .pf-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="proof" data-width="1080" data-height="1920">
+    <div id="pf-stage" class="clip pf-stage" data-start="0" data-duration="15.5" data-beat="proof" data-hold>
+      <div class="pf-head">
+        <div id="pf-kicker" class="pf-kicker">Kahneman &amp; Tversky · 1979</div>
+        <h2 id="pf-title-a" class="pf-title-a">50/50 COIN FLIP:<br />WIN $100 OR LOSE $100.</h2>
+        <h2 id="pf-title-b" class="pf-title-b" style="opacity:0;">NEEDED <span class="metric">+$200</span> WIN<br />TO RISK -$100.</h2>
+      </div>
+      <div id="pf-rule" class="pf-rule"></div>
+
+      <svg class="pf-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Bet 1: +$100 vs -$100 (Rejected) -->
+        <g id="pf-bet1">
+          <rect x="40" y="34" width="660" height="196" rx="22" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
+          <text x="80" y="96" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">BET #1 · 50/50 COIN</text>
+          <text x="80" y="158" fill="#111111" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700">+$100 / -$100</text>
+          <g id="pf-rej">
+            <rect x="460" y="106" width="208" height="66" rx="14" fill="#D9381E" />
+            <text x="564" y="150" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">REJECTED ✕</text>
+          </g>
+        </g>
+
+        <!-- Bet 2: +$200 vs -$100 (Accepted) -->
+        <g id="pf-bet2" opacity="0">
+          <rect x="40" y="270" width="660" height="206" rx="22" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" />
+          <text x="80" y="334" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">BET #2 · BREAK-EVEN POINT</text>
+          <text x="80" y="398" fill="#111111" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700">+$200 / -$100</text>
+          <g id="pf-acc">
+            <rect x="460" y="346" width="208" height="66" rx="14" fill="#0F766E" />
+            <text x="564" y="390" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">ACCEPTED ✓</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pf-kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0);
+    tl.fromTo("#pf-title-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.12);
+    tl.fromTo("#pf-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.35);
+
+    tl.fromTo("#pf-bet1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 1.4);
+    tl.fromTo("#pf-rej", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 4.0);
+
+    tl.to("#pf-title-a", { opacity: 0, duration: 0.3 }, 6.8);
+    tl.fromTo("#pf-title-b", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 7.1);
+    tl.fromTo("#pf-bet2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 9.6);
+    tl.fromTo("#pf-acc", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 11.4);
+    tl.to("#pf-bet2", { y: -4, duration: 0.4, ease: "power2.out", immediateRender: false }, 13.8);
+
+    window.__timelines["proof"] = tl;
+    tl.seek(0);
+  </script>
+</template>

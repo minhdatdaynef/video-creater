@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .hk-stage { position: absolute; inset: 0; }
+    .hk-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .hk-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-hot, #D9381E); margin-bottom: 18px; }
+    .hk-title { font-size: 56px; font-weight: 800; line-height: 1.13; letter-spacing: -.03em; }
+    .hk-title .metric { color: var(--color-metric, #1D4ED8); }
+    .hk-title .hot { color: var(--color-hot, #D9381E); }
+    .hk-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .hk-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="10.2" data-beat="hook" data-hold>
+      <div class="hk-head">
+        <div id="hk-kicker" class="hk-kicker">Pricing Illusion</div>
+        <h1 id="hk-title" class="hk-title"><span class="metric">$4 · $7 · $7.50</span><br /><span class="hot">WHO BUYS THE $7?</span></h1>
+      </div>
+      <div id="hk-rule" class="hk-rule"></div>
+
+      <svg class="hk-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Small $4 Cup -->
+        <g id="hk-s">
+          <polygon points="54,196 194,196 176,348 72,348" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" stroke-linejoin="round" />
+          <text x="124" y="282" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="38" font-weight="700">$4</text>
+          <text x="124" y="392" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">SMALL</text>
+        </g>
+
+        <!-- Medium $7 Cup (Trap) -->
+        <g id="hk-m">
+          <polygon points="282,136 458,136 434,348 306,348" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" stroke-linejoin="round" />
+          <text x="370" y="256" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="44" font-weight="700">$7</text>
+          <text x="370" y="392" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">MEDIUM ?</text>
+        </g>
+
+        <!-- Large $7.50 Cup -->
+        <g id="hk-l">
+          <polygon points="520,76 712,76 684,348 548,348" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="5" stroke-linejoin="round" />
+          <text x="616" y="232" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700">$7.50</text>
+          <text x="616" y="392" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">LARGE</text>
+        </g>
+
+        <!-- Bottom Hook Pill -->
+        <g id="hk-pill" opacity="0">
+          <rect x="74" y="422" width="592" height="82" rx="16" fill="#111111" />
+          <text x="370" y="474" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">NOT A PRICING MISTAKE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#hk-m", { y: 14, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.9);
+    tl.fromTo("#hk-l", { y: 14, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 2.1);
+    tl.fromTo("#hk-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 5.4);
+    tl.to("#hk-m", { y: -6, duration: 0.4, ease: "power2.out", immediateRender: false }, 7.8);
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,93 @@
+{
+  "series": "WiredBias",
+  "designSystem": "frame.md v2 (Swiss Vector Explainer, no people/faces)",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "minDurationSec": 60,
+    "targetDurationSec": 75,
+    "maxDurationSec": 75,
+    "crf": 16,
+    "codec": "libx264",
+    "pixelFormat": "yuv420p"
+  },
+  "safeZoneShorts": {
+    "leftPx": 120,
+    "widthPx": 740,
+    "textTopRangePx": [295, 630],
+    "ruleTopPx": 640,
+    "svgStageTopRangePx": [690, 1215],
+    "minFontPx": 28
+  },
+  "palette": {
+    "ground": "#FAF9F6",
+    "dark": "#111111",
+    "ink": "#111111",
+    "muted": "#52525B",
+    "hot": "#D9381E",
+    "cool": "#0F766E",
+    "metric": "#1D4ED8",
+    "hotOnDark": "#FF5A36",
+    "coolOnDark": "#2DD4BF",
+    "metricOnDark": "#60A5FA"
+  },
+  "typography": {
+    "display": "Montserrat",
+    "mono": "JetBrains Mono"
+  },
+  "voiceover": {
+    "engine": "edge-tts",
+    "pythonCommand": "python -m edge_tts",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+6%",
+    "audioCodec": "aac",
+    "audioBitrate": "192k",
+    "sampleRate": 48000
+  },
+  "audioMix": {
+    "transitionPopSfx": true,
+    "transitionPopVolume": 0.16,
+    "bgmVolume": 0.10,
+    "bgmCandidates": [
+      "assets/bgm.mp3",
+      "../.agents/skills/yt-shorts-swiss-vector/resources/bgm.mp3"
+    ],
+    "fallbackClockPulse": true,
+    "fallbackClockPulseSec": 0.75,
+    "fallbackClockPulseVolume": 0.05
+  },
+  "renderPipeline": {
+    "mode": "option-b-snapshot-ffmpeg",
+    "hookFastWindowSec": 5.0,
+    "hookIntervalSecTarget": 1.2,
+    "bodyIntervalSecTarget": 2.2,
+    "bodyIntervalMaxSec": 2.8,
+    "maxSnapshotsPerVideo": 32,
+    "endSilenceMaxSec": 0.2,
+    "checkFlags": "--json --safe-zone shorts --timeout 90000",
+    "snapshotTimeoutMs": 90000
+  },
+  "postingSchedule": {
+    "frequencyPerDay": "1 video/day (max 2/day spaced >= 6-8h once channel matures)",
+    "usAndEuOverlapVnUtc7": "01:30 - 02:30 AM VN (19:30-20:30 CET + 13:30-14:30 EST)",
+    "usPrimeVnUtc7": "02:00 - 03:30 AM VN (14:00-18:00 EST commute & evening peak)",
+    "sundayMorningUsVnUtc7": "20:00 - 22:00 PM VN (08:00-10:00 AM EST Sunday)",
+    "defaultShortsCoverRule": "Hook peak with shocking numbers/paradox visible on Frame 0"
+  },
+  "nonLinearArchetypes": [
+    {
+      "id": "result-first-loop",
+      "structure": "0-5s Paradox Result (withhold answer) -> 5-15s Tension -> 15-30s Mechanism/Interrupt -> 30-48s Dark Climax Escalation -> 48-61s Rapid Counter-Rule + Seam-Loop to t=0"
+    },
+    {
+      "id": "nested-escalation",
+      "structure": "0-5s Open Loop A -> 11-28s Hijack with Loop B -> 29-48s Dark Invert/Scale Up Loop A -> 48-65s Snap Resolution + Seam-Loop to t=0"
+    },
+    {
+      "id": "live-test-interrupt",
+      "structure": "0-5s Force Viewer Choice/Test -> 6-15s Reveal They Fell For It -> 16-48s Neural Glitch + Dark Climax -> 49-65s Break/Loop Ending"
+    }
+  ]
+}

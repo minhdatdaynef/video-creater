@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #FAF9F6;
+        --color-dark: #111111;
+        --color-ink: #111111;
+        --color-muted: #52525B;
+        --color-hot: #D9381E;
+        --color-cool: #0F766E;
+        --color-metric: #1D4ED8;
+        --color-hot-dark: #FF5A36;
+        --color-cool-dark: #2DD4BF;
+        --color-metric-dark: #60A5FA;
+        --font-display: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); font-family: var(--font-display); color: var(--color-ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); }
+      .scene-slot { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61" data-width="1080" data-height="1920">
+      <div id="scene-hook" class="clip scene-slot" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="5.4" data-track-index="0"></div>
+      <div id="scene-setup" class="clip scene-slot" data-composition-id="setup" data-composition-src="compositions/setup.html" data-start="5.4" data-duration="8.3" data-track-index="0"></div>
+      <div id="scene-mechanism" class="clip scene-slot" data-composition-id="mechanism" data-composition-src="compositions/mechanism.html" data-start="13.7" data-duration="10.1" data-track-index="0"></div>
+      <div id="scene-proof" class="clip scene-slot" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="23.8" data-duration="8.6" data-track-index="0"></div>
+      <div id="scene-dark" class="clip scene-slot" data-composition-id="dark" data-composition-src="compositions/dark.html" data-start="32.4" data-duration="10.0" data-track-index="0"></div>
+      <div id="scene-rule" class="clip scene-slot" data-composition-id="rule" data-composition-src="compositions/rule.html" data-start="42.4" data-duration="8.6" data-track-index="0"></div>
+      <div id="scene-takeaway" class="clip scene-slot" data-composition-id="takeaway" data-composition-src="compositions/takeaway.html" data-start="51.0" data-duration="10.0" data-track-index="0"></div>
+
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.15" data-duration="4.80" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="5.65" data-duration="7.49" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="13.95" data-duration="9.24" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b4" class="clip" src="assets/vo/b4.mp3" data-start="24.05" data-duration="7.73" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="32.65" data-duration="9.10" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="42.65" data-duration="7.66" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b7" class="clip" src="assets/vo/b7.mp3" data-start="51.25" data-duration="7.56" data-volume="1" data-track-index="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

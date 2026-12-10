@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-dark, #111111); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ground, #FAF9F6); }
+    .dk-stage { position: absolute; inset: 0; background: var(--color-dark, #111111); }
+    .dk-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .dk-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-metric-dark, #60A5FA); margin-bottom: 18px; }
+    .dk-title { font-size: 54px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; color: var(--color-ground, #FAF9F6); }
+    .dk-title .hot { color: var(--color-hot-dark, #FF5A36); }
+    .dk-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ground, #FAF9F6); transform-origin: left center; }
+    .dk-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="dark" data-width="1080" data-height="1920">
+    <div id="dk-stage" class="clip dk-stage" data-start="0" data-duration="10.0" data-beat="dark" data-hold>
+      <div class="dk-head">
+        <div id="dk-kicker" class="dk-kicker">The Sneaky Twist</div>
+        <h2 id="dk-title" class="dk-title">SAME 1 CENT DROP.<br /><span class="hot">OPPOSITE EFFECT.</span></h2>
+      </div>
+      <div id="dk-rule" class="dk-rule"></div>
+
+      <svg class="dk-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Row 1: Boundary Drop ($10.00 -> $9.99) -->
+        <g id="dk-r1">
+          <rect x="30" y="34" width="680" height="148" rx="16" fill="#1C1C20" stroke="#2DD4BF" stroke-width="5" />
+          <text x="64" y="92" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="36" font-weight="700">$10.00 → $9.99</text>
+          <text x="64" y="146" fill="#2DD4BF" font-family="Montserrat, sans-serif" font-size="30" font-weight="700">LEFT DIGIT DROPS (1 → 9): FEELS HUGE</text>
+        </g>
+
+        <!-- Row 2: Non-Boundary Drop ($10.50 -> $10.49) -->
+        <g id="dk-r2">
+          <rect x="30" y="210" width="680" height="148" rx="16" fill="#1C1C20" stroke="#FF5A36" stroke-width="4" />
+          <text x="64" y="268" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="36" font-weight="700">$10.50 → $10.49</text>
+          <text x="64" y="322" fill="#FF5A36" font-family="Montserrat, sans-serif" font-size="30" font-weight="700">SAME LEFT DIGIT (1 → 1): NO EFFECT</text>
+        </g>
+
+        <!-- Bottom Punchline -->
+        <g id="dk-bot" opacity="0">
+          <rect x="30" y="388" width="680" height="92" rx="16" fill="#1D4ED8" stroke="#60A5FA" stroke-width="4" />
+          <text x="370" y="446" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">IT IS PURELY THE LEFT DIGIT</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dk-rule", { scaleX: 0.4 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#dk-r2", { opacity: 0.65, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.2);
+    tl.fromTo("#dk-bot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 4.1);
+
+    window.__timelines["dark"] = tl;
+    tl.seek(0);
+  </script>
+</template>

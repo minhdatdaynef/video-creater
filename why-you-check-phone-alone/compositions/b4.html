@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
+    .hot { color: #D9381E; }
+    .cool { color: #0F766E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b4" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="10.7" data-beat="b4" data-hold>
+      <div class="head">
+        <div class="kicker">Spotlight Effect</div>
+        <h2 class="title"><span class="hot">LOUD TO YOU.</span><br /><span class="cool">SILENT MOVIE TO THEM.</span></h2>
+      </div>
+      <div id="b4-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <!-- Part 1: Spilled Coffee / Stumbled Word -->
+        <g id="b4-s1">
+          <rect x="44" y="24" width="652" height="122" rx="16" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <text x="370" y="76" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">1 STUMBLE OR SPILL</text>
+          <text x="370" y="120" text-anchor="middle" fill="#111111" font-family="Montserrat, sans-serif" font-size="30" font-weight="800">FEELS DEAFENING INSIDE</text>
+        </g>
+
+        <!-- Part 2: Strangers stuck in their own loops -->
+        <g id="b4-s2" opacity="0">
+          <rect x="44" y="172" width="310" height="142" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4" />
+          <text x="199" y="232" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">STRANGER A</text>
+          <text x="199" y="276" text-anchor="middle" fill="#111111" font-family="Montserrat, sans-serif" font-size="28" font-weight="700">OWN SHOES</text>
+
+          <rect x="386" y="172" width="310" height="142" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="4" />
+          <text x="541" y="232" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">STRANGER B</text>
+          <text x="541" y="276" text-anchor="middle" fill="#111111" font-family="Montserrat, sans-serif" font-size="28" font-weight="700">AWKWARD TEXT</text>
+        </g>
+
+        <!-- Part 3: Own Silent Movie Callout -->
+        <g id="b4-s3" opacity="0">
+          <rect x="44" y="340" width="652" height="132" rx="16" fill="#111111" />
+          <text x="370" y="400" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">EACH BRAIN RUNS ITS OWN</text>
+          <text x="370" y="446" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="32" font-weight="800">PRIVATE SILENT MOVIE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b4-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#b4-s2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.4);
+    tl.fromTo("#b4-s3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 5.1);
+    tl.to("#b4-s3", { y: -6, duration: 0.35, ease: "power2.out", immediateRender: false }, 7.8);
+
+    window.__timelines["b4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

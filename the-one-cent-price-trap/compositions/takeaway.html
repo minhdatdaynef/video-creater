@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .tk-stage { position: absolute; inset: 0; }
+    .tk-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .tk-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-hot, #D9381E); margin-bottom: 18px; }
+    .tk-title { font-size: 52px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+    .tk-title .hot { color: var(--color-hot, #D9381E); }
+    .tk-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .tk-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="takeaway" data-width="1080" data-height="1920">
+    <div id="tk-stage" class="clip tk-stage" data-start="0" data-duration="10.0" data-beat="takeaway" data-hold>
+      <div class="tk-head">
+        <div id="tk-kicker" class="tk-kicker">The Takeaway</div>
+        <h2 id="tk-title" class="tk-title">NOT A DISCOUNT.<br /><span class="hot">A BLINDFOLD.</span></h2>
+      </div>
+      <div id="tk-rule" class="tk-rule"></div>
+
+      <svg class="tk-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Stamp Card -->
+        <g id="tk-card">
+          <rect x="44" y="34" width="652" height="220" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+          <text x="170" y="168" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="68" font-weight="700">DISCOUNT</text>
+          <line x1="138" y1="146" x2="594" y2="146" stroke="#D9381E" stroke-width="10" />
+          <text x="370" y="220" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">MENTAL BLINDFOLD ON $9.99</text>
+        </g>
+
+        <!-- Comment Poll Card -->
+        <g id="tk-poll" opacity="0">
+          <rect x="44" y="294" width="652" height="176" rx="18" fill="#111111" />
+          <text x="370" y="354" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">WHICH FOOLS YOU MORE?</text>
+          <rect x="112" y="380" width="220" height="60" rx="12" fill="#D9381E" />
+          <text x="222" y="421" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">.99</text>
+          <rect x="408" y="380" width="220" height="60" rx="12" fill="#0F766E" />
+          <text x="518" y="421" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">.95</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tk-rule", { scaleX: 0.4 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#tk-poll", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.8);
+
+    window.__timelines["takeaway"] = tl;
+    tl.seek(0);
+  </script>
+</template>

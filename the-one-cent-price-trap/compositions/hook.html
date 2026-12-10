@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .hk-stage { position: absolute; inset: 0; }
+    .hk-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .hk-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-hot, #D9381E); margin-bottom: 18px; }
+    .hk-title { font-size: 56px; font-weight: 800; line-height: 1.13; letter-spacing: -.03em; }
+    .hk-title .hot { color: var(--color-hot, #D9381E); }
+    .hk-title .metric { color: var(--color-metric, #1D4ED8); }
+    .hk-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .hk-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage" class="clip hk-stage" data-start="0" data-duration="5.4" data-beat="hook" data-hold>
+      <div class="hk-head">
+        <div id="hk-kicker" class="hk-kicker">Pricing Trap</div>
+        <h1 id="hk-title" class="hk-title"><span class="metric">$9.99</span> IS NOT<br /><span class="hot">TEN DOLLARS.</span></h1>
+      </div>
+      <div id="hk-rule" class="hk-rule"></div>
+
+      <svg class="hk-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Main Price Tag Card -->
+        <g id="hk-card-base">
+          <rect x="44" y="34" width="652" height="240" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+          <text x="86" y="102" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">STORE PRICE TAG</text>
+          <text x="150" y="218" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="112" font-weight="700">$9.99</text>
+        </g>
+
+        <!-- Minus 1 Cent Tag -->
+        <g id="hk-minus" opacity="0">
+          <rect x="466" y="54" width="206" height="64" rx="12" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <text x="569" y="97" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">- $0.01</text>
+        </g>
+
+        <!-- Brain Filter Box on Digit 9 -->
+        <g id="hk-focus" opacity="0">
+          <rect x="208" y="122" width="84" height="114" rx="12" fill="none" stroke="#D9381E" stroke-width="6" />
+          <line x1="250" y1="238" x2="250" y2="320" stroke="#D9381E" stroke-width="5" stroke-dasharray="10 8" />
+        </g>
+
+        <!-- Bottom Verdict Pill -->
+        <g id="hk-pill" opacity="0">
+          <rect x="44" y="324" width="652" height="136" rx="18" fill="#111111" />
+          <text x="370" y="384" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">YOUR BRAIN READS:</text>
+          <text x="370" y="434" text-anchor="middle" fill="#FF5A36" font-family="Montserrat, sans-serif" font-size="40" font-weight="800">"ONLY $9 DOLLARS"</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#hk-minus", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.1);
+    tl.fromTo("#hk-focus", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.3);
+    tl.fromTo("#hk-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 3.6);
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
+    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
+    .hot { color: #D9381E; }
+    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="b2" data-width="1080" data-height="1920">
+    <div class="clip stage" data-start="0" data-duration="10.6" data-beat="b2" data-hold>
+      <div class="head">
+        <div class="kicker">Micro-Habit</div>
+        <h2 class="title">UNLOCK. SWIPE TWICE.<br /><span class="hot">SPOTLIGHT SNAPS ON.</span></h2>
+      </div>
+      <div id="b2-rule" class="rule"></div>
+
+      <svg class="svg" viewBox="0 0 740 520" fill="none">
+        <!-- Part 1: Room Entry Dots (no faces/people) -->
+        <rect x="44" y="24" width="652" height="256" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <circle cx="140" cy="110" r="18" fill="#52525B" />
+        <circle cx="240" cy="76" r="18" fill="#52525B" />
+        <circle cx="500" cy="76" r="18" fill="#52525B" />
+        <circle cx="600" cy="110" r="18" fill="#52525B" />
+        <circle cx="160" cy="214" r="18" fill="#52525B" />
+        <circle cx="580" cy="214" r="18" fill="#52525B" />
+
+        <!-- Spotlight Cone -->
+        <polygon id="b2-cone" points="370,32 276,246 464,246" fill="#D9381E" opacity="0" />
+        <circle cx="370" cy="186" r="30" fill="#D9381E" />
+        <text x="370" y="195" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">U</text>
+
+        <!-- Part 2: Phone Blank Swipes -->
+        <g id="b2-swipe" opacity="0">
+          <rect x="44" y="302" width="652" height="90" rx="14" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <text x="80" y="357" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">0 TEXTS</text>
+          <text x="660" y="357" text-anchor="end" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">SWIPE → SWIPE → LOCK</text>
+        </g>
+
+        <!-- Part 3: Stage Light Badge -->
+        <g id="b2-lock" opacity="0">
+          <rect x="44" y="408" width="652" height="76" rx="14" fill="#111111" />
+          <text x="370" y="456" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">ALL EYES LOCKED ON YOUR SHOES?</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b2-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo("#b2-swipe", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.2);
+    tl.fromTo("#b2-cone", { opacity: 0 }, { opacity: 0.22, duration: 0.4, ease: "power3.out" }, 4.8);
+    tl.fromTo("#b2-lock", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 7.5);
+
+    window.__timelines["b2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

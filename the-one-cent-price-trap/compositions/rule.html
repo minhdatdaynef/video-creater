@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #FAF9F6); font-family: var(--font-display, "Montserrat", sans-serif); color: var(--color-ink, #111111); }
+    .rl-stage { position: absolute; inset: 0; }
+    .rl-head { position: absolute; left: 120px; top: 300px; width: 740px; }
+    .rl-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-cool, #0F766E); margin-bottom: 18px; }
+    .rl-title { font-size: 52px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+    .rl-title .cool { color: var(--color-cool, #0F766E); }
+    .rl-rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: var(--color-ink, #111111); transform-origin: left center; }
+    .rl-svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="rule" data-width="1080" data-height="1920">
+    <div id="rl-stage" class="clip rl-stage" data-start="0" data-duration="8.6" data-beat="rule" data-hold>
+      <div class="rl-head">
+        <div id="rl-kicker" class="rl-kicker">Your Counter-Rule</div>
+        <h2 id="rl-title" class="rl-title">ALWAYS ROUND UP<br /><span class="cool">OUT LOUD.</span></h2>
+      </div>
+      <div id="rl-rule" class="rl-rule"></div>
+
+      <svg class="rl-svg" viewBox="0 0 740 520" fill="none">
+        <!-- Left Box: Fake Tag -->
+        <g id="rl-left">
+          <rect x="30" y="64" width="276" height="220" rx="18" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
+          <text x="168" y="136" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">SHELF SAYS</text>
+          <text x="168" y="220" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="68" font-weight="700">$9.99</text>
+        </g>
+
+        <!-- Center Arrow -->
+        <g id="rl-mid">
+          <line x1="324" y1="174" x2="404" y2="174" stroke="#111111" stroke-width="6" />
+          <polygon points="396,156 426,174 396,192" fill="#111111" />
+        </g>
+
+        <!-- Right Box: Brain Reset -->
+        <g id="rl-right">
+          <rect x="434" y="64" width="276" height="220" rx="18" fill="#ECFDF5" stroke="#0F766E" stroke-width="5" />
+          <text x="572" y="136" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">SAY OUT LOUD</text>
+          <text x="572" y="220" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="68" font-weight="700">$10</text>
+        </g>
+
+        <!-- Bottom Summary Pill -->
+        <g id="rl-bot" opacity="0">
+          <rect x="30" y="336" width="680" height="128" rx="16" fill="#111111" />
+          <text x="370" y="394" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">INSTANT ILLUSION BREAK:</text>
+          <text x="370" y="438" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="30" font-weight="700">"WOULD I STILL BUY THIS AT $10?"</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rl-rule", { scaleX: 0.4 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#rl-right", { opacity: 0.7, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 1.6);
+    tl.fromTo("#rl-bot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 3.8);
+
+    window.__timelines["rule"] = tl;
+    tl.seek(0);
+  </script>
+</template>
