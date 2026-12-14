@@ -1,54 +1,132 @@
-<template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
-    .stage { position: absolute; inset: 0; }
-    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
-    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
-    .hot { color: #D9381E; }
-    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
-    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
-  </style>
-
-  <div id="root" data-composition-id="b6" data-width="1080" data-height="1920">
-    <div class="clip stage" data-start="0" data-duration="10.3" data-beat="b6" data-hold>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .cool { color: #0F766E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b6" data-duration="8.1">
       <div class="head">
-        <div class="kicker">The Feedback Loop</div>
-        <h2 class="title">EVERY DODGE<br /><span class="hot">FEEDS THE HABIT.</span></h2>
+        <div class="kicker">06 · DROP THE SHIELD</div>
+        <h1 class="title">POCKET PHONE.<br /><span class="cool">LOOK UP. WALK TALL.</span></h1>
       </div>
-      <div id="b6-rule" class="rule"></div>
+      <div class="rule"></div>
 
-      <svg class="svg" viewBox="0 0 740 520" fill="none">
-        <!-- Step 1: Hide Behind Glass -->
-        <g id="b6-s1">
-          <rect x="44" y="24" width="652" height="114" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
-          <text x="370" y="92" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">1 · HIDE BEHIND DEAD GLASS</text>
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Red Glass Shield to Smash (0.0 -> 0.65s) -->
+        <g id="b6-shield">
+          <rect x="405" y="115" width="180" height="270" rx="22" fill="#FEF2F2" stroke="#D9381E" stroke-width="6" />
+          <text x="495" y="255" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">SHIELD</text>
         </g>
 
-        <!-- Step 2: Crowds Feel Hostile -->
-        <g id="b6-s2" opacity="0">
-          <rect x="44" y="164" width="652" height="114" rx="14" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
-          <text x="370" y="232" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">2 · CROWDS LOOK HOSTILE</text>
+        <!-- Smash Fx -->
+        <g id="b6-smash-fx" transform="translate(495, 250)" opacity="0" visibility="hidden">
+          <circle id="b6-ring" cx="0" cy="0" r="28" fill="none" stroke="#0F766E" stroke-width="7" />
+          <path d="M-75,-65 L-35,-25 M75,-65 L35,-25 M-85,10 L-40,5 M85,10 L40,5" stroke="#D9381E" stroke-width="6" stroke-linecap="round" />
         </g>
 
-        <!-- Step 3: Reflex Fires 2X Faster -->
-        <g id="b6-s3" opacity="0">
-          <rect x="44" y="304" width="652" height="156" rx="16" fill="#111111" />
-          <text x="370" y="366" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">3 · GRAB FIRES 2X FASTER</text>
-          <text x="370" y="420" text-anchor="middle" fill="#FF5A36" font-family="Montserrat, sans-serif" font-size="30" font-weight="800">TOMORROW OUTSIDE</text>
+        <!-- Phone Pocketed Green Card (0.7 -> 3.8s) -->
+        <g transform="translate(380, 125)">
+          <g id="b6-pocket" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="265" height="225" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="6" />
+            <text x="132" y="102" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="34" font-weight="900">POCKETED ✓</text>
+            <text x="132" y="156" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">0 HEADS TURN</text>
+          </g>
+        </g>
+
+        <!-- Beat 23-24: Stranger Approaching Loop -->
+        <g id="b6-loop" opacity="0" visibility="hidden">
+          <polygon points="180,35 75,442 285,442" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" stroke-dasharray="10 6" />
+          <circle id="b6-stranger" cx="620" cy="340" r="28" fill="#D9381E" stroke="#111111" stroke-width="4.5" />
+          <text x="620" y="290" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">STRANGER</text>
+        </g>
+
+        <g id="b6-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b6-p1" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">DROP THE SHIELD</text>
+          <text id="b6-p2" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">LOOK UP · WALK TALL</text>
+          <text id="b6-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">OR KEEP HIDING?</text>
+          <text id="b6-p4" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">STRANGER APPROACHING -&gt;</text>
         </g>
       </svg>
     </div>
-  </div>
 
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b6-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#b6-s2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.3);
-    tl.fromTo("#b6-s3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 4.9);
-    tl.to("#b6-s3", { y: -6, duration: 0.3, ease: "power2.out", immediateRender: false }, 7.5);
+    <script>
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const mascotLayer = document.getElementById("b6-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 185, y: 444, scale: 1.15, initialMood: "angry" });
 
-    window.__timelines["b6"] = tl;
-    tl.seek(0);
-  </script>
-</template>
+      const mallet = document.createElementNS(SVG_NS, "g");
+      mallet.innerHTML = `
+        <line x1="0" y1="0" x2="66" y2="-42" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+        <rect x="52" y="-76" width="40" height="66" rx="10" transform="rotate(-32 72 -43)" fill="#0F766E" stroke="#111111" stroke-width="4" />
+      `;
+      rig.propSlot.appendChild(mallet);
+
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b6"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "angry"], [0.75, "yay"], [3.8, "oops"], [5.9, "panic"]]);
+
+      // Beat 21 (0.0-1.9s): Jump & Smash red shield at 0.65s
+      rig.setPoseImmediate("windup");
+      tl.to(rig.anchor, { x: 275, y: 375, duration: 0.3, ease: "power2.out" }, 0.2);
+      tl.to(rig.anchor, { y: 444, duration: 0.25, ease: "power3.in" }, 0.5);
+      rig.poseTo(tl, "smash", 0.45, 0.22, "power3.in");
+      tl.set("#b6-shield", { autoAlpha: 0 }, 0.68);
+      tl.set("#b6-smash-fx", { autoAlpha: 1 }, 0.68);
+      tl.fromTo("#b6-ring", { scale: 0.3, opacity: 1, svgOrigin: "0 0" }, { scale: 3.4, opacity: 0, duration: 0.38, ease: "power2.out" }, 0.68);
+      tl.set("#b6-smash-fx", { autoAlpha: 0 }, 1.06);
+      tl.set(mallet, { autoAlpha: 0 }, 0.85);
+      tl.to(rig.anchor, { x: 185, duration: 0.3, ease: "power2.out" }, 0.82);
+      rig.poseTo(tl, "yay", 0.82, 0.25);
+      tl.fromTo("#b6-pocket", { autoAlpha: 0, scale: 0.75, svgOrigin: "132 112" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.75);
+
+      // Beat 22 (1.9-3.8s): Look Up, Walk Tall
+      tl.to(rig.anchor, { x: 245, duration: 1.6, ease: "power1.inOut" }, 1.9);
+      ["walkA", "walkB", "yay"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 1.9 + idx * 0.55, 0.42, "sine.inOut");
+      });
+      tl.set("#b6-p1", { opacity: 0 }, 1.9);
+      tl.set("#b6-p2", { opacity: 1 }, 1.9);
+
+      // Beat 23 (3.8-5.9s): Or Keep Hiding? Spotlight looms behind
+      tl.set("#b6-pocket", { autoAlpha: 0 }, 3.78);
+      tl.fromTo("#b6-loop", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28 }, 3.8);
+      tl.to(rig.anchor, { x: 185, duration: 0.4, ease: "power2.out" }, 3.8);
+      rig.poseTo(tl, "tap", 3.85, 0.25);
+      tl.set("#b6-p2", { opacity: 0 }, 3.8);
+      tl.set("#b6-p3", { opacity: 1 }, 3.8);
+
+      // Beat 24 (5.9-8.1s): Stranger dot slides toward Mascot -> Causal Seam-Loop to 0.0s
+      tl.to("#b6-stranger", { x: -240, duration: 2.0, ease: "power1.inOut" }, 5.9);
+      tl.to(rig.anchor, { x: 255, duration: 1.9, ease: "power1.inOut" }, 5.9);
+      rig.poseTo(tl, "walkA", 5.95, 0.35);
+      rig.poseTo(tl, "panic", 6.9, 0.35);
+      tl.set("#b6-p3", { opacity: 0 }, 5.9);
+      tl.set("#b6-p4", { opacity: 1 }, 5.9);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

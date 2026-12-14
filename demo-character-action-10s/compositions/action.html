@@ -1,0 +1,377 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+    .stage { position: absolute; inset: 0; }
+    .bg-layer { position: absolute; inset: 0; background: #FAF9F6; }
+    .dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(#111111 1.6px, transparent 1.6px);
+      background-size: 36px 36px;
+      opacity: 0.09;
+    }
+    .prog-track { position: absolute; left: 120px; top: 268px; width: 740px; height: 8px; background: rgba(17,17,17,0.12); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 100%; height: 100%; background: #D9381E; transform-origin: left center; }
+
+    .head-wrap { position: absolute; left: 120px; top: 300px; width: 740px; height: 290px; }
+    .cap-block { position: absolute; left: 0; top: 0; width: 740px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .title { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -.03em; }
+    .rule { position: absolute; left: 120px; top: 608px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+
+    .action-svg { position: absolute; left: 120px; top: 640px; width: 740px; height: 590px; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="action" data-width="1080" data-height="1920">
+    <div id="act-stage" class="clip stage" data-start="0" data-duration="10" data-hold>
+      <div id="bg-layer" class="bg-layer"></div>
+      <div id="dot-grid" class="dot-grid"></div>
+
+      <!-- Continuous 10s progress bar -->
+      <div class="prog-track">
+        <div id="prog-fill" class="prog-fill"></div>
+      </div>
+
+      <!-- Top Caption Phases (strictly non-overlapping visibility) -->
+      <div class="head-wrap">
+        <div id="cap-1" class="cap-block">
+          <div class="kicker" style="color:#0F766E;">01 · Mindless Tap</div>
+          <h1 class="title">TAP <span style="color:#0F766E;">"START FREE"</span><br />WITHOUT THINKING.</h1>
+        </div>
+
+        <div id="cap-2" class="cap-block" style="opacity:0; visibility:hidden;">
+          <div class="kicker" style="color:#60A5FA;">02 · Day 7 Ambush</div>
+          <h2 class="title" style="color:#FAF9F6;">TRAP SNAPS SHUT.<br /><span style="color:#FF5A36;">CARD LOCKED!</span></h2>
+        </div>
+
+        <div id="cap-3" class="cap-block" style="opacity:0; visibility:hidden;">
+          <div class="kicker" style="color:#0F766E;">03 · Counter-Smash</div>
+          <h2 class="title">CANCEL AT 00:05.<br /><span style="color:#0F766E;">TRAP BROKEN ✓</span></h2>
+        </div>
+      </div>
+
+      <div id="act-rule" class="rule"></div>
+
+      <!-- Full 30fps Character + Action Stage -->
+      <svg id="stage-shake" class="action-svg" viewBox="0 0 740 590" fill="none">
+        <!-- Floor Ground Line -->
+        <line id="floor-line" x1="20" y1="490" x2="720" y2="490" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+
+        <!-- Dynamic Floor Shadows -->
+        <ellipse id="hero-shadow" cx="220" cy="496" rx="68" ry="12" fill="#111111" opacity="0.16" />
+        <ellipse id="prop-shadow" cx="530" cy="496" rx="88" ry="12" fill="#111111" opacity="0.14" />
+
+        <!-- RIGHT SIDE PROP: FLOATING PHONE + TRAP JAWS + SHARDS + CANCEL STAMP -->
+        <g transform="translate(530, 310)">
+        <g id="prop-group">
+          <!-- Red Danger Glow Ring on Trap -->
+          <circle id="trap-pulse" cx="0" cy="0" r="145" fill="none" stroke="#FF5A36" stroke-width="6" opacity="0" />
+
+          <!-- Phone Card Body -->
+          <g id="phone-card">
+            <rect x="-92" y="-128" width="184" height="256" rx="22" fill="#FFFFFF" stroke="#111111" stroke-width="6" />
+            <rect id="phone-screen" x="-74" y="-98" width="148" height="196" rx="12" fill="#ECFDF5" />
+
+            <!-- State A: START FREE -->
+            <g id="phone-free">
+              <rect x="-56" y="-26" width="112" height="52" rx="10" fill="#0F766E" />
+              <text x="0" y="9" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="28" font-weight="900">FREE</text>
+              <text x="0" y="-56" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">DAY 1</text>
+            </g>
+
+            <!-- State B: LOCKED -$19 -->
+            <g id="phone-locked" opacity="0" visibility="hidden">
+              <rect x="-60" y="-32" width="120" height="60" rx="10" fill="#D9381E" />
+              <text x="0" y="9" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">-$19</text>
+              <text x="0" y="-56" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">DAY 7</text>
+            </g>
+          </g>
+
+          <!-- Giant Mechanical Trap Jaws (hidden initially) -->
+          <g id="jaw-top" opacity="0">
+            <path d="M-126,-160 L126,-160 L126,-110 L96,-80 L64,-110 L32,-80 L0,-110 L-32,-80 L-64,-110 L-96,-80 L-126,-110 Z" fill="#D9381E" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+          </g>
+          <g id="jaw-bot" opacity="0">
+            <path d="M-126,160 L126,160 L126,110 L96,80 L64,110 L32,80 L0,110 L-32,80 L-64,110 L-96,80 L-126,110 Z" fill="#D9381E" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Flying Shattered Red Shards on Smash -->
+          <g id="shards" opacity="0">
+            <polygon id="sh1" points="-20,-15 24,-10 8,20" fill="#D9381E" stroke="#111111" stroke-width="4" />
+            <polygon id="sh2" points="-15,-20 20,8 -10,22" fill="#D9381E" stroke="#111111" stroke-width="4" />
+            <polygon id="sh3" points="-22,0 16,-18 18,16" fill="#FF5A36" stroke="#111111" stroke-width="4" />
+            <polygon id="sh4" points="-16,-12 22,-4 0,24" fill="#D9381E" stroke="#111111" stroke-width="4" />
+          </g>
+
+          <!-- Teal CANCELLED Victory Shield -->
+          <g transform="translate(46, 0)">
+            <g id="stamp-cancelled" opacity="0" visibility="hidden">
+              <rect x="-136" y="-58" width="272" height="116" rx="18" fill="#0F766E" stroke="#111111" stroke-width="6" />
+              <text x="0" y="13" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800">CANCELLED ✓</text>
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <!-- LEFT/CENTER ARTICULATED CHARACTER RIG ("WiredBot") -->
+        <g id="hero-root" transform="translate(220, 490)">
+          <!-- Legs (hip pivots cleanly at 0,0) -->
+          <g transform="translate(-18, -112)">
+            <g id="hero-leg-l">
+              <line x1="0" y1="0" x2="-4" y2="98" stroke="#111111" stroke-width="16" stroke-linecap="round" />
+              <ellipse cx="4" cy="104" rx="20" ry="10" fill="#111111" />
+            </g>
+          </g>
+          <g transform="translate(18, -112)">
+            <g id="hero-leg-r">
+              <line x1="0" y1="0" x2="4" y2="98" stroke="#111111" stroke-width="16" stroke-linecap="round" />
+              <ellipse cx="12" cy="104" rx="20" ry="10" fill="#111111" />
+            </g>
+          </g>
+
+          <!-- Upper Body Wrapper (Squash & Stretch from hips) -->
+          <g id="hero-body">
+            <!-- Back Arm (Left shoulder at -36, -218) -->
+            <g transform="translate(-36, -218)">
+              <g id="hero-arm-l">
+                <path d="M0,0 Q-32,46 -16,94" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none" />
+                <circle cx="-16" cy="98" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+              </g>
+            </g>
+
+            <!-- Torso -->
+            <g id="hero-torso">
+              <rect x="-44" y="-234" width="88" height="128" rx="34" fill="#FFFFFF" stroke="#111111" stroke-width="6" />
+              <rect x="-20" y="-196" width="40" height="46" rx="10" fill="#1D4ED8" />
+            </g>
+
+            <!-- Head Group (Neck pivot at 0, -240) -->
+            <g transform="translate(0, -240)">
+              <g id="hero-head">
+                <g transform="translate(0, -56)">
+                  <circle cx="0" cy="0" r="56" fill="#FFFFFF" stroke="#111111" stroke-width="6" />
+                  <line x1="0" y1="-56" x2="0" y2="-82" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+                  <circle id="hero-beacon" cx="0" cy="-88" r="10" fill="#0F766E" stroke="#111111" stroke-width="4" />
+
+                  <g id="hero-brows">
+                    <line id="brow-l" x1="-28" y1="-22" x2="-6" y2="-22" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+                    <line id="brow-r" x1="8" y1="-22" x2="30" y2="-22" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+                  </g>
+
+                  <g id="eyes-normal">
+                    <circle cx="-16" cy="-4" r="7" fill="#111111" />
+                    <circle cx="18" cy="-4" r="7" fill="#111111" />
+                  </g>
+
+                  <g id="eyes-scared" opacity="0">
+                    <circle cx="-16" cy="-4" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+                    <circle cx="-15" cy="-4" r="4" fill="#D9381E" />
+                    <circle cx="18" cy="-4" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+                    <circle cx="19" cy="-4" r="4" fill="#D9381E" />
+                  </g>
+
+                  <g id="eyes-happy" opacity="0">
+                    <path d="M-26,-2 Q-16,-14 -6,-2" stroke="#0F766E" stroke-width="6" stroke-linecap="round" fill="none" />
+                    <path d="M8,-2 Q18,-14 28,-2" stroke="#0F766E" stroke-width="6" stroke-linecap="round" fill="none" />
+                  </g>
+
+                  <path id="mouth-calm" d="M-12,20 Q2,28 16,20" stroke="#111111" stroke-width="5" stroke-linecap="round" fill="none" />
+                  <ellipse id="mouth-shock" cx="2" cy="24" rx="12" ry="15" fill="#D9381E" stroke="#111111" stroke-width="4" opacity="0" />
+                  <path id="mouth-win" d="M-18,16 Q2,38 22,16 Z" fill="#0F766E" stroke="#111111" stroke-width="4" opacity="0" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Front Arm (Right shoulder at 36, -218) -->
+            <g transform="translate(36, -218)">
+              <g id="hero-arm-r">
+                <path d="M0,0 Q38,34 56,58" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none" />
+                <circle cx="60" cy="62" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+                <g id="hero-mallet" opacity="0" transform="translate(60, 62)">
+                  <line x1="0" y1="0" x2="26" y2="-64" stroke="#111111" stroke-width="10" stroke-linecap="round" />
+                  <rect x="-4" y="-92" width="64" height="36" rx="8" fill="#0F766E" stroke="#111111" stroke-width="5" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Set initial transform origins cleanly on local (0,0) joint sockets
+    gsap.set("#hero-leg-l, #hero-leg-r, #hero-arm-l, #hero-arm-r, #hero-head", { svgOrigin: "0 0" });
+    gsap.set("#hero-body", { svgOrigin: "0 -100" });
+    gsap.set("#hero-shadow", { transformOrigin: "center center" });
+
+    // 0. Continuous 10s Progress & Subtle Background Drift
+    tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 10, ease: "none" }, 0);
+    tl.fromTo("#dot-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "-120px -60px", duration: 10, ease: "none" }, 0);
+    tl.fromTo("#act-rule", { scaleX: 0.25 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0);
+
+    // Subtle floating phone bob before trap (0..3.1s)
+    tl.fromTo("#prop-group", { y: 0 }, { y: -14, duration: 0.75, ease: "sine.inOut", repeat: 3, yoyo: true }, 0);
+
+    // =========================================================================
+    // ACT 1 (0.0s - 3.1s): Character strides briskly right & taps "Start Free"
+    // =========================================================================
+    tl.fromTo("#hero-root", { x: 110, y: 490 }, { x: 250, y: 490, duration: 2.3, ease: "power1.inOut" }, 0);
+    tl.fromTo("#hero-shadow", { attr: { cx: 110 } }, { attr: { cx: 250 }, duration: 2.3, ease: "power1.inOut" }, 0);
+
+    // 4 alternating walk strides (offset head lead + opposite arms)
+    const steps = [0.0, 0.55, 1.10, 1.65];
+    steps.forEach((t, idx) => {
+      const dir = idx % 2 === 0 ? 1 : -1;
+      tl.to("#hero-leg-l", { rotation: 24 * dir, duration: 0.27, ease: "sine.inOut", immediateRender: false }, t);
+      tl.to("#hero-leg-r", { rotation: -24 * dir, duration: 0.27, ease: "sine.inOut", immediateRender: false }, t);
+      tl.to("#hero-arm-l", { rotation: -22 * dir, duration: 0.27, ease: "sine.inOut", immediateRender: false }, t + 0.04);
+      tl.to("#hero-arm-r", { rotation: 18 * dir, duration: 0.27, ease: "sine.inOut", immediateRender: false }, t + 0.04);
+      tl.to("#hero-body", { y: -12, scaleY: 1.03, scaleX: 0.97, duration: 0.22, ease: "power1.out", immediateRender: false }, t);
+      tl.to("#hero-body", { y: 0, scaleY: 1, scaleX: 1, duration: 0.25, ease: "power1.in", immediateRender: false }, t + 0.25);
+    });
+    // Settle stance + reach right arm to tap phone (2.25s..2.9s)
+    tl.to("#hero-leg-l, #hero-leg-r, #hero-arm-l", { rotation: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.2);
+    tl.to("#hero-head", { rotation: 6, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.2);
+    tl.to("#hero-arm-r", { rotation: -28, duration: 0.28, ease: "power2.out", immediateRender: false }, 2.25);
+    tl.to("#phone-card", { scale: 0.93, duration: 0.12, ease: "power2.in", transformOrigin: "center center" }, 2.55);
+    tl.to("#phone-card", { scale: 1, duration: 0.18, ease: "back.out(1.6)", transformOrigin: "center center", immediateRender: false }, 2.68);
+
+    // Quick natural eye blink at 1.1s
+    tl.to("#eyes-normal", { scaleY: 0.1, duration: 0.07, transformOrigin: "center center" }, 1.1);
+    tl.to("#eyes-normal", { scaleY: 1, duration: 0.09, immediateRender: false }, 1.18);
+
+    // =========================================================================
+    // ACT 2 (3.1s - 6.15s): Anticipation -> TRAP SNAPS SHUT -> Dark Shock Take!
+    // =========================================================================
+    // Swap Title Cap 1 -> Cap 2 cleanly
+    tl.to("#cap-1", { opacity: 0, duration: 0.14, ease: "power2.in" }, 3.05);
+    tl.set("#cap-1", { opacity: 0, visibility: "hidden" }, 3.20);
+    tl.set("#cap-2", { visibility: "visible" }, 3.28);
+    tl.fromTo("#cap-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 3.30);
+
+    // Anticipation squash right before trap hits (3.05..3.32)
+    tl.to("#hero-body", { scaleY: 0.90, scaleX: 1.09, y: 8, duration: 0.24, ease: "power2.out", immediateRender: false }, 3.05);
+
+    // 3.35s: SNAP! Dark #111111 flash + Red Jaws slam + Scared Character Take!
+    tl.to("#bg-layer", { backgroundColor: "#111111", duration: 0.14 }, 3.32);
+    tl.to("#dot-grid", { opacity: 0.04, duration: 0.14 }, 3.32);
+    tl.to("#act-rule", { backgroundColor: "#FAF9F6", duration: 0.14 }, 3.32);
+    tl.to("#floor-line", { stroke: "#FAF9F6", duration: 0.14 }, 3.32);
+
+    // Switch Phone to -$19 LOCKED
+    tl.set("#phone-free", { opacity: 0, visibility: "hidden" }, 3.33);
+    tl.to("#phone-screen", { fill: "#FEF2F2", duration: 0.12 }, 3.33);
+    tl.set("#phone-locked", { visibility: "visible" }, 3.35);
+    tl.to("#phone-locked", { opacity: 1, duration: 0.14 }, 3.35);
+
+    // Jaws slam from open to locked
+    tl.fromTo("#jaw-top", { y: -110, opacity: 0 }, { y: -18, opacity: 1, duration: 0.2, ease: "power4.in" }, 3.22);
+    tl.fromTo("#jaw-bot", { y: 110, opacity: 0 }, { y: 18, opacity: 1, duration: 0.2, ease: "power4.in" }, 3.22);
+    tl.fromTo("#trap-pulse", { scale: 0.65, opacity: 0.9 }, { scale: 1.35, opacity: 0, duration: 0.45, ease: "power2.out", transformOrigin: "center center" }, 3.38);
+
+    // Character Shock Take (jump recoil + wide eyes + "O" mouth + arms fly unevenly)
+    tl.to("#hero-root", { x: 185, y: 446, duration: 0.16, ease: "power3.out", immediateRender: false }, 3.35);
+    tl.to("#hero-root", { x: 185, y: 490, duration: 0.22, ease: "power2.in", immediateRender: false }, 3.51);
+    tl.to("#hero-shadow", { attr: { cx: 185, rx: 46 }, duration: 0.16, immediateRender: false }, 3.35);
+    tl.to("#hero-shadow", { attr: { cx: 185, rx: 68 }, duration: 0.22, immediateRender: false }, 3.51);
+
+    tl.to("#hero-body", { scaleY: 1.14, scaleX: 0.88, y: 0, duration: 0.15, ease: "power3.out", immediateRender: false }, 3.35);
+    tl.to("#hero-body", { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(1.6)", immediateRender: false }, 3.52);
+    tl.to("#hero-head", { rotation: -14, duration: 0.16, ease: "power3.out", immediateRender: false }, 3.35);
+    tl.to("#hero-arm-l", { rotation: 62, duration: 0.18, ease: "power3.out", immediateRender: false }, 3.35);
+    tl.to("#hero-arm-r", { rotation: -78, duration: 0.18, ease: "power3.out", immediateRender: false }, 3.35);
+
+    // Swap eyes & mouth to shocked
+    tl.to("#eyes-normal, #mouth-calm", { opacity: 0, duration: 0.08 }, 3.33);
+    tl.to("#eyes-scared, #mouth-shock", { opacity: 1, duration: 0.08 }, 3.35);
+    tl.to("#hero-beacon", { fill: "#FF5A36", duration: 0.12 }, 3.35);
+    tl.to("#brow-l", { y: -10, rotation: -16, transformOrigin: "center center", duration: 0.14 }, 3.35);
+    tl.to("#brow-r", { y: -10, rotation: 16, transformOrigin: "center center", duration: 0.14 }, 3.35);
+
+    // Brief shake on hero stage on snap
+    tl.to("#stage-shake", { x: -8, duration: 0.05, ease: "none" }, 3.36);
+    tl.to("#stage-shake", { x: 8, duration: 0.05, ease: "none", immediateRender: false }, 3.41);
+    tl.to("#stage-shake", { x: -4, duration: 0.05, ease: "none", immediateRender: false }, 3.46);
+    tl.to("#stage-shake", { x: 0, duration: 0.05, ease: "none", immediateRender: false }, 3.51);
+
+    // =========================================================================
+    // ACT 3 (6.15s - 10.0s): Determine Squash -> Leap & SMASH -> Cancelled Victory!
+    // =========================================================================
+    // Swap Cap 2 -> Cap 3 + return bright ground before leap charge
+    tl.to("#cap-2", { opacity: 0, duration: 0.14 }, 6.12);
+    tl.set("#cap-2", { opacity: 0, visibility: "hidden" }, 6.26);
+    tl.set("#cap-3", { visibility: "visible" }, 6.32);
+    tl.fromTo("#cap-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 6.34);
+
+    tl.to("#bg-layer", { backgroundColor: "#FAF9F6", duration: 0.2 }, 6.18);
+    tl.to("#dot-grid", { opacity: 0.09, duration: 0.2 }, 6.18);
+    tl.to("#act-rule", { backgroundColor: "#111111", duration: 0.2 }, 6.18);
+    tl.to("#floor-line", { stroke: "#111111", duration: 0.2 }, 6.18);
+
+    // Hero switches to fierce expression & pulls out Teal Mallet
+    tl.to("#eyes-scared, #mouth-shock", { opacity: 0, duration: 0.1 }, 6.15);
+    tl.to("#eyes-normal, #mouth-calm", { opacity: 1, duration: 0.1 }, 6.18);
+    tl.to("#brow-l", { y: 4, rotation: 22, duration: 0.18, immediateRender: false }, 6.18);
+    tl.to("#brow-r", { y: 4, rotation: -22, duration: 0.18, immediateRender: false }, 6.18);
+    tl.to("#hero-beacon", { fill: "#0F766E", duration: 0.15 }, 6.18);
+    tl.to("#hero-mallet", { opacity: 1, duration: 0.18 }, 6.18);
+
+    // 6.20s - 6.55s: Deep Anticipation Crouch (volume-conserving squash!)
+    tl.to("#hero-body", { scaleY: 0.78, scaleX: 1.22, y: 22, duration: 0.32, ease: "power2.out", immediateRender: false }, 6.20);
+    tl.to("#hero-head", { rotation: 10, duration: 0.25, immediateRender: false }, 6.20);
+    tl.to("#hero-arm-r", { rotation: -125, duration: 0.3, ease: "power2.out", immediateRender: false }, 6.20);
+
+    // 6.55s - 7.15s: Parabolic Leap & Downward Smash arc toward Phone/Trap (x:185 -> 395)
+    tl.to("#hero-root", { x: 320, y: 310, duration: 0.32, ease: "power2.out", immediateRender: false }, 6.55);
+    tl.to("#hero-body", { scaleY: 1.15, scaleX: 0.88, y: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, 6.55);
+    tl.to("#hero-shadow", { attr: { cx: 320, rx: 32 }, opacity: 0.08, duration: 0.32, immediateRender: false }, 6.55);
+    tl.to("#hero-leg-l", { rotation: 30, duration: 0.25, immediateRender: false }, 6.55);
+    tl.to("#hero-leg-r", { rotation: -28, duration: 0.25, immediateRender: false }, 6.55);
+
+    // Downswing slam to floor at 7.15s
+    tl.to("#hero-root", { x: 375, y: 490, duration: 0.28, ease: "power3.in", immediateRender: false }, 6.87);
+    tl.to("#hero-shadow", { attr: { cx: 375, rx: 76 }, opacity: 0.16, duration: 0.28, immediateRender: false }, 6.87);
+    tl.to("#hero-arm-r", { rotation: 12, duration: 0.2, ease: "power3.in", immediateRender: false }, 6.95);
+    tl.to("#hero-leg-l, #hero-leg-r", { rotation: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 6.95);
+
+    // 7.15s: SMASH IMPACT! Shatter red jaws + Stamp CANCELLED ✓ + Screen Shake + Happy Landing!
+    tl.to("#hero-body", { scaleY: 0.82, scaleX: 1.18, y: 14, duration: 0.10, ease: "power2.out", immediateRender: false }, 7.15);
+    tl.to("#hero-body", { scaleY: 1, scaleX: 1, y: 0, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }, 7.26);
+    tl.to("#hero-head", { rotation: 0, duration: 0.25, ease: "back.out(1.4)", immediateRender: false }, 7.20);
+    tl.to("#hero-arm-l", { rotation: 35, duration: 0.25, ease: "back.out(1.4)", immediateRender: false }, 7.25);
+
+    // Screen Shake on Smash
+    tl.to("#stage-shake", { y: 12, x: -7, duration: 0.05, ease: "none", immediateRender: false }, 7.15);
+    tl.to("#stage-shake", { y: -10, x: 7, duration: 0.05, ease: "none", immediateRender: false }, 7.20);
+    tl.to("#stage-shake", { y: 6, x: -4, duration: 0.05, ease: "none", immediateRender: false }, 7.25);
+    tl.to("#stage-shake", { y: 0, x: 0, duration: 0.06, ease: "none", immediateRender: false }, 7.30);
+
+    // Shatter Jaws + Hide Phone Locked + Stamp CANCELLED ✓
+    tl.set("#jaw-top, #jaw-bot, #phone-card, #phone-locked", { opacity: 0, visibility: "hidden" }, 7.15);
+
+    tl.set("#shards", { opacity: 1 }, 7.15);
+    tl.fromTo("#sh1", { x: 0, y: 0, rotation: 0 }, { x: -120, y: -160, rotation: -140, opacity: 0, duration: 0.55, ease: "power2.out" }, 7.15);
+    tl.fromTo("#sh2", { x: 0, y: 0, rotation: 0 }, { x: 130, y: -140, rotation: 160, opacity: 0, duration: 0.55, ease: "power2.out" }, 7.15);
+    tl.fromTo("#sh3", { x: 0, y: 0, rotation: 0 }, { x: -95, y: 110, rotation: -90, opacity: 0, duration: 0.50, ease: "power2.out" }, 7.15);
+    tl.fromTo("#sh4", { x: 0, y: 0, rotation: 0 }, { x: 125, y: 100, rotation: 120, opacity: 0, duration: 0.50, ease: "power2.out" }, 7.15);
+
+    tl.set("#stamp-cancelled", { visibility: "visible", opacity: 1 }, 7.16);
+    tl.fromTo("#stamp-cancelled", { scale: 1.45, rotation: -8 }, { scale: 1, rotation: -4, duration: 0.35, ease: "back.out(1.6)" }, 7.16);
+
+    // Victory Face & Pose Settle (7.3s..10.0s)
+    tl.to("#eyes-normal, #mouth-calm, #hero-mallet", { opacity: 0, duration: 0.12 }, 7.28);
+    tl.to("#eyes-happy, #mouth-win", { opacity: 1, duration: 0.14 }, 7.35);
+    tl.to("#brow-l", { y: -4, rotation: -10, duration: 0.2, immediateRender: false }, 7.35);
+    tl.to("#brow-r", { y: -4, rotation: 10, duration: 0.2, immediateRender: false }, 7.35);
+    tl.to("#hero-arm-l, #hero-arm-r", { rotation: 15, duration: 0.35, ease: "power2.out", immediateRender: false }, 7.8);
+
+    // Subtle victory breath (finite 2.0s settle to 10.0s)
+    tl.to("#hero-body", { scaleY: 1.03, scaleX: 0.98, duration: 0.65, ease: "sine.inOut", immediateRender: false }, 8.2);
+    tl.to("#hero-body", { scaleY: 1, scaleX: 1, duration: 0.75, ease: "sine.inOut", immediateRender: false }, 8.9);
+
+    window.__timelines["action"] = tl;
+    tl.seek(0);
+  </script>
+</template>

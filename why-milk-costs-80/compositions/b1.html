@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 14px; }
+      .title { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .hot { color: #D9381E; }
+      .metric { color: #1D4ED8; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b1" data-duration="6.1">
+      <div class="head">
+        <div class="kicker">01 · QUICK TRIP</div>
+        <h1 class="title"><span class="hot">$80 RECEIPT</span> FOR<br />ONE <span class="metric">$4 MILK.</span></h1>
+      </div>
+      <div id="b1-rule" class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dots-b1" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="rgba(17,17,17,0.08)" />
+          </pattern>
+        </defs>
+        <rect width="740" height="640" rx="18" fill="url(#dots-b1)" />
+        <line x1="36" y1="470" x2="704" y2="470" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Milk Carton -->
+        <g transform="translate(80, 290)">
+          <g id="b1-milk-box">
+            <rect x="0" y="0" width="128" height="164" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4.5" />
+            <polygon points="0,0 64,-34 128,0" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round" />
+            <text x="64" y="66" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">MILK</text>
+            <text x="64" y="114" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="36" font-weight="800">$4</text>
+          </g>
+        </g>
+
+        <!-- Tall $80 Receipt -->
+        <g transform="translate(465, 90)">
+          <g id="b1-receipt-big">
+            <path d="M0,0 L210,0 L210,365 L192,350 L174,365 L156,350 L138,365 L120,350 L102,365 L84,350 L66,365 L48,350 L30,365 L12,350 L0,365 Z" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" stroke-linejoin="round" />
+            <text data-layout-ignore x="105" y="54" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">STORE RECEIPT</text>
+            <line x1="28" y1="78" x2="182" y2="78" stroke="#111111" stroke-width="3" stroke-dasharray="6 6" />
+            <text data-layout-ignore x="22" y="122" fill="#111111" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">MILK</text>
+            <text data-layout-ignore x="188" y="122" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">$4</text>
+            <text data-layout-ignore x="22" y="162" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">+ 14 EXTRAS</text>
+            <text data-layout-ignore x="188" y="162" text-anchor="end" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">$76</text>
+            <line x1="28" y1="205" x2="182" y2="205" stroke="#111111" stroke-width="4" />
+            <text x="105" y="268" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="48" font-weight="900">$80.00</text>
+            <rect x="26" y="294" width="158" height="42" rx="10" fill="#D9381E" />
+            <text data-layout-ignore x="105" y="323" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">20X SPENT</text>
+          </g>
+        </g>
+
+        <!-- Beat 2: Just One Item Card -->
+        <g transform="translate(465, 190)">
+          <g id="b1-one-item" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="215" height="160" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+            <text x="108" y="64" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">JUST 1 ITEM</text>
+            <rect x="28" y="88" width="160" height="46" rx="10" fill="#1D4ED8" />
+            <text x="108" y="121" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">MILK ($4)</text>
+          </g>
+        </g>
+
+        <!-- Beat 4: Blueprint -> BY DESIGN -->
+        <g transform="translate(445, 115)">
+          <g id="b1-blueprint" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="245" height="310" rx="18" fill="#111111" stroke="#111111" stroke-width="5" />
+            <rect x="24" y="26" width="197" height="170" rx="10" fill="#1C1C1E" stroke="#FF5A36" stroke-width="3.5" stroke-dasharray="10 6" />
+            <path d="M52,158 L95,158 L95,72 L155,72 L155,142 L196,142" fill="none" stroke="#FF5A36" stroke-width="5" stroke-linecap="round" />
+            <rect x="24" y="220" width="197" height="64" rx="12" fill="#FF5A36" />
+            <text x="122" y="262" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">BY DESIGN</text>
+          </g>
+        </g>
+
+        <g id="b1-mascot"></g>
+
+        <!-- Bottom Pill -->
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="pill-t1" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800">$4 MILK -> $80 RECEIPT</text>
+          <text id="pill-t2" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800" opacity="0">JUST ONE ITEM</text>
+          <text id="pill-t3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800" opacity="0">TOTAL: $80.00</text>
+          <text id="pill-t4" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800" opacity="0">NOT RANDOM · BY DESIGN</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const mascotLayer = document.getElementById("b1-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 315, y: 466, scale: 1.26, initialMood: "omg" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b1"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "omg"], [1.4, "happy"], [2.8, "panic"], [4.3, "angry"]]);
+
+      // Beat 1 (0.0-1.4s): Frame 0 Shock + slight bounce
+      rig.setPoseImmediate("omg");
+      tl.fromTo("#b1-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo(rig.anchor, { y: 446 }, { y: 466, duration: 0.45, ease: "bounce.out" }, 0.05);
+
+      // Beat 2 (1.4-2.8s): Mascot walks happily left->right toward JUST 1 ITEM
+      tl.set("#b1-receipt-big", { autoAlpha: 0 }, 1.38);
+      tl.fromTo("#b1-one-item", { autoAlpha: 0, scale: 0.75, svgOrigin: "107 80" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.4);
+      tl.to(rig.anchor, { x: 255, duration: 0.01 }, 1.38);
+      tl.to(rig.anchor, { x: 340, duration: 1.25, ease: "power1.inOut" }, 1.4);
+      rig.poseTo(tl, "walkA", 1.4, 0.35, "sine.inOut");
+      rig.poseTo(tl, "walkB", 1.78, 0.35, "sine.inOut");
+      rig.poseTo(tl, "walkA", 2.16, 0.35, "sine.inOut");
+      tl.set("#pill-t1", { opacity: 0 }, 1.4);
+      tl.set("#pill-t2", { opacity: 1 }, 1.4);
+
+      // Beat 3 (2.8-4.3s): $80 Receipt slams down, mascot recoils & shakes in PANIC
+      tl.set("#b1-one-item", { autoAlpha: 0 }, 2.78);
+      tl.fromTo("#b1-receipt-big", { autoAlpha: 0, y: -120 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 2.8);
+      tl.to(rig.anchor, { x: 292, duration: 0.22, ease: "power3.out" }, 2.8);
+      rig.poseTo(tl, "panic", 2.8, 0.22);
+      tl.to(rig.anchor, { x: 304, duration: 0.08, repeat: 9, yoyo: true, ease: "sine.inOut" }, 3.05);
+      tl.set("#pill-t2", { opacity: 0 }, 2.8);
+      tl.set("#pill-t3", { opacity: 1 }, 2.8);
+
+      // Beat 4 (4.3-6.1s): Blueprint morphs open -> BY DESIGN
+      tl.set("#b1-receipt-big", { autoAlpha: 0 }, 4.28);
+      tl.to("#b1-milk-box", { autoAlpha: 0, duration: 0.18 }, 4.28);
+      tl.fromTo("#b1-blueprint", { autoAlpha: 0, scale: 0.8, svgOrigin: "122 155" }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)" }, 4.3);
+      tl.to(rig.anchor, { x: 255, duration: 0.3, ease: "power2.out" }, 4.3);
+      rig.poseTo(tl, "angry", 4.3, 0.25);
+      tl.set("#pill-t3", { opacity: 0 }, 4.3);
+      tl.set("#pill-t4", { opacity: 1 }, 4.3);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

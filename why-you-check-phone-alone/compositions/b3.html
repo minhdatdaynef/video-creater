@@ -1,57 +1,129 @@
-<template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
-    .stage { position: absolute; inset: 0; }
-    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0F766E; margin-bottom: 16px; }
-    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
-    .cool { color: #0F766E; }
-    .hot { color: #D9381E; }
-    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
-    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
-  </style>
-
-  <div id="root" data-composition-id="b3" data-width="1080" data-height="1920">
-    <div class="clip stage" data-start="0" data-duration="6.0" data-beat="b3" data-hold>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .cool { color: #0F766E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b3" data-duration="10.2">
       <div class="head">
-        <div class="kicker">Interrupt · Lab Test</div>
-        <h2 class="title"><span class="cool">&lt;50% NOTICED.</span><br /><span class="hot">2X GUESSED.</span></h2>
+        <div class="kicker">03 · REALITY CHECK</div>
+        <h1 class="title">SPOTLIGHT IS<br /><span class="cool">COMPLETELY FAKE.</span></h1>
       </div>
-      <div id="b3-rule" class="rule"></div>
+      <div class="rule"></div>
 
-      <svg class="svg" viewBox="0 0 740 520" fill="none">
-        <rect x="44" y="24" width="652" height="456" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
-        <line x1="90" y1="358" x2="650" y2="358" stroke="#111111" stroke-width="4" />
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
 
-        <!-- Reality Bar -->
-        <g id="b3-c1">
-          <rect x="148" y="218" width="160" height="140" rx="10" fill="#0F766E" />
-          <text x="228" y="192" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">&lt; 50%</text>
-          <text x="228" y="408" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">NOTICED</text>
+        <!-- Beat 8: Spotlight Shattered -->
+        <g id="b3-break">
+          <polygon points="495,55 370,380 620,380" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
+          <line x1="350" y1="360" x2="640" y2="85" stroke="#D9381E" stroke-width="14" stroke-linecap="round" />
+          <rect x="370" y="210" width="250" height="68" rx="14" fill="#111111" />
+          <text x="495" y="255" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">FAKE BEAM ✕</text>
         </g>
 
-        <!-- Guessed Bar (2X) -->
-        <g id="b3-c2" opacity="0">
-          <rect x="432" y="78" width="160" height="280" rx="10" fill="#D9381E" />
-          <text x="512" y="58" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="38" font-weight="700">2X EYES</text>
-          <text x="512" y="408" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">GUESSED</text>
+        <!-- Beat 9: Loud-Shirt Badge -->
+        <g id="b3-shirt" opacity="0" visibility="hidden">
+          <rect x="365" y="120" width="280" height="230" rx="18" fill="#FEF2F2" stroke="#D9381E" stroke-width="6" />
+          <path d="M445,170 L565,170 L595,212 L560,235 L550,215 L550,305 L460,305 L460,215 L450,235 L415,212 Z" fill="#D9381E" stroke="#111111" stroke-width="4" />
+          <text x="505" y="254" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">LOUD</text>
         </g>
 
-        <g id="b3-note" opacity="0">
-          <rect x="100" y="426" width="540" height="42" rx="8" fill="#FEF2F2" />
-          <text x="370" y="456" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">LOUD-SHIRT EXPERIMENT</text>
+        <!-- Beat 10 & 11: <50% Actual vs 2X Guessed Chart (high-contrast labels outside bars so animation never clips contrast) -->
+        <g id="b3-chart" opacity="0" visibility="hidden">
+          <line x1="110" y1="245" x2="640" y2="245" stroke="#D4D4D8" stroke-width="3" stroke-dasharray="8 8" />
+          <rect id="bar-actual" x="155" y="280" width="175" height="145" rx="12" fill="#1D4ED8" stroke="#111111" stroke-width="4" />
+          <text x="242" y="255" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="36" font-weight="900">&lt;50%</text>
+          <text x="242" y="110" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">ACTUAL</text>
+
+          <g id="bar-guess-wrap" opacity="0">
+            <rect id="bar-guess" x="415" y="135" width="175" height="290" rx="12" fill="#D9381E" stroke="#111111" stroke-width="4" />
+            <text x="502" y="110" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="38" font-weight="900">2X GUESS</text>
+          </g>
+        </g>
+
+        <!-- Beat 12: Imagined Audience Fading -->
+        <g id="b3-crowd" opacity="0" visibility="hidden">
+          <ellipse cx="490" cy="180" rx="54" ry="30" fill="none" stroke="#111111" stroke-width="4.5" stroke-dasharray="10 6" />
+          <circle cx="490" cy="180" r="14" fill="#D9381E" />
+          <ellipse cx="420" cy="295" rx="48" ry="26" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="10 6" />
+          <circle cx="420" cy="295" r="12" fill="#D9381E" />
+          <ellipse cx="565" cy="295" rx="48" ry="26" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="10 6" />
+          <circle cx="565" cy="295" r="12" fill="#D9381E" />
+        </g>
+
+        <g id="b3-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b3-p1" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">SPOTLIGHT IS FAKE</text>
+          <text id="b3-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">LOUD-SHIRT TEST</text>
+          <text id="b3-p3" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">ACTUAL: &lt;50% NOTICED</text>
+          <text id="b3-p4" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">GUESSED: 2X HIGHER</text>
+          <text id="b3-p5" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">IMAGINED AUDIENCE</text>
         </g>
       </svg>
     </div>
-  </div>
 
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b3-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#b3-c2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.7);
-    tl.fromTo("#b3-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 3.7);
+    <script>
+      const mascotLayer = document.getElementById("b3-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 180, y: 442, scale: 1.15, initialMood: "angry" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b3"] = tl;
 
-    window.__timelines["b3"] = tl;
-    tl.seek(0);
-  </script>
-</template>
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "angry"], [2.0, "happy"], [4.0, "curious"], [7.8, "oops"]]);
+
+      // Beat 8 (0.0-2.0s): Swat fake spotlight
+      rig.setPoseImmediate("angry");
+
+      // Beat 9 (2.0-4.0s): Loud-Shirt Test
+      tl.set("#b3-break", { autoAlpha: 0 }, 1.98);
+      tl.fromTo("#b3-shirt", { autoAlpha: 0, scale: 0.78, svgOrigin: "505 235" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 2.0);
+      rig.poseTo(tl, "idle", 2.0, 0.25);
+      tl.set("#b3-p1", { opacity: 0 }, 2.0);
+      tl.set("#b3-p2", { opacity: 1 }, 2.0);
+
+      // Beat 10 (4.0-5.9s): Proof Part 1 — ACTUAL <50%
+      tl.set("#b3-shirt", { autoAlpha: 0 }, 3.98);
+      tl.set(rig.anchor, { autoAlpha: 0 }, 3.98);
+      tl.set("#b3-chart", { autoAlpha: 1 }, 4.0);
+      tl.fromTo("#bar-actual", { scaleY: 0.1, svgOrigin: "242 425" }, { scaleY: 1, duration: 0.55, ease: "power3.out" }, 4.0);
+      tl.set("#b3-p2", { opacity: 0 }, 4.0);
+      tl.set("#b3-p3", { opacity: 1 }, 4.0);
+
+      // Beat 11 (5.9-7.8s): Proof Part 2 — GUESSED 2X
+      tl.set("#bar-guess-wrap", { opacity: 1 }, 5.9);
+      tl.fromTo("#bar-guess", { scaleY: 0.1, svgOrigin: "502 425" }, { scaleY: 1, duration: 0.65, ease: "power3.out" }, 5.9);
+      tl.set("#b3-p3", { opacity: 0 }, 5.9);
+      tl.set("#b3-p4", { opacity: 1 }, 5.9);
+
+      // Beat 12 (7.8-10.2s): Imagined audience fades away beside mascot tapping head
+      tl.set("#b3-chart", { autoAlpha: 0 }, 7.78);
+      tl.set(rig.anchor, { autoAlpha: 1 }, 7.78);
+      tl.set("#b3-crowd", { autoAlpha: 1 }, 7.8);
+      tl.to("#b3-crowd", { opacity: 0.22, duration: 1.6, ease: "power1.out" }, 8.1);
+      rig.poseTo(tl, "tap", 7.8, 0.25);
+      tl.set("#b3-p4", { opacity: 0 }, 7.8);
+      tl.set("#b3-p5", { opacity: 1 }, 7.8);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

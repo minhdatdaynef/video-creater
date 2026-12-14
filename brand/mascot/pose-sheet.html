@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, height=760" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="./wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 1200px;
+        height: 760px;
+        background: #FAF9F6;
+        color: #111111;
+        font-family: "Montserrat", sans-serif;
+        overflow: hidden;
+      }
+      svg { display: block; width: 1200px; height: 760px; }
+    </style>
+  </head>
+  <body>
+    <svg id="sheet" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.4" fill="rgba(17,17,17,0.08)" />
+        </pattern>
+      </defs>
+      <rect width="1200" height="760" fill="#FAF9F6" />
+      <rect width="1200" height="760" fill="url(#dot-grid)" />
+
+      <!-- Editorial Header -->
+      <rect x="44" y="34" width="12" height="44" rx="4" fill="#0F766E" />
+      <text x="72" y="54" fill="#111111" font-family="Montserrat, sans-serif" font-size="24" font-weight="900">WIREDBIAS DOODLE MASCOT — POSE &amp; EXPRESSION SHEET</text>
+      <text x="72" y="76" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">REUSABLE SVG RIG v1.0 · 8 MOODS · ARTICULATED JOINTS · 12FPS HAND-DRAWN FX</text>
+      <line x1="44" y1="98" x2="1156" y2="98" stroke="#111111" stroke-width="2" />
+
+      <g id="cards"></g>
+    </svg>
+
+    <script>
+      const CARDS = [
+        { label: "01 · CURIOUS", mood: "curious", pose: "tap", sub: "tapping / curious" },
+        { label: "02 · YES!", mood: "happy", pose: "idle", sub: "confident / agree" },
+        { label: "03 · HUH?", mood: "huh", pose: "huh", sub: "confused / doubt" },
+        { label: "04 · OMG!", mood: "omg", pose: "omg", sub: "shocked / trap hit" },
+        { label: "05 · PANIC!", mood: "panic", pose: "panic", sub: "overwhelmed" },
+        { label: "06 · OOPS!", mood: "oops", pose: "oops", sub: "slip / mistake" },
+        { label: "07 · GRRR!", mood: "angry", pose: "angry", sub: "fed up / fight back" },
+        { label: "08 · YAY!", mood: "yay", pose: "yay", sub: "solved / victory" }
+      ];
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const cardsGroup = document.getElementById("cards");
+
+      CARDS.forEach((item, idx) => {
+        const col = idx % 4;
+        const row = Math.floor(idx / 4);
+        const cx = 44 + col * 284;
+        const cy = 122 + row * 308;
+
+        const g = document.createElementNS(SVG_NS, "g");
+        g.setAttribute("transform", `translate(${cx}, ${cy})`);
+
+        const bg = document.createElementNS(SVG_NS, "rect");
+        bg.setAttribute("width", "262");
+        bg.setAttribute("height", "286");
+        bg.setAttribute("rx", "18");
+        bg.setAttribute("fill", "#FFFFFF");
+        bg.setAttribute("stroke", "#111111");
+        bg.setAttribute("stroke-width", "2.5");
+        g.appendChild(bg);
+
+        const title = document.createElementNS(SVG_NS, "text");
+        title.setAttribute("x", "18");
+        title.setAttribute("y", "32");
+        title.setAttribute("fill", idx === 3 || idx === 4 ? "#DC2626" : idx === 7 ? "#0F766E" : "#111111");
+        title.setAttribute("font-family", "JetBrains Mono, monospace");
+        title.setAttribute("font-size", "16");
+        title.setAttribute("font-weight", "700");
+        title.textContent = item.label;
+        g.appendChild(title);
+
+        const sub = document.createElementNS(SVG_NS, "text");
+        sub.setAttribute("x", "18");
+        sub.setAttribute("y", "52");
+        sub.setAttribute("fill", "#6B7280");
+        sub.setAttribute("font-family", "JetBrains Mono, monospace");
+        sub.setAttribute("font-size", "12");
+        sub.setAttribute("font-weight", "700");
+        sub.textContent = item.sub;
+        g.appendChild(sub);
+
+        const floor = document.createElementNS(SVG_NS, "line");
+        floor.setAttribute("x1", "36");
+        floor.setAttribute("y1", "266");
+        floor.setAttribute("x2", "226");
+        floor.setAttribute("y2", "266");
+        floor.setAttribute("stroke", "#D1D5DB");
+        floor.setAttribute("stroke-width", "2");
+        g.appendChild(floor);
+
+        cardsGroup.appendChild(g);
+
+        const rig = window.WiredBiasMascot.create(g, {
+          x: 131,
+          y: 264,
+          scale: 0.74,
+          initialMood: item.mood
+        });
+        rig.setMoodImmediate(item.mood);
+        rig.setPoseImmediate(item.pose);
+      });
+    </script>
+  </body>
+</html>

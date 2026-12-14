@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait" data-fps="30">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .scene-slot { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920" data-fps="30">
+      <div id="scene-action" class="clip scene-slot" data-composition-id="action" data-composition-src="compositions/action.html" data-start="0" data-duration="10" data-track-index="0" data-track-kind="graphics"></div>
+
+      <audio id="sfx-snap" class="clip" src="assets/sfx/snap.wav" data-start="3.35" data-duration="0.18" data-volume="0.85" data-track-index="1"></audio>
+      <audio id="sfx-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="6.55" data-duration="0.25" data-volume="0.7" data-track-index="1"></audio>
+      <audio id="sfx-smash" class="clip" src="assets/sfx/smash.wav" data-start="7.15" data-duration="0.45" data-volume="0.95" data-track-index="1"></audio>
+      <audio id="bgm-bed" class="clip" src="assets/sfx/bed.wav" data-start="0" data-duration="10" data-volume="0.35" data-track-index="2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

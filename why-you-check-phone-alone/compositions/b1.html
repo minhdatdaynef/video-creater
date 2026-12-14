@@ -1,67 +1,123 @@
-<template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
-    .stage { position: absolute; inset: 0; }
-    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 16px; }
-    .title { font-size: 54px; font-weight: 800; line-height: 1.14; letter-spacing: -.03em; }
-    .metric { color: #1D4ED8; }
-    .hot { color: #D9381E; }
-    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
-    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
-  </style>
-
-  <div id="root" data-composition-id="b1" data-width="1080" data-height="1920">
-    <div class="clip stage" data-start="0" data-duration="5.2" data-beat="b1" data-hold>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9381E; margin-bottom: 14px; }
+      .title { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .hot { color: #D9381E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b1" data-duration="5.1">
       <div class="head">
-        <div class="kicker">Quick Test</div>
-        <h1 class="title">NAME <span class="metric">2 STRANGERS'</span><br /><span class="hot">SHOES TODAY.</span></h1>
+        <div class="kicker">01 · PUBLIC REFLEX</div>
+        <h1 class="title">BLANK PHONE.<br /><span class="hot">FAKE SCROLLING.</span></h1>
       </div>
       <div id="b1-rule" class="rule"></div>
 
-      <svg class="svg" viewBox="0 0 740 520" fill="none">
-        <!-- Frame 0: 2 Shoe Memory Slots -->
-        <g id="b1-slots">
-          <rect x="44" y="24" width="310" height="196" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
-          <text x="199" y="134" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="68" font-weight="700">[ ? ]</text>
-          <text x="199" y="190" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">STRANGER #1</text>
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dots-b1" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="rgba(17,17,17,0.08)" />
+          </pattern>
+        </defs>
+        <rect width="740" height="640" rx="18" fill="url(#dots-b1)" />
+        <line x1="36" y1="470" x2="704" y2="470" stroke="#111111" stroke-width="4" stroke-linecap="round" />
 
-          <rect x="386" y="24" width="310" height="196" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
-          <text x="541" y="134" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="68" font-weight="700">[ ? ]</text>
-          <text x="541" y="190" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">STRANGER #2</text>
+        <!-- Approaching Red Stranger Dot -->
+        <g id="b1-stranger" transform="translate(86, 375)">
+          <circle cx="0" cy="0" r="24" fill="#D9381E" stroke="#111111" stroke-width="4" />
+          <text data-layout-ignore x="0" y="54" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">STRANGER</text>
         </g>
 
-        <!-- Frame 1.3: BLANK (0) Stamp -->
-        <g id="b1-blank" opacity="0">
-          <rect x="130" y="74" width="480" height="96" rx="16" fill="#0F766E" stroke="#111111" stroke-width="5" />
-          <text x="370" y="136" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="42" font-weight="700">BLANK: 0 REMEMBERED</text>
+        <!-- Oversized Blank Phone Display -->
+        <g transform="translate(445, 76)">
+          <g id="b1-phone">
+            <rect x="0" y="0" width="220" height="378" rx="28" fill="#111111" />
+            <rect x="14" y="16" width="192" height="346" rx="18" fill="#FFFFFF" />
+            <rect x="74" y="28" width="72" height="10" rx="5" fill="#111111" />
+            <text x="110" y="138" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="62" font-weight="900">0</text>
+            <text x="110" y="180" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">ALERTS</text>
+            <!-- Fake Swipe Lines -->
+            <g id="b1-swipe" opacity="0">
+              <line x1="55" y1="245" x2="165" y2="245" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round" />
+              <line x1="75" y1="278" x2="145" y2="278" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <!-- Stamp NOTHING NEW (Beat 3) -->
+            <g id="b1-stamp0" opacity="0" visibility="hidden">
+              <rect x="26" y="218" width="168" height="68" rx="12" fill="#D9381E" />
+              <text x="110" y="262" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">EMPTY</text>
+            </g>
+          </g>
         </g>
 
-        <!-- Frame 2.6: Blank Phone Reflex -->
-        <g id="b1-phone" opacity="0">
-          <rect x="44" y="250" width="652" height="118" rx="16" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
-          <text x="370" y="302" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">ZERO RECALL ON OTHERS</text>
-          <text x="370" y="344" text-anchor="middle" fill="#111111" font-family="Montserrat, sans-serif" font-size="28" font-weight="800">SO WHY FAKE-SCROLL YOUR PHONE?</text>
+        <!-- Rotating Radar Ring (Beat 4) -->
+        <g id="b1-radar" opacity="0" visibility="hidden">
+          <circle id="b1-radar-ring" cx="315" cy="310" r="145" fill="none" stroke="#1D4ED8" stroke-width="6" stroke-dasharray="32 22" />
         </g>
 
-        <!-- Frame 3.9: Bottom Hook Pill -->
-        <g id="b1-pill" opacity="0">
-          <rect x="44" y="392" width="652" height="86" rx="16" fill="#111111" />
-          <text x="370" y="446" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">EMPTY GLASS REFLEX ?</text>
+        <g id="b1-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b1-p1" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">BLANK PHONE · 0 ALERTS</text>
+          <text id="b1-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">FAKE SCROLLING</text>
+          <text id="b1-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">NOTHING NEW</text>
+          <text id="b1-p4" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">WHY FAKE IT?</text>
         </g>
       </svg>
     </div>
-  </div>
 
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b1-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
-    tl.to("#b1-slots", { opacity: 0, duration: 0.15, ease: "power2.out" }, 0.85);
-    tl.fromTo("#b1-blank", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 1.0);
-    tl.fromTo("#b1-phone", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.3);
-    tl.fromTo("#b1-pill", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.6);
+    <script>
+      const mascotLayer = document.getElementById("b1-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 280, y: 466, scale: 1.24, initialMood: "curious" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b1"] = tl;
 
-    window.__timelines["b1"] = tl;
-    tl.seek(0);
-  </script>
-</template>
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "curious"], [1.25, "panic"], [2.5, "oops"], [3.75, "huh"]]);
+
+      // Beat 1 (0.0-1.25s Frame 0): Stranger approaches, mascot pulls phone
+      rig.setPoseImmediate("walkA");
+      tl.fromTo("#b1-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#b1-stranger", { x: 56 }, { x: 155, duration: 1.2, ease: "power1.inOut" }, 0);
+      tl.to(rig.anchor, { x: 315, duration: 1.0, ease: "power1.out" }, 0.05);
+
+      // Beat 2 (1.25-2.50s): Fake scrolling on blank screen
+      rig.poseTo(tl, "tap", 1.25, 0.2);
+      tl.to("#b1-swipe", { opacity: 1, duration: 0.15 }, 1.25);
+      tl.fromTo("#b1-swipe", { y: 12 }, { y: -12, duration: 0.2, repeat: 4, yoyo: true, ease: "sine.inOut" }, 1.35);
+      tl.set("#b1-p1", { opacity: 0 }, 1.25);
+      tl.set("#b1-p2", { opacity: 1 }, 1.25);
+
+      // Beat 3 (2.50-3.75s): 0 Alerts Stamp + Shrug
+      tl.set("#b1-swipe", { opacity: 0 }, 2.48);
+      tl.fromTo("#b1-stamp0", { autoAlpha: 0, scale: 0.7, svgOrigin: "110 252" }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 2.5);
+      rig.poseTo(tl, "shrug", 2.5, 0.22);
+      tl.set("#b1-p2", { opacity: 0 }, 2.5);
+      tl.set("#b1-p3", { opacity: 1 }, 2.5);
+
+      // Beat 4 (3.75-5.10s): Rotating radar + Why Fake It?
+      tl.set("#b1-phone", { autoAlpha: 0 }, 3.73);
+      tl.set("#b1-stranger", { autoAlpha: 0 }, 3.73);
+      tl.set("#b1-radar", { autoAlpha: 1 }, 3.75);
+      tl.to("#b1-radar-ring", { rotation: 160, svgOrigin: "315 310", duration: 1.35, ease: "none" }, 3.75);
+      rig.poseTo(tl, "huh", 3.75, 0.25);
+      tl.set("#b1-p3", { opacity: 0 }, 3.75);
+      tl.set("#b1-p4", { opacity: 1 }, 3.75);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

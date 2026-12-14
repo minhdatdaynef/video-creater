@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .cool { color: #0F766E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b6" data-duration="9.0">
+      <div class="head">
+        <div class="kicker">06 · BREAK THE TRAP</div>
+        <h1 class="title">TINY BASKET.<br /><span class="cool">OUTER WALL. LEAVE.</span></h1>
+      </div>
+      <div class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Red Cart to Smash (0.0s -> 0.75s) -->
+        <g id="b6-red-cart">
+          <path d="M405,175 L595,175 L575,275 L425,275 Z" fill="#FEF2F2" stroke="#D9381E" stroke-width="6" stroke-linejoin="round" />
+          <circle cx="445" cy="300" r="14" fill="#111111" />
+          <circle cx="555" cy="300" r="14" fill="#111111" />
+        </g>
+
+        <!-- Smash Burst -->
+        <g id="b6-smash-fx" transform="translate(500, 225)" opacity="0" visibility="hidden">
+          <circle id="b6-ring" cx="0" cy="0" r="28" fill="none" stroke="#0F766E" stroke-width="7" />
+          <path d="M-75,-65 L-35,-25 M75,-65 L35,-25 M-85,10 L-40,5 M85,10 L40,5" stroke="#D9381E" stroke-width="6" stroke-linecap="round" />
+        </g>
+
+        <!-- Tiny Teal Basket (0.8s -> 2.1s) -->
+        <g transform="translate(355, 120)">
+          <g id="b6-basket" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="290" height="225" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="6" />
+            <path d="M85,58 L205,58 L189,145 L101,145 Z" fill="#0F766E" stroke="#111111" stroke-width="4" />
+            <path d="M103,58 Q145,4 187,58" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+            <text x="145" y="194" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">TINY BASKET ✓</text>
+          </g>
+        </g>
+
+        <!-- Outer Wall Shortcut (2.1s -> 4.2s) -->
+        <g id="b6-outer" opacity="0" visibility="hidden">
+          <rect x="345" y="75" width="325" height="310" rx="16" fill="#F4F4F5" stroke="#111111" stroke-width="4" />
+          <rect x="425" y="145" width="165" height="170" rx="10" fill="#E4E4E7" />
+          <text data-layout-ignore x="507" y="236" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">SKIP MAZE</text>
+          <path id="outer-path" d="M635,360 L635,105 L380,105 L380,360" fill="none" stroke="#0F766E" stroke-width="11" stroke-dasharray="800" stroke-dashoffset="800" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="355" y="88" width="94" height="44" rx="8" fill="#0F766E" />
+          <text data-layout-ignore x="402" y="117" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">MILK</text>
+        </g>
+
+        <!-- Skip Basket -> Giant Cart Loop (4.2s -> 9.0s) -->
+        <g id="b6-loop" opacity="0" visibility="hidden">
+          <rect x="365" y="105" width="300" height="260" rx="18" fill="#FEF2F2" stroke="#D9381E" stroke-width="6" />
+          <path d="M415,175 L595,175 L575,275 L435,275 Z" fill="none" stroke="#D9381E" stroke-width="6" stroke-linejoin="round" />
+          <circle cx="455" cy="300" r="14" fill="#111111" />
+          <circle cx="560" cy="300" r="14" fill="#111111" />
+          <text x="515" y="346" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">GIANT CART</text>
+        </g>
+
+        <g id="b6-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b6-p1" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">GRAB A TINY BASKET</text>
+          <text id="b6-p2" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">OUTER WALL AND LEAVE</text>
+          <text id="b6-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">SKIP THE BASKET?</text>
+          <text id="b6-p4" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">20 MINUTES LATER -&gt;</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const mascotLayer = document.getElementById("b6-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 185, y: 444, scale: 1.15, initialMood: "angry" });
+
+      // Attach Teal Mallet inside propSlot
+      const mallet = document.createElementNS(SVG_NS, "g");
+      mallet.innerHTML = `
+        <line x1="0" y1="0" x2="66" y2="-42" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+        <rect x="52" y="-76" width="40" height="66" rx="10" transform="rotate(-32 72 -43)" fill="#0F766E" stroke="#111111" stroke-width="4" />
+      `;
+      rig.propSlot.appendChild(mallet);
+
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b6"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "angry"], [0.85, "yay"], [4.2, "oops"], [6.3, "curious"]]);
+
+      // 0.0-2.1s: Windup, Jump Smash red cart at 0.75s, reveal Tiny Basket!
+      rig.setPoseImmediate("windup");
+      tl.to(rig.anchor, { x: 280, y: 375, duration: 0.35, ease: "power2.out" }, 0.25);
+      tl.to(rig.anchor, { y: 444, duration: 0.25, ease: "power3.in" }, 0.6);
+      rig.poseTo(tl, "smash", 0.55, 0.22, "power3.in");
+      tl.set("#b6-red-cart", { autoAlpha: 0 }, 0.78);
+      tl.set("#b6-smash-fx", { autoAlpha: 1 }, 0.78);
+      tl.fromTo("#b6-ring", { scale: 0.3, opacity: 1, svgOrigin: "0 0" }, { scale: 3.4, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.78);
+      tl.set("#b6-smash-fx", { autoAlpha: 0 }, 1.18);
+      tl.set(mallet, { autoAlpha: 0 }, 0.95);
+      tl.to(rig.anchor, { x: 185, duration: 0.3, ease: "power2.out" }, 0.9);
+      rig.poseTo(tl, "yay", 0.9, 0.25);
+      tl.fromTo("#b6-basket", { autoAlpha: 0, scale: 0.75, svgOrigin: "145 112" }, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.85);
+
+      // 2.1-4.2s: Outer Wall Teal Path draws + mascot cheers
+      tl.set("#b6-basket", { autoAlpha: 0 }, 2.08);
+      tl.set("#b6-outer", { autoAlpha: 1 }, 2.08);
+      tl.to("#outer-path", { attr: { "stroke-dashoffset": 0 }, duration: 1.35, ease: "power2.out" }, 2.15);
+      tl.to(rig.anchor, { y: 424, duration: 0.22, repeat: 3, yoyo: true, ease: "sine.inOut" }, 2.2);
+      tl.set("#b6-p1", { opacity: 0 }, 2.1);
+      tl.set("#b6-p2", { opacity: 1 }, 2.1);
+
+      // 4.2-6.3s: Skip the Basket? Mascot points at Giant Cart
+      tl.set("#b6-outer", { autoAlpha: 0 }, 4.18);
+      tl.fromTo("#b6-loop", { autoAlpha: 0, scale: 0.85, svgOrigin: "515 235" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)" }, 4.2);
+      rig.poseTo(tl, "tap", 4.2, 0.25);
+      tl.set("#b6-p2", { opacity: 0 }, 4.2);
+      tl.set("#b6-p3", { opacity: 1 }, 4.2);
+
+      // 6.3-9.0s: Mascot pushes giant cart continuously into Causal Seam-Loop!
+      tl.to(rig.anchor, { x: 295, duration: 2.4, ease: "power1.inOut" }, 6.3);
+      ["walkA", "walkB", "walkA", "walkB", "walkA"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 6.3 + idx * 0.48, 0.42, "sine.inOut");
+      });
+      tl.set("#b6-p3", { opacity: 0 }, 6.3);
+      tl.set("#b6-p4", { opacity: 1 }, 6.3);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -52,7 +52,8 @@
 - ✅ **Tập 08 (`#4` — Nhóm 1):** `why-medium-popcorn-exists/` — *Why the Medium Popcorn Costs Almost as Much as Large* (75s / `1p15s`, `frame.md` v2 Hướng B + SFX/BGM, có giọng đọc `why-medium-popcorn-exists-andrew.mp4`, kèm `DANG-BAI-TAP-08.md`).
 - ✅ **Tập 09 (`#7` — Nhóm 1):** `why-losing-hurts-twice/` — *Why You Hate Losing $20 More Than Winning $20* (73s / `1p13s`, `frame.md` v2 Hướng B + SFX/BGM, có giọng đọc `why-losing-hurts-twice-andrew.mp4`, kèm `DANG-BAI-TAP-09.md`).
 - ✅ **Tập 10 (`#16` — Nhóm 1 | Non-Linear Audit `9.2/10 PASS`):** `how-apps-trap-you-online/` — *How Apps Trap Your Credit Card in 1 Tap* (`61.1s`, `29` khung SVG, Seam-Loop, `how-apps-trap-you-online-andrew.mp4`, kèm `DANG-BAI-TAP-10.md`).
-- ✅ **Tập 11 (`#24` — Nhóm 2 | Non-Linear Audit `9.5/10 PASS`):** `why-you-check-phone-alone/` — *Why You Pretend to Check Your Phone Walking Alone* (`60.2s`, `27` khung SVG, Seam-Loop, `why-you-check-phone-alone-andrew.mp4`, kèm `DANG-BAI-TAP-11.md`).
+- ✅ **Tập 11 (`#24` — Nhóm 2 | Non-Linear Audit `9.3/10 PASS` · Bản mới Hybrid Doodle Mascot `24fps` liên tục):** `why-you-check-phone-alone/` — *Why You Pretend to Check Your Phone Walking Alone* (`48.83s`, `24 fps` chuyển động liên tục, Seam-Loop, `why-you-check-phone-alone-andrew.mp4`, kèm `DANG-BAI-TAP-11.md`).
+- ✅ **Tập 12 (`#6` — Nhóm 1 | Non-Linear Audit `9.4/10 PASS` · Hybrid Doodle Mascot `24fps` liên tục):** `why-milk-costs-80/` — *Why You Went for Milk and Spent $80* (`50.2s`, `24 fps` chuyển động liên tục, Seam-Loop, `why-milk-costs-80-andrew.mp4`, kèm `DANG-BAI-TAP-12.md`).
 - ⬜ **Đã có kịch bản phác sẵn chờ dựng:** Nhóm 1 (`#8` trong `SCRIPTS-NHOM1-BAY-HANH-VI.md`) và `#22` (*Why Procrastination Isn't Laziness* — Tập 02 cũ).
 
 ---
@@ -67,7 +68,7 @@
 | **3** | **The Dollar Sign Trick Restaurants Use on Menus** *(YouTube Viral)* | Xóa ký hiệu `$` giảm nỗi đau chi tiêu (*Menu Engineering*) | Hai dòng menu: `$24.00` (đỏ) vs `24` (sạch) → tăng mức gọi món |
 | **4** | **Why the Medium Popcorn Costs Almost as Much as Large** *(✅ Đã dựng — Tập 08)* | Hiệu ứng mồi nhử (*Decoy Effect* — Ariely) | 3 cột giá `$4` / `$7` (mồi) / `$7.50` đẩy chọn `Large` |
 | **5** | **The 1-Cent Trick Stores Use to Hack Your Brain** *(Shorts Viral — Business Decoded)* | Hiệu ứng chữ số bên trái (*Left-Digit Bias* — `.99`) | Thanh số `$10.00` tụt 1 xu thành `$9.99`, não chỉ khóa cột trái `9` |
-| **6** | **Why You Went for Milk and Spent $80** *(YouTube Viral)* | Thiết kế mê cung siêu thị (*Gruen Effect*) | Sơ đồ lối đi buộc qua 5 dãy hàng đỏ mới chạm tới sữa ở góc cuối |
+| **6** | **Why You Went for Milk and Spent $80** *(✅ Đã dựng — Tập 12)* | Thiết kế mê cung siêu thị (*Gruen Effect*) | Hybrid Doodle Mascot + Sơ đồ lối đi & xe đẩy 2X |
 | **7** | **Why You Hate Losing \$20 More Than Winning \$20** *(✅ Đã dựng — Tập 09)* | Ác cảm mất mát (*Loss Aversion* — Kahneman) | Hai cột đối xứng: `1× JOY (+$20)` vs `2× PAIN (-$20)` |
 | **8** | **Stop Finishing Bad Movies (The Sunk Cost Trap)** *(Shorts Hook)* | Ngụy biện chi phí chìm (*Sunk Cost Fallacy*) | `60 MIN GONE` kéo thêm `60 MIN WASTED TOO` thành `120 MIN` |
 | **9** | **Why Free Samples Make You Spend More** | Quy luật đáp trả (*Reciprocity Rule* — Cialdini) | Cân đòn bẩy: nhận `FREE $1` → bên kia tự đặt `BUY $25` |

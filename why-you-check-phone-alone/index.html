@@ -1,52 +1,43 @@
 <!doctype html>
-<html lang="en" data-resolution="portrait">
+<html lang="en" data-resolution="portrait" data-fps="24">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      :root {
-        --color-ground: #FAF9F6;
-        --color-dark: #111111;
-        --color-ink: #111111;
-        --color-muted: #52525B;
-        --color-hot: #D9381E;
-        --color-cool: #0F766E;
-        --color-metric: #1D4ED8;
-        --color-hot-dark: #FF5A36;
-        --color-cool-dark: #2DD4BF;
-        --color-metric-dark: #60A5FA;
-        --font-display: "Montserrat", sans-serif;
-        --font-mono: "JetBrains Mono", monospace;
-      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); font-family: var(--font-display); color: var(--color-ink); }
-      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
       .scene-slot { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="60.2" data-width="1080" data-height="1920">
-      <div id="scene-b1" class="clip scene-slot" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="0" data-duration="5.2" data-track-index="0"></div>
-      <div id="scene-b2" class="clip scene-slot" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="5.2" data-duration="10.6" data-track-index="0"></div>
-      <div id="scene-b3" class="clip scene-slot" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="15.8" data-duration="6.0" data-track-index="0"></div>
-      <div id="scene-b4" class="clip scene-slot" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="21.8" data-duration="10.7" data-track-index="0"></div>
-      <div id="scene-b5" class="clip scene-slot" data-composition-id="b5" data-composition-src="compositions/b5.html" data-start="32.5" data-duration="9.0" data-track-index="0"></div>
-      <div id="scene-b6" class="clip scene-slot" data-composition-id="b6" data-composition-src="compositions/b6.html" data-start="41.5" data-duration="10.3" data-track-index="0"></div>
-      <div id="scene-b7" class="clip scene-slot" data-composition-id="b7" data-composition-src="compositions/b7.html" data-start="51.8" data-duration="4.9" data-track-index="0"></div>
-      <div id="scene-b8" class="clip scene-slot" data-composition-id="b8" data-composition-src="compositions/b8.html" data-start="56.7" data-duration="3.5" data-track-index="0"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.8" data-width="1080" data-height="1920" data-fps="24">
+      <div id="scene-b1" class="clip scene-slot" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="0" data-duration="5.1" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b2" class="clip scene-slot" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="5.1" data-duration="6.7" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b3" class="clip scene-slot" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="11.8" data-duration="10.2" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b4" class="clip scene-slot" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="22.0" data-duration="8.6" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b5" class="clip scene-slot" data-composition-id="b5" data-composition-src="compositions/b5.html" data-start="30.6" data-duration="10.1" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b6" class="clip scene-slot" data-composition-id="b6" data-composition-src="compositions/b6.html" data-start="40.7" data-duration="8.1" data-track-index="0" data-track-kind="graphics"></div>
 
-      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.05" data-duration="4.63" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="5.25" data-duration="9.88" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="15.85" data-duration="5.18" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b4" class="clip" src="assets/vo/b4.mp3" data-start="21.85" data-duration="9.89" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="32.55" data-duration="8.24" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="41.55" data-duration="9.50" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b7" class="clip" src="assets/vo/b7.mp3" data-start="51.85" data-duration="3.44" data-volume="1" data-track-index="1"></audio>
-      <audio id="vo-b8" class="clip" src="assets/vo/b8.mp3" data-start="56.78" data-duration="3.29" data-volume="1" data-track-index="1"></audio>
+      <!-- Voiceover Clips (en-US-AndrewNeural --rate=+6%, trailing silence <= 0.15s) -->
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.05" data-duration="4.752" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="5.15" data-duration="6.240" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="11.85" data-duration="9.696" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b4" class="clip" src="assets/vo/b4.mp3" data-start="22.05" data-duration="8.088" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="30.65" data-duration="9.528" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="40.93" data-duration="7.728" data-volume="1" data-track-index="1"></audio>
+
+      <!-- Action SFX + Subtle Pulse BGM -->
+      <audio id="sfx-snap-1" class="clip" src="assets/sfx/snap.wav" data-start="7.35" data-duration="0.18" data-volume="0.5" data-track-index="2"></audio>
+      <audio id="sfx-pop-1" class="clip" src="assets/sfx/pop.wav" data-start="11.80" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-pop-2" class="clip" src="assets/sfx/pop.wav" data-start="22.00" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.wav" data-start="30.60" data-duration="0.25" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-smash-1" class="clip" src="assets/sfx/smash.wav" data-start="41.35" data-duration="0.45" data-volume="0.75" data-track-index="2"></audio>
+      <audio id="bgm-bed" class="clip" src="assets/sfx/bed.wav" data-start="0" data-duration="48.8" data-volume="0.30" data-track-index="3"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

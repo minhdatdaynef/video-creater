@@ -1,0 +1,48 @@
+{
+  "slug": "why-milk-costs-80",
+  "durationSec": 60.5,
+  "snapshots": [
+    { "at": 0.1, "hold": 1.4 },
+    { "at": 1.75, "hold": 1.4 },
+    { "at": 3.15, "hold": 1.5 },
+    { "at": 4.65, "hold": 1.9 },
+    { "at": 6.4, "hold": 1.9 },
+    { "at": 8.95, "hold": 1.7 },
+    { "at": 10.2, "hold": 2.0 },
+    { "at": 12.2, "hold": 2.3 },
+    { "at": 14.3, "hold": 2.2 },
+    { "at": 16.6, "hold": 2.3 },
+    { "at": 19.0, "hold": 2.2 },
+    { "at": 21.1, "hold": 2.2 },
+    { "at": 23.3, "hold": 2.2 },
+    { "at": 25.5, "hold": 2.1 },
+    { "at": 27.6, "hold": 1.9 },
+    { "at": 29.4, "hold": 2.1 },
+    { "at": 31.6, "hold": 2.2 },
+    { "at": 33.7, "hold": 2.2 },
+    { "at": 36.0, "hold": 2.2 },
+    { "at": 38.2, "hold": 2.4 },
+    { "at": 40.6, "hold": 2.2 },
+    { "at": 42.8, "hold": 2.1 },
+    { "at": 44.9, "hold": 2.2 },
+    { "at": 47.1, "hold": 2.1 },
+    { "at": 49.2, "hold": 2.2 },
+    { "at": 51.3, "hold": 2.0 },
+    { "at": 53.4, "hold": 2.2 },
+    { "at": 55.6, "hold": 2.6 },
+    { "at": 59.5, "hold": 2.6 }
+  ],
+  "audioClips": [
+    { "src": "assets/vo/b1.mp3", "start": 0.05, "text": "You're staring at an eighty-dollar receipt—when you only came in for four-dollar milk. That's no coincidence." },
+    { "src": "assets/vo/b2.mp3", "start": 6.25, "text": "Everyone blames the back-corner milk, forcing you past every snack aisle. Except that isn't what got you—the trap starts before aisle one." },
+    { "src": "assets/vo/b3.mp3", "start": 14.15, "text": "First, grocery carts doubled in size, so one lonely milk in a giant cart tricks your brain into filling space. Then bright endcaps pull you sideways, pricier brands catch you at eye level, cheaper staples hide below your knees, and candy ambushes you at checkout." },
+    { "src": "assets/vo/b4.mp3", "start": 29.25, "text": "Sixty percent of what lands inside was never on your shopping list." },
+    { "src": "assets/vo/b5.mp3", "start": 33.55, "text": "Stores actually want that mental fog. They call it the Gruen Effect: warm lighting, slow music, winding aisles, and zero clocks in sight. Your focus shuts straight down. You stop hunting and start wandering, with staples split across opposite corners, tossing extras in without thinking twice." },
+    { "src": "assets/vo/b6.mp3", "start": 51.62, "text": "Flip it: grab a tiny basket, hug the outer wall, and leave. Skip that basket at the door, push a giant cart, and twenty minutes later," }
+  ],
+  "thumbnails": [
+    { "at": 0.1, "file": "thumb-hook.png" },
+    { "at": 29.4, "file": "thumb-proof.png" },
+    { "at": 36.0, "file": "thumb-dark.png" }
+  ]
+}

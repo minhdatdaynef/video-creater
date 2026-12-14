@@ -1,62 +1,97 @@
-<template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
-    .stage { position: absolute; inset: 0; }
-    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #D9381E; margin-bottom: 16px; }
-    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; }
-    .hot { color: #D9381E; }
-    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
-    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
-  </style>
-
-  <div id="root" data-composition-id="b2" data-width="1080" data-height="1920">
-    <div class="clip stage" data-start="0" data-duration="10.6" data-beat="b2" data-hold>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9381E; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .hot { color: #D9381E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b2" data-duration="6.7">
       <div class="head">
-        <div class="kicker">Micro-Habit</div>
-        <h2 class="title">UNLOCK. SWIPE TWICE.<br /><span class="hot">SPOTLIGHT SNAPS ON.</span></h2>
+        <div class="kicker">02 · IMAGINED STAGE</div>
+        <h1 class="title">FEELS LIKE A<br /><span class="hot">BRIGHT STAGE.</span></h1>
       </div>
-      <div id="b2-rule" class="rule"></div>
+      <div class="rule"></div>
 
-      <svg class="svg" viewBox="0 0 740 520" fill="none">
-        <!-- Part 1: Room Entry Dots (no faces/people) -->
-        <rect x="44" y="24" width="652" height="256" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
-        <circle cx="140" cy="110" r="18" fill="#52525B" />
-        <circle cx="240" cy="76" r="18" fill="#52525B" />
-        <circle cx="500" cy="76" r="18" fill="#52525B" />
-        <circle cx="600" cy="110" r="18" fill="#52525B" />
-        <circle cx="160" cy="214" r="18" fill="#52525B" />
-        <circle cx="580" cy="214" r="18" fill="#52525B" />
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
 
-        <!-- Spotlight Cone -->
-        <polygon id="b2-cone" points="370,32 276,246 464,246" fill="#D9381E" opacity="0" />
-        <circle cx="370" cy="186" r="30" fill="#D9381E" />
-        <text x="370" y="195" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">U</text>
+        <!-- Stage Floor Ring -->
+        <ellipse id="stage-ring" cx="370" cy="442" rx="165" ry="24" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" opacity="0" />
 
-        <!-- Part 2: Phone Blank Swipes -->
-        <g id="b2-swipe" opacity="0">
-          <rect x="44" y="302" width="652" height="90" rx="14" fill="#FEF2F2" stroke="#D9381E" stroke-width="4" />
-          <text x="80" y="357" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">0 TEXTS</text>
-          <text x="660" y="357" text-anchor="end" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">SWIPE → SWIPE → LOCK</text>
+        <!-- Spotlight Cone (Beat 6) -->
+        <polygon id="spot-cone" points="370,18 155,442 585,442" fill="#FEF2F2" stroke="#D9381E" stroke-width="4.5" stroke-dasharray="12 8" opacity="0" />
+
+        <!-- 4 Passing Stranger Dots -->
+        <g id="b2-dots">
+          <circle id="dot1" cx="105" cy="210" r="22" fill="#111111" />
+          <circle id="dot2" cx="135" cy="340" r="22" fill="#111111" />
+          <circle id="dot3" cx="635" cy="210" r="22" fill="#111111" />
+          <circle id="dot4" cx="605" cy="340" r="22" fill="#111111" />
         </g>
 
-        <!-- Part 3: Stage Light Badge -->
-        <g id="b2-lock" opacity="0">
-          <rect x="44" y="408" width="652" height="76" rx="14" fill="#111111" />
-          <text x="370" y="456" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">ALL EYES LOCKED ON YOUR SHOES?</text>
+        <!-- Red Sightlines Locking Onto Mascot (Beat 7) -->
+        <g id="b2-sightlines" opacity="0">
+          <line x1="127" y1="218" x2="320" y2="305" stroke="#D9381E" stroke-width="5" stroke-dasharray="10 6" />
+          <line x1="157" y1="340" x2="320" y2="340" stroke="#D9381E" stroke-width="5" stroke-dasharray="10 6" />
+          <line x1="613" y1="218" x2="420" y2="305" stroke="#D9381E" stroke-width="5" stroke-dasharray="10 6" />
+          <line x1="583" y1="340" x2="420" y2="340" stroke="#D9381E" stroke-width="5" stroke-dasharray="10 6" />
+        </g>
+
+        <g id="b2-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b2-p1" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">FEELS LIKE A STAGE</text>
+          <text id="b2-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">ALL EYES ON YOU</text>
+          <text id="b2-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">LOCKED ON YOU?</text>
         </g>
       </svg>
     </div>
-  </div>
 
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b2-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#b2-swipe", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.2);
-    tl.fromTo("#b2-cone", { opacity: 0 }, { opacity: 0.22, duration: 0.4, ease: "power3.out" }, 4.8);
-    tl.fromTo("#b2-lock", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 7.5);
+    <script>
+      const mascotLayer = document.getElementById("b2-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 230, y: 442, scale: 1.15, initialMood: "curious" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b2"] = tl;
 
-    window.__timelines["b2"] = tl;
-    tl.seek(0);
-  </script>
-</template>
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "curious"], [2.25, "panic"], [4.5, "omg"]]);
+
+      // Beat 5 (0.0-2.25s): Mascot walks to center stage as ring draws
+      tl.to(rig.anchor, { x: 370, duration: 1.8, ease: "power1.inOut" }, 0.05);
+      ["walkB", "walkA", "walkB", "walkA"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 0.05 + idx * 0.45, 0.4, "sine.inOut");
+      });
+      tl.fromTo("#stage-ring", { opacity: 0, scale: 0.4, svgOrigin: "370 442" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.4);
+
+      // Beat 6 (2.25-4.5s): Huge spotlight cone snaps down onto Mascot
+      tl.fromTo("#spot-cone", { opacity: 0, scaleY: 0.1, svgOrigin: "370 18" }, { opacity: 0.85, scaleY: 1, duration: 0.35, ease: "power3.out" }, 2.25);
+      rig.poseTo(tl, "panic", 2.3, 0.25);
+      tl.set("#b2-p1", { opacity: 0 }, 2.25);
+      tl.set("#b2-p2", { opacity: 1 }, 2.25);
+
+      // Beat 7 (4.5-6.7s): Sightlines lock straight onto Mascot
+      tl.to("#b2-sightlines", { opacity: 1, duration: 0.35, ease: "power2.out" }, 4.5);
+      rig.poseTo(tl, "omg", 4.55, 0.25);
+      tl.set("#b2-p2", { opacity: 0 }, 4.5);
+      tl.set("#b2-p3", { opacity: 1 }, 4.5);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

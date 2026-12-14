@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 14px; }
+      .title { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .metric { color: #1D4ED8; }
+      .hot { color: #D9381E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b4" data-duration="4.1">
+      <div class="head">
+        <div class="kicker">04 · THE PROOF</div>
+        <h1 class="title"><span class="metric">60%</span> LANDING IN<br /><span class="hot">WAS UNPLANNED.</span></h1>
+      </div>
+      <div class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+
+        <g id="b4-metric">
+          <text x="370" y="116" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="96" font-weight="900">60%</text>
+          <text x="370" y="166" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700">UNPLANNED ITEMS IN CART</text>
+
+          <rect x="85" y="230" width="570" height="84" rx="16" fill="#F4F4F5" stroke="#111111" stroke-width="4.5" />
+          <rect x="85" y="230" width="228" height="84" rx="14" fill="#0F766E" />
+          <rect id="b4-fill-blue" x="313" y="230" width="342" height="84" rx="14" fill="#1D4ED8" />
+          <text x="199" y="282" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">PLANNED</text>
+          <text x="484" y="282" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">IMPULSE</text>
+        </g>
+
+        <g id="b4-list" opacity="0" visibility="hidden">
+          <rect x="130" y="48" width="480" height="398" rx="18" fill="#FAF9F6" stroke="#111111" stroke-width="4.5" />
+          <text x="370" y="106" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">SHOPPING LIST</text>
+          <line x1="175" y1="128" x2="565" y2="128" stroke="#111111" stroke-width="3" />
+
+          <rect x="180" y="154" width="380" height="58" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="3.5" />
+          <text x="370" y="193" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">✓ 1. MILK ($4)</text>
+
+          <text class="b4-x" x="210" y="266" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">✕ CHIPS · SODA</text>
+          <text class="b4-x" x="210" y="324" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">✕ COOKIES · CANDY</text>
+          <text class="b4-x" x="210" y="382" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">✕ 10 EXTRA ITEMS</text>
+        </g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b4-p1" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">60% OF YOUR CART</text>
+          <text id="b4-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">NEVER ON YOUR LIST</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b4"] = tl;
+
+      tl.fromTo("#b4-fill-blue", { scaleX: 0.05, svgOrigin: "313 272" }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 0.08);
+      tl.set("#b4-metric", { autoAlpha: 0 }, 2.0);
+      tl.fromTo("#b4-list", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.02);
+      tl.fromTo(".b4-x", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.22, stagger: 0.16, ease: "power2.out" }, 2.2);
+      tl.set("#b4-p1", { opacity: 0 }, 2.02);
+      tl.set("#b4-p2", { opacity: 1 }, 2.02);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

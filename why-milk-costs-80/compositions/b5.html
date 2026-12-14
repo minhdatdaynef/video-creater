@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #FAF9F6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111111; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A36; margin-bottom: 14px; }
+      .title { font-size: 52px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; color: #FAF9F6; }
+      .hot { color: #FF5A36; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #FAF9F6; opacity: 0.35; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b5" data-duration="12.6">
+      <div class="head">
+        <div class="kicker">05 · THE GRUEN EFFECT</div>
+        <h1 class="title">YOU STOP HUNTING.<br /><span class="hot">YOU START WANDERING.</span></h1>
+      </div>
+      <div class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#1C1C1E" stroke="#3F3F46" stroke-width="4" />
+
+        <!-- Spinning Mental Fog + Gruen Stamp -->
+        <g id="b5-fog">
+          <circle id="fog-outer" cx="485" cy="245" r="145" fill="none" stroke="#FF5A36" stroke-width="7" stroke-dasharray="48 28" />
+          <circle id="fog-inner" cx="485" cy="245" r="95" fill="none" stroke="#60A5FA" stroke-width="5" stroke-dasharray="28 22" />
+          <text x="485" y="258" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="38" font-weight="900">MENTAL FOG</text>
+        </g>
+
+        <g transform="translate(305, 140)">
+          <g id="b5-stamp" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="380" height="200" rx="18" fill="#111111" stroke="#FF5A36" stroke-width="6" />
+            <text x="190" y="88" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="36" font-weight="900">GRUEN EFFECT</text>
+            <line x1="50" y1="124" x2="330" y2="124" stroke="#FF5A36" stroke-width="6" />
+          </g>
+        </g>
+
+        <!-- 3 Sensory Triggers: Slow Music, Winding Aisles, Zero Clocks -->
+        <g id="b5-sensory" opacity="0" visibility="hidden">
+          <g class="sen-card">
+            <rect x="75" y="88" width="175" height="275" rx="16" fill="#111111" stroke="#60A5FA" stroke-width="4" />
+            <path d="M142,222 L142,145 L187,135 L187,212" fill="none" stroke="#60A5FA" stroke-width="8" stroke-linecap="round" />
+            <circle cx="130" cy="222" r="14" fill="#60A5FA" />
+            <circle cx="175" cy="212" r="14" fill="#60A5FA" />
+            <text x="162" y="280" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">SLOW</text>
+            <text x="162" y="318" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">MUSIC</text>
+          </g>
+          <g class="sen-card">
+            <rect x="282" y="88" width="175" height="275" rx="16" fill="#111111" stroke="#FF5A36" stroke-width="4" />
+            <path d="M325,145 L412,145 L412,195 L325,195 L325,235 L412,235" fill="none" stroke="#FF5A36" stroke-width="8" stroke-linecap="round" />
+            <text x="370" y="280" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">WINDING</text>
+            <text x="370" y="318" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">AISLES</text>
+          </g>
+          <g class="sen-card">
+            <rect x="490" y="88" width="175" height="275" rx="16" fill="#111111" stroke="#FF5A36" stroke-width="4" />
+            <circle cx="577" cy="182" r="44" fill="#111111" stroke="#FAF9F6" stroke-width="5" />
+            <line x1="538" y1="221" x2="616" y2="143" stroke="#FF5A36" stroke-width="9" stroke-linecap="round" />
+            <text x="577" y="280" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">ZERO</text>
+            <text x="577" y="318" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">CLOCKS</text>
+          </g>
+        </g>
+
+        <!-- Focus Battery Draining -->
+        <g id="b5-battery" opacity="0" visibility="hidden">
+          <rect x="380" y="95" width="230" height="295" rx="18" fill="#111111" stroke="#60A5FA" stroke-width="5" />
+          <rect x="455" y="72" width="80" height="24" rx="6" fill="#60A5FA" />
+          <rect id="batt-fill" x="404" y="122" width="182" height="244" rx="8" fill="#FF5A36" />
+          <text x="495" y="232" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="40" font-weight="900">FOCUS</text>
+          <text x="495" y="280" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">SHUT DOWN</text>
+        </g>
+
+        <!-- Hunter -> Wanderer + Autopilot $80 -->
+        <g id="b5-flow" opacity="0" visibility="hidden">
+          <line x1="85" y1="125" x2="645" y2="125" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round" />
+          <text x="365" y="96" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">HUNTER (STRAIGHT LINE)</text>
+          <path id="wander-path" d="M90,260 Q180,175 265,260 T445,260 T645,235" fill="none" stroke="#FF5A36" stroke-width="10" stroke-dasharray="720" stroke-dashoffset="720" stroke-linecap="round" />
+          <text x="365" y="330" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">WANDERER -> $80 AUTOPILOT</text>
+        </g>
+
+        <g id="b5-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#27272A" />
+          <text id="b5-p1" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">THE GRUEN EFFECT</text>
+          <text id="b5-p2" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800" opacity="0">SLOW MUSIC · ZERO CLOCKS</text>
+          <text id="b5-p3" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">FOCUS SHUTS DOWN</text>
+          <text id="b5-p4" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">HUNTER -> WANDERER ($80)</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const mascotLayer = document.getElementById("b5-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 185, y: 444, scale: 1.12, dark: true, initialMood: "huh" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b5"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "huh"], [6.5, "oops"], [9.4, "panic"]]);
+
+      // 0.0-3.6s: Spinning fog rings -> Gruen Stamp
+      tl.to("#fog-outer", { rotation: 240, svgOrigin: "485 245", duration: 2.0, ease: "none" }, 0);
+      tl.to("#fog-inner", { rotation: -200, svgOrigin: "485 245", duration: 2.0, ease: "none" }, 0);
+      tl.set("#b5-fog", { autoAlpha: 0 }, 1.85);
+      tl.fromTo("#b5-stamp", { autoAlpha: 0, scale: 0.7, svgOrigin: "190 100" }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 1.88);
+
+      // 3.6-6.5s: 3 Sensory Cards stagger in
+      tl.set("#b5-stamp", { autoAlpha: 0 }, 3.58);
+      tl.set(rig.anchor, { autoAlpha: 0 }, 3.58);
+      tl.set("#b5-sensory", { autoAlpha: 1 }, 3.58);
+      tl.fromTo(".sen-card", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.25, ease: "power3.out" }, 3.6);
+      tl.set("#b5-p1", { opacity: 0 }, 3.6);
+      tl.set("#b5-p2", { opacity: 1 }, 3.6);
+
+      // 6.5-9.4s: Focus Shuts Down + Draining Battery + Mascot Oops
+      tl.set("#b5-sensory", { autoAlpha: 0 }, 6.48);
+      tl.set(rig.anchor, { autoAlpha: 1 }, 6.48);
+      tl.set("#b5-battery", { autoAlpha: 1 }, 6.48);
+      tl.fromTo("#batt-fill", { scaleY: 1, svgOrigin: "495 366" }, { scaleY: 0.14, duration: 1.5, ease: "power2.inOut" }, 6.55);
+      rig.poseTo(tl, "oops", 6.5, 0.3);
+      tl.set("#b5-p2", { opacity: 0 }, 6.5);
+      tl.set("#b5-p3", { opacity: 1 }, 6.5);
+
+      // 9.4-12.6s: Hunter -> Wanderer path + Mascot Panic
+      tl.set("#b5-battery", { autoAlpha: 0 }, 9.38);
+      tl.set("#b5-flow", { autoAlpha: 1 }, 9.38);
+      tl.to("#wander-path", { attr: { "stroke-dashoffset": 0 }, duration: 1.8, ease: "power2.inOut" }, 9.45);
+      tl.to(rig.anchor, { x: 185, y: 454, scale: 0.85, duration: 0.2 }, 9.4);
+      rig.poseTo(tl, "panic", 9.45, 0.25);
+      tl.to(rig.anchor, { x: 480, duration: 2.3, ease: "power1.inOut" }, 9.7);
+      tl.set("#b5-p3", { opacity: 0 }, 9.4);
+      tl.set("#b5-p4", { opacity: 1 }, 9.4);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

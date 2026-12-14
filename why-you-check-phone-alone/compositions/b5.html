@@ -1,56 +1,101 @@
-<template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #111111; font-family: "Montserrat", sans-serif; color: #FAF9F6; }
-    .stage { position: absolute; inset: 0; background: #111111; }
-    .head { position: absolute; left: 120px; top: 295px; width: 740px; }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #60A5FA; margin-bottom: 16px; }
-    .title { font-size: 52px; font-weight: 800; line-height: 1.14; letter-spacing: -.025em; color: #FAF9F6; }
-    .hot { color: #FF5A36; }
-    .rule { position: absolute; left: 120px; top: 640px; width: 740px; height: 5px; background: #FAF9F6; transform-origin: left center; }
-    .svg { position: absolute; left: 120px; top: 690px; width: 740px; height: 520px; overflow: visible; }
-  </style>
-
-  <div id="root" data-composition-id="b5" data-width="1080" data-height="1920">
-    <div class="clip stage" data-start="0" data-duration="9.0" data-beat="b5" data-hold>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #FAF9F6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111111; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A36; margin-bottom: 14px; }
+      .title { font-size: 52px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; color: #FAF9F6; }
+      .hot { color: #FF5A36; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #FAF9F6; opacity: 0.35; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b5" data-duration="10.1">
       <div class="head">
-        <div class="kicker">The Reversal</div>
-        <h2 class="title">IT NEVER HIDES YOU.<br /><span class="hot">IT SAYS: STAY AWAY.</span></h2>
+        <div class="kicker">05 · THE BACKFIRE</div>
+        <h1 class="title">STAY AWAY.<br /><span class="hot">I'M ALREADY BUSY.</span></h1>
       </div>
-      <div id="b5-rule" class="rule"></div>
+      <div class="rule"></div>
 
-      <svg class="svg" viewBox="0 0 740 520" fill="none">
-        <!-- Row 1: Bright Blank Screen Signal -->
-        <g id="b5-s1">
-          <rect x="44" y="24" width="652" height="122" rx="16" fill="#1C1C20" stroke="#FF5A36" stroke-width="5" />
-          <text x="370" y="76" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">BLANK SCREEN SIGNAL:</text>
-          <text x="370" y="120" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="34" font-weight="800">"DO NOT APPROACH"</text>
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#1C1C1E" stroke="#3F3F46" stroke-width="4" />
+
+        <!-- Glowing Unlocked Screen + Concentric Cold Signal Waves -->
+        <g id="b5-phone" transform="translate(340, 120)">
+          <rect x="0" y="0" width="130" height="225" rx="20" fill="#111111" stroke="#60A5FA" stroke-width="5" />
+          <rect x="14" y="16" width="102" height="192" rx="12" fill="#1E3A8A" />
+          <text x="65" y="120" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">BUSY</text>
+
+          <circle id="wave1" cx="65" cy="112" r="78" fill="none" stroke="#FF5A36" stroke-width="6" opacity="0" />
+          <circle id="wave2" cx="65" cy="112" r="115" fill="none" stroke="#FF5A36" stroke-width="5" opacity="0" />
+          <circle id="wave3" cx="65" cy="112" r="152" fill="none" stroke="#FF5A36" stroke-width="4" opacity="0" />
         </g>
 
-        <!-- Row 2: Self-Built Isolation -->
-        <g id="b5-s2" opacity="0">
-          <rect x="44" y="174" width="652" height="128" rx="16" fill="#1C1C20" stroke="#FAF9F6" stroke-width="4" />
-          <text x="370" y="230" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">SELF-BUILT ISOLATION</text>
-          <text x="370" y="276" text-anchor="middle" fill="#A1A1AA" font-family="Montserrat, sans-serif" font-size="28" font-weight="700">BLOCKS REAL CONNECTION</text>
+        <!-- Real Human Connection Dot Rejected -->
+        <g id="b5-connect" transform="translate(595, 232)">
+          <circle id="conn-dot" cx="0" cy="0" r="28" fill="#2DD4BF" stroke="#FAF9F6" stroke-width="4" />
+          <g id="stay-away-badge" opacity="0" visibility="hidden">
+            <rect x="-110" y="-110" width="210" height="66" rx="12" fill="#FF5A36" />
+            <text x="-5" y="-68" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">STAY AWAY</text>
+          </g>
         </g>
 
-        <!-- Row 3: Room Barely Noticing (syncs with <50% proof!) -->
-        <g id="b5-s3" opacity="0">
-          <rect x="44" y="330" width="652" height="142" rx="16" fill="#1D4ED8" stroke="#60A5FA" stroke-width="4" />
-          <text x="370" y="390" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">ROOM LOW FOCUS (&lt;50%)</text>
-          <text x="370" y="438" text-anchor="middle" fill="#FAF9F6" font-family="Montserrat, sans-serif" font-size="28" font-weight="700">PERFORMING FOR NOBODY</text>
+        <g id="b5-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#27272A" />
+          <text id="b5-p1" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">NO REAL SHIELD</text>
+          <text id="b5-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">ONE COLD SIGNAL</text>
+          <text id="b5-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">STAY AWAY · I'M BUSY</text>
+          <text id="b5-p4" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">PERFORMING FOR NOBODY</text>
         </g>
       </svg>
     </div>
-  </div>
 
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#b5-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#b5-s2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.0);
-    tl.fromTo("#b5-s3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 4.3);
-    tl.to("#b5-s3", { y: -6, duration: 0.3, ease: "power2.out", immediateRender: false }, 6.5);
+    <script>
+      const mascotLayer = document.getElementById("b5-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 185, y: 444, scale: 1.12, dark: true, initialMood: "panic" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b5"] = tl;
 
-    window.__timelines["b5"] = tl;
-    tl.seek(0);
-  </script>
-</template>
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "panic"], [5.0, "angry"], [7.5, "oops"]]);
+
+      // Beat 17 (0.0-2.5s): No Real Shield
+      rig.setPoseImmediate("tap");
+
+      // Beat 18 (2.5-5.0s): Broadcast cold concentric waves
+      tl.fromTo("#wave1", { scale: 0.4, opacity: 1, svgOrigin: "65 112" }, { scale: 1.5, opacity: 0.15, duration: 1.1, repeat: 2, ease: "power2.out" }, 2.5);
+      tl.fromTo("#wave2", { scale: 0.4, opacity: 1, svgOrigin: "65 112" }, { scale: 1.5, opacity: 0.15, duration: 1.1, repeat: 2, ease: "power2.out" }, 2.75);
+      tl.fromTo("#wave3", { scale: 0.4, opacity: 1, svgOrigin: "65 112" }, { scale: 1.5, opacity: 0.15, duration: 1.1, repeat: 2, ease: "power2.out" }, 3.0);
+      tl.set("#b5-p1", { opacity: 0 }, 2.5);
+      tl.set("#b5-p2", { opacity: 1 }, 2.5);
+
+      // Beat 19 (5.0-7.5s): Stay Away badge slams connection dot back
+      tl.fromTo("#stay-away-badge", { autoAlpha: 0, scale: 0.7, svgOrigin: "-5 -77" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 5.0);
+      tl.to("#b5-connect", { x: 655, duration: 0.5, ease: "power2.out" }, 5.15);
+      tl.set("#b5-p2", { opacity: 0 }, 5.0);
+      tl.set("#b5-p3", { opacity: 1 }, 5.0);
+
+      // Beat 20 (7.5-10.1s): Connection dot fades away; mascot walks isolated
+      tl.to("#conn-dot", { opacity: 0.18, duration: 1.2, ease: "power2.out" }, 7.5);
+      tl.to(rig.anchor, { x: 130, duration: 2.1, ease: "power1.inOut" }, 7.5);
+      ["walkA", "walkB", "walkA", "walkB"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 7.5 + idx * 0.5, 0.44, "sine.inOut");
+      });
+      tl.set("#b5-p3", { opacity: 0 }, 7.5);
+      tl.set("#b5-p4", { opacity: 1 }, 7.5);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>
