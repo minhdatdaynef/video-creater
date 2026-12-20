@@ -48,17 +48,17 @@ Turn a user-provided script into a `1080x1920` (`30 fps`, English) HyperFrames Y
    - Use `tl.fromTo(...)` with explicit timestamps, put `immediateRender: false` on any repeated `fromTo` targeting the same element, and register `window.__timelines["<id>"] = tl;` last.
 4. If the user provides an audio/voiceover/BGM file, place it in `assets/` and mount `<audio id="..." data-start="..." data-volume="...">` in `index.html`; otherwise render silent and note how to attach audio.
 
-### 3. Single-Pass Validate & Keyframe Snapshot
-1. Run structural, layout, contrast, and YouTube Shorts safe-zone checks:
-   `check --json --safe-zone shorts --timeout 90000`
-2. Capture keyframe PNGs in two dynamic tiers (`~24–32` frames total for `60–75s`, avoiding PowerPoint-like `>= 3.0s` static holds):
-   - **Hook `0–5s`:** fast snapshots every `1.0–1.4s` (prevents static-frame swipe-away drop).
-   - **Body `5s–end`:** progressive SVG micro-reveals every `1.8–2.6s` (max `2.8s`).
-   `snapshot --at <t1,t2,...> --timeout 90000`
-3. Open the generated snapshot contact sheet / frames and verify:
-   - Zero `content_overlap`, `outside_safe_zone`, `line_unread`, or `text_below_floor`.
-   - Zero SVG clipping or contrast issues.
-4. Fix any issues found in one clean pass and re-snapshot only if needed.
+### 3. Mandatory Pre-Render 10-Frame Audit & Single-Pass Render Rule
+- **NEVER run `hyperframes render` blindly or re-render a full MP4 multiple times to debug layout.** Always catch and fix ALL visual defects BEFORE rendering video:
+  1. Run structural, layout, contrast, and YouTube Shorts safe-zone checks:
+     `check --strict --json --safe-zone shorts --timeout 90000`
+  2. Capture **at most 10 key timestamps** in ONE fast snapshot pass (`~15–25s`, NOT a full video render!) covering every scene, hero transition, dark climax, and loop seam:
+     `snapshot --at <t0,t1,...,t9> --no-end --no-browser-gpu --timeout 90000 --json`
+  3. Open the generated snapshot contact sheet / frames via `read_file` and verify **all 10 frames once**:
+     - Zero `content_overlap`, `outside_safe_zone`, `line_unread`, `immediateRender` hidden elements, or misaligned glows.
+     - Zero SVG clipping, mascot overlap, or contrast issues.
+     - Avoid heavy per-frame CPU SVG filters (`<feTurbulence>`) on full-bleed `1080x1920` canvases so software render stays fast.
+  4. Batch-fix every visual issue found in **one single edit pass**, re-verify ONLY with `snapshot` if needed, and then **render the final MP4 once** (`--fps 24 --no-browser-gpu --low-memory-mode` or `--workers 2`).
 
 ### 4. Fast FFmpeg Assembly & Verify Delivery (Option B + SFX/BGM)
 1. Author a `timeline.json` inside `<project>/` (see `why-you-cant-stop-scrolling/timeline.json`) and run the reusable builder:

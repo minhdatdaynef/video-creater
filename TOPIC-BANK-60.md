@@ -54,6 +54,7 @@
 - ✅ **Tập 10 (`#16` — Nhóm 1 | Non-Linear Audit `9.2/10 PASS`):** `how-apps-trap-you-online/` — *How Apps Trap Your Credit Card in 1 Tap* (`61.1s`, `29` khung SVG, Seam-Loop, `how-apps-trap-you-online-andrew.mp4`, kèm `DANG-BAI-TAP-10.md`).
 - ✅ **Tập 11 (`#24` — Nhóm 2 | Non-Linear Audit `9.3/10 PASS` · Bản mới Hybrid Doodle Mascot `24fps` liên tục):** `why-you-check-phone-alone/` — *Why You Pretend to Check Your Phone Walking Alone* (`48.83s`, `24 fps` chuyển động liên tục, Seam-Loop, `why-you-check-phone-alone-andrew.mp4`, kèm `DANG-BAI-TAP-11.md`).
 - ✅ **Tập 12 (`#6` — Nhóm 1 | Non-Linear Audit `9.4/10 PASS` · Hybrid Doodle Mascot `24fps` liên tục):** `why-milk-costs-80/` — *Why You Went for Milk and Spent $80* (`50.2s`, `24 fps` chuyển động liên tục, Seam-Loop, `why-milk-costs-80-andrew.mp4`, kèm `DANG-BAI-TAP-12.md`).
+- ✅ **Tập 13 (`#42` — Nhóm 3 | Non-Linear Audit `9.3/10 PASS` · Hybrid Doodle Mascot `24fps` liên tục):** `why-doors-erase-memory/` — *Why Walking Through a Door Erases Your Brain* (`52.21s`, `24 fps` chuyển động liên tục, Seam-Loop, `why-doors-erase-memory-andrew.mp4`, kèm `DANG-BAI-TAP-13.md`).
 - ⬜ **Đã có kịch bản phác sẵn chờ dựng:** Nhóm 1 (`#8` trong `SCRIPTS-NHOM1-BAY-HANH-VI.md`) và `#22` (*Why Procrastination Isn't Laziness* — Tập 02 cũ).
 
 ---
@@ -120,7 +121,7 @@
 | # | 🇬🇧 Tiêu đề / Hook chính | 🇻🇳 Ý chính & Tên hiệu ứng/Thí nghiệm | Sơ đồ SVG gợi ý (`frame.md` v2) |
 |---|---|---|---|
 | **41** | **7 Actors Lied to Test 1 Person's Eyes** *(✅ Đã dựng — Tập 07)* | Thí nghiệm tuân thủ Asch 1951 (*Asch Conformity*) | 7 ghế chọn sai vạch `A`; ghế cuối `YOU` phân vân rồi đổi theo |
-| **42** | **Why Walking Through a Door Erases Your Brain** *(Shorts Viral)* | Hiệu ứng ngưỡng cửa (*Doorway Effect*) | Khung cửa cắt đứt dòng dữ liệu "Event Model" và reset sang tab mới |
+| **42** | ✅ **Why Walking Through a Door Erases Your Brain** *(Shorts Viral · Tập 13)* | Hiệu ứng ngưỡng cửa (*Doorway Effect*) | Khung cửa cắt đứt dòng dữ liệu "Event Model" và reset sang tab mới (`why-doors-erase-memory/`) |
 | **43** | **The Weird Reason You Hate Your Own Recorded Voice** *(Shorts Viral)* | Dẫn truyền qua xương (*Bone Conduction*) | Hai đường âm: ngoài không khí vs rung qua xương sọ tạo âm trầm giả |
 | **44** | **Try Not to Yawn While Watching This** *(Shorts Viral)* | Nơ-ron gương & làm mát não (*Mirror Neurons*) | Tín hiệu `YAWN` từ điểm `1` lan truyền qua chuỗi node `2 → 3 → 4` |
 | **45** | **Try This 5-Second Brain Glitch Test** *(Shorts Interactive)* | Hiệu ứng Stroop (*Stroop Interference Effect*) | Chữ `RED` tô màu xanh làm phản xạ đọc nhảy từ `0.4s` lên `1.1s` |

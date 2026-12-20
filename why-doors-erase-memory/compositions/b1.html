@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .hot { color: #D9381E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; transform-origin: left center; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b1" data-duration="5.5">
+      <div class="head">
+        <div class="kicker">01 · BRAIN WIPE</div>
+        <h1 class="title">ZERO CLUE WHY<br /><span class="hot">YOU'RE IN HERE.</span></h1>
+      </div>
+      <div id="b1-rule" class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dots-b1" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="rgba(17,17,17,0.08)" />
+          </pattern>
+        </defs>
+        <rect width="740" height="640" rx="18" fill="url(#dots-b1)" />
+        <line x1="36" y1="470" x2="704" y2="470" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Kitchen Counter & Fridge (NO Doorway visual in 0-5.5s!) -->
+        <g id="b1-kitchen" transform="translate(430, 120)">
+          <rect x="0" y="0" width="175" height="346" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+          <line x1="0" y1="125" x2="175" y2="125" stroke="#111111" stroke-width="4" />
+          <line x1="26" y1="68" x2="26" y2="104" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+          <line x1="26" y1="152" x2="26" y2="220" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+          <text x="88" y="302" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">FRIDGE</text>
+        </g>
+
+        <!-- Thought Bubble above Mascot: [ ? ] at Frame 0 -->
+        <g id="b1-bubble-q" transform="translate(205, 86)">
+          <rect x="-78" y="-36" width="156" height="82" rx="40" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
+          <text x="0" y="18" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="44" font-weight="900">[ ? ]</text>
+        </g>
+
+        <!-- Beat 2 (1.35s): 3 Empty Memory Slots -->
+        <g id="b1-blank-slots" opacity="0" visibility="hidden">
+          <rect x="48" y="88" width="98" height="72" rx="12" fill="#FFFFFF" stroke="#D9381E" stroke-width="4" stroke-dasharray="8 6" />
+          <rect x="160" y="54" width="98" height="72" rx="12" fill="#FFFFFF" stroke="#D9381E" stroke-width="4" stroke-dasharray="8 6" />
+          <rect x="272" y="88" width="98" height="72" rx="12" fill="#FFFFFF" stroke="#D9381E" stroke-width="4" stroke-dasharray="8 6" />
+        </g>
+
+        <!-- Beat 3 (2.7s): 00:05 AGO Rewind -> Sharp WATER Glass -->
+        <g id="b1-water-bubble" transform="translate(205, 86)" opacity="0" visibility="hidden">
+          <rect x="-102" y="-44" width="204" height="96" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="5" />
+          <text x="0" y="-4" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">00:05 AGO</text>
+          <text x="0" y="34" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="900">WATER ✓</text>
+        </g>
+
+        <!-- Beat 4 (4.1s): Red Glitch Erase -->
+        <g id="b1-glitch" opacity="0" visibility="hidden">
+          <rect x="85" y="64" width="240" height="18" rx="4" fill="#D9381E" />
+          <rect x="110" y="96" width="190" height="14" rx="4" fill="#111111" />
+        </g>
+
+        <g id="b1-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b1-p1" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">KITCHEN: 0 CLUE</text>
+          <text id="b1-p2" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">COMPLETELY BLANK</text>
+          <text id="b1-p3" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">00:05 AGO: WATER</text>
+          <text id="b1-p4" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">WHAT ERASED IT?</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const mascotLayer = document.getElementById("b1-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 205, y: 466, scale: 1.24, initialMood: "huh" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b1"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "huh"], [1.35, "panic"], [2.7, "happy"], [4.1, "omg"]]);
+
+      // Beat 1 (0.0-1.35s Frame 0): Standing blank in kitchen by fridge
+      rig.setPoseImmediate("huh");
+      tl.fromTo("#b1-rule", { scaleX: 0.45 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0);
+
+      // Beat 2 (1.35-2.7s): Panic searching empty memory slots
+      tl.set("#b1-bubble-q", { autoAlpha: 0 }, 1.33);
+      tl.fromTo("#b1-blank-slots", { autoAlpha: 0, scale: 0.8, svgOrigin: "210 100" }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(1.4)" }, 1.35);
+      rig.poseTo(tl, "panic", 1.35, 0.22);
+      tl.to(rig.anchor, { x: 215, duration: 0.08, repeat: 6, yoyo: true, ease: "sine.inOut" }, 1.55);
+      tl.set("#b1-p1", { opacity: 0 }, 1.35);
+      tl.set("#b1-p2", { opacity: 1 }, 1.35);
+
+      // Beat 3 (2.7-4.1s): 00:05 AGO rewind -> sharp WATER
+      tl.set("#b1-blank-slots", { autoAlpha: 0 }, 2.68);
+      tl.fromTo("#b1-water-bubble", { autoAlpha: 0, scale: 0.75, svgOrigin: "0 0" }, { autoAlpha: 1, scale: 1, duration: 0.26, ease: "back.out(1.5)" }, 2.7);
+      rig.poseTo(tl, "idle", 2.7, 0.25);
+      tl.set("#b1-p2", { opacity: 0 }, 2.7);
+      tl.set("#b1-p3", { opacity: 1 }, 2.7);
+
+      // Beat 4 (4.1-5.5s): Red glitch erases WATER back to [ ? ]
+      tl.set("#b1-water-bubble", { autoAlpha: 0 }, 4.08);
+      tl.set("#b1-bubble-q", { autoAlpha: 1 }, 4.1);
+      tl.fromTo("#b1-glitch", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 16, duration: 0.25, repeat: 2, yoyo: true }, 4.1);
+      rig.poseTo(tl, "omg", 4.1, 0.22);
+      tl.set("#b1-p3", { opacity: 0 }, 4.1);
+      tl.set("#b1-p4", { opacity: 1 }, 4.1);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E; margin-bottom: 14px; }
+      .title { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .cool { color: #0F766E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b6" data-duration="8.9">
+      <div class="head">
+        <div class="kicker">06 · BEAT THE RESET</div>
+        <h1 class="title">SAY IT ALOUD.<br /><span class="cool">OR HOLD A CUE.</span></h1>
+      </div>
+      <div class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Red RESET Card to Smash -->
+        <g id="b6-reset-card">
+          <rect x="405" y="135" width="215" height="225" rx="18" fill="#FEF2F2" stroke="#D9381E" stroke-width="6" />
+          <text x="512" y="255" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">RESET</text>
+        </g>
+
+        <g id="b6-smash-fx" transform="translate(512, 248)" opacity="0" visibility="hidden">
+          <circle id="b6-ring" cx="0" cy="0" r="28" fill="none" stroke="#0F766E" stroke-width="7" />
+          <path d="M-75,-65 L-35,-25 M75,-65 L35,-25 M-85,10 L-40,5 M85,10 L40,5" stroke="#D9381E" stroke-width="6" stroke-linecap="round" />
+        </g>
+
+        <!-- Anchor Locked Card (Rule 1 & 2: 0.7 -> 3.9s) -->
+        <g transform="translate(360, 125)">
+          <g id="b6-anchor-card" opacity="0" visibility="hidden">
+            <rect x="0" y="0" width="295" height="225" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="6" />
+            <text x="147" y="96" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="34" font-weight="900">WATER ✓</text>
+            <text x="147" y="152" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">ANCHOR LOCKED</text>
+          </g>
+        </g>
+
+        <!-- Beat 23-24: Empty-Handed Kitchen Doorframe Loop -> Exact Frame 0 Kitchen Position -->
+        <g id="b6-loop" opacity="0" visibility="hidden">
+          <rect x="330" y="65" width="20" height="378" rx="4" fill="#D9381E" />
+          <g transform="translate(430, 120)">
+            <rect x="0" y="0" width="175" height="325" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+            <line x1="0" y1="120" x2="175" y2="120" stroke="#111111" stroke-width="4" />
+            <text x="88" y="280" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">FRIDGE</text>
+          </g>
+          <text id="loop-q" x="205" y="100" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="32" font-weight="900">WATER</text>
+        </g>
+
+        <g id="b6-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b6-p1" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">SAY WHAT YOU NEED ALOUD</text>
+          <text id="b6-p2" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">OR HOLD A CUE CROSSING</text>
+          <text id="b6-p3" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">EMPTY-HANDED · ZERO ANCHOR</text>
+          <text id="b6-p4" x="320" y="54" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">ONE SECOND LATER -&gt;</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const mascotLayer = document.getElementById("b6-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 185, y: 444, scale: 1.15, initialMood: "angry" });
+
+      const mallet = document.createElementNS(SVG_NS, "g");
+      mallet.innerHTML = `
+        <line x1="0" y1="0" x2="66" y2="-42" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+        <rect x="52" y="-76" width="40" height="66" rx="10" transform="rotate(-32 72 -43)" fill="#0F766E" stroke="#111111" stroke-width="4" />
+      `;
+      rig.propSlot.appendChild(mallet);
+
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b6"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "angry"], [0.75, "yay"], [3.9, "curious"], [6.4, "huh"]]);
+
+      // Beat 21 (0.0-1.9s): Windup & Smash red RESET card at 0.65s
+      rig.setPoseImmediate("windup");
+      tl.to(rig.anchor, { x: 275, y: 375, duration: 0.3, ease: "power2.out" }, 0.2);
+      tl.to(rig.anchor, { y: 444, duration: 0.25, ease: "power3.in" }, 0.5);
+      rig.poseTo(tl, "smash", 0.45, 0.22, "power3.in");
+      tl.set("#b6-reset-card", { autoAlpha: 0 }, 0.68);
+      tl.set("#b6-smash-fx", { autoAlpha: 1 }, 0.68);
+      tl.fromTo("#b6-ring", { scale: 0.3, opacity: 1, svgOrigin: "0 0" }, { scale: 3.4, opacity: 0, duration: 0.38, ease: "power2.out" }, 0.68);
+      tl.set("#b6-smash-fx", { autoAlpha: 0 }, 1.06);
+      tl.set(mallet, { autoAlpha: 0 }, 0.85);
+      tl.to(rig.anchor, { x: 185, duration: 0.3, ease: "power2.out" }, 0.82);
+      rig.poseTo(tl, "yay", 0.82, 0.25);
+      tl.fromTo("#b6-anchor-card", { autoAlpha: 0, scale: 0.75, svgOrigin: "147 112" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.75);
+
+      // Beat 22 (1.9-3.9s): Hold a Cue Crossing
+      tl.to(rig.anchor, { x: 245, duration: 1.5, ease: "power1.inOut" }, 1.9);
+      ["walkA", "walkB", "yay"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 1.9 + idx * 0.52, 0.42, "sine.inOut");
+      });
+      tl.set("#b6-p1", { opacity: 0 }, 1.9);
+      tl.set("#b6-p2", { opacity: 1 }, 1.9);
+
+      // Beat 23 (3.9-6.4s): Empty-Handed approaching kitchen doorframe
+      tl.set("#b6-anchor-card", { autoAlpha: 0 }, 3.88);
+      tl.fromTo("#b6-loop", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28 }, 3.9);
+      tl.to(rig.anchor, { x: 155, duration: 0.45, ease: "power2.out" }, 3.9);
+      rig.poseTo(tl, "walkA", 3.95, 0.3);
+      tl.set("#b6-p2", { opacity: 0 }, 3.9);
+      tl.set("#b6-p3", { opacity: 1 }, 3.9);
+
+      // Beat 24 (6.4-8.9s): Crosses kitchen doorframe right up to Fridge spot -> [ ? ]
+      tl.to(rig.anchor, { x: 205, duration: 1.7, ease: "power1.inOut" }, 6.4);
+      rig.poseTo(tl, "walkB", 6.45, 0.45);
+      rig.poseTo(tl, "huh", 7.6, 0.4);
+      tl.to("#loop-q", { opacity: 0.15, duration: 0.5 }, 7.5);
+      tl.set("#b6-p3", { opacity: 0 }, 6.4);
+      tl.set("#b6-p4", { opacity: 1 }, 6.4);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

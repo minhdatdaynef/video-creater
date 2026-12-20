@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-doodle-rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .head { position: absolute; left: 120px; top: 295px; width: 740px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 14px; }
+      .title { font-size: 52px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+      .cool { color: #0F766E; }
+      .rule { position: absolute; left: 120px; top: 530px; width: 740px; height: 5px; background: #111111; }
+      .stage-svg { position: absolute; left: 120px; top: 585px; width: 740px; height: 640px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="b4" data-duration="11.8">
+      <div class="head">
+        <div class="kicker">04 · SYSTEM RESET</div>
+        <h1 class="title">NOT FORGETFUL.<br /><span class="cool">AUTOMATIC RESET.</span></h1>
+      </div>
+      <div class="rule"></div>
+
+      <svg class="stage-svg" viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="700" height="462" rx="20" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+        <line x1="56" y1="448" x2="684" y2="448" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Beat 11: Smooth Video Tape Cut -->
+        <g id="b4-tape">
+          <rect id="tape-l" x="300" y="170" width="165" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4.5" />
+          <rect id="tape-r" x="485" y="170" width="165" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4.5" />
+          <line x1="475" y1="125" x2="475" y2="305" stroke="#D9381E" stroke-width="9" stroke-dasharray="10 8" stroke-linecap="round" />
+          <text x="475" y="345" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">CUT BY ROOMS</text>
+        </g>
+
+        <!-- Beat 12: Room 1 Temp Folder -->
+        <g id="b4-folder" opacity="0" visibility="hidden">
+          <rect x="330" y="105" width="320" height="240" rx="16" fill="#F0FDFA" stroke="#0F766E" stroke-width="5.5" />
+          <rect x="330" y="75" width="145" height="42" rx="10" fill="#0F766E" />
+          <text x="402" y="104" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">ROOM 1</text>
+          <text x="490" y="182" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">SOFA · LAMP</text>
+          <text x="490" y="242" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="34" font-weight="900">+ WATER</text>
+        </g>
+
+        <!-- Beat 13: Not Forgetfulness -> Doorframe -->
+        <g id="b4-switch-cue" opacity="0" visibility="hidden">
+          <rect x="325" y="120" width="320" height="90" rx="14" fill="#FEF2F2" stroke="#D9381E" stroke-width="5" />
+          <text x="485" y="176" text-anchor="middle" fill="#D9381E" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">FORGETFUL ✕</text>
+          <rect x="325" y="245" width="320" height="95" rx="14" fill="#111111" />
+          <text x="485" y="303" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">DOORFRAME -&gt;</text>
+        </g>
+
+        <!-- Beat 14 & 15: Doorframe Reset Breaker -> Clean Next Room -->
+        <g id="b4-breaker" opacity="0" visibility="hidden">
+          <rect x="440" y="65" width="24" height="378" rx="6" fill="#D9381E" />
+          <rect id="reset-badge" x="340" y="145" width="230" height="92" rx="14" fill="#D9381E" stroke="#111111" stroke-width="4" />
+          <text x="455" y="202" text-anchor="middle" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="30" font-weight="900">AUTO RESET</text>
+          <g id="next-room-badge" opacity="0">
+            <rect x="340" y="265" width="260" height="92" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="5" />
+            <text x="470" y="322" text-anchor="middle" fill="#0F766E" font-family="JetBrains Mono, monospace" font-size="28" font-weight="900">NEXT ROOM ✓</text>
+          </g>
+        </g>
+
+        <g id="b4-mascot"></g>
+
+        <g transform="translate(50, 512)">
+          <rect x="0" y="0" width="640" height="86" rx="16" fill="#111111" />
+          <text id="b4-p1" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">NOT ONE SMOOTH VIDEO</text>
+          <text id="b4-p2" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">TEMP ROOM FOLDERS</text>
+          <text id="b4-p3" x="320" y="54" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">NOT FORGETFULNESS</text>
+          <text id="b4-p4" x="320" y="54" text-anchor="middle" fill="#FF5A36" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">DOORFRAME = SYSTEM RESET</text>
+          <text id="b4-p5" x="320" y="54" text-anchor="middle" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" opacity="0">CLEARS SPACE FOR NEXT ROOM</text>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const mascotLayer = document.getElementById("b4-mascot");
+      const rig = window.WiredBiasMascot.create(mascotLayer, { x: 175, y: 444, scale: 1.12, initialMood: "huh" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b4"] = tl;
+
+      tl.eventCallback("onUpdate", () => rig.applyBoilAt(tl.time()));
+      rig.scheduleMoods(tl, [[0, "huh"], [2.3, "curious"], [4.7, "angry"], [7.1, "omg"], [9.5, "curious"]]);
+
+      // Beat 11 (0.0-2.3s): Tape splits apart
+      rig.setPoseImmediate("huh");
+      tl.to("#tape-l", { x: -16, duration: 0.55, ease: "power2.out" }, 0.45);
+      tl.to("#tape-r", { x: 16, duration: 0.55, ease: "power2.out" }, 0.45);
+
+      // Beat 12 (2.3-4.7s): Temp Room Folders
+      tl.set("#b4-tape", { autoAlpha: 0 }, 2.28);
+      tl.fromTo("#b4-folder", { autoAlpha: 0, scale: 0.8, svgOrigin: "490 225" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)" }, 2.3);
+      rig.poseTo(tl, "idle", 2.3, 0.25);
+      tl.set("#b4-p1", { opacity: 0 }, 2.3);
+      tl.set("#b4-p2", { opacity: 1 }, 2.3);
+
+      // Beat 13 (4.7-7.1s): Not Forgetfulness -> Doorframe
+      tl.set("#b4-folder", { autoAlpha: 0 }, 4.68);
+      tl.set("#b4-switch-cue", { autoAlpha: 1 }, 4.7);
+      rig.poseTo(tl, "tap", 4.7, 0.25);
+      tl.set("#b4-p2", { opacity: 0 }, 4.7);
+      tl.set("#b4-p3", { opacity: 1 }, 4.7);
+
+      // Beat 14 (7.1-9.5s): Mascot walks through Doorframe Reset
+      tl.set("#b4-switch-cue", { autoAlpha: 0 }, 7.08);
+      tl.set("#b4-breaker", { autoAlpha: 1 }, 7.1);
+      tl.to(rig.anchor, { x: 455, duration: 1.8, ease: "power1.inOut" }, 7.15);
+      ["walkA", "walkB", "walkA", "omg"].forEach((p, idx) => {
+        rig.poseTo(tl, p, 7.15 + idx * 0.48, 0.42, "sine.inOut");
+      });
+      tl.set("#b4-p3", { opacity: 0 }, 7.1);
+      tl.set("#b4-p4", { opacity: 1 }, 7.1);
+
+      // Beat 15 (9.5-11.8s): Clears space for next room
+      tl.set("#reset-badge", { autoAlpha: 0 }, 9.48);
+      tl.to("#next-room-badge", { opacity: 1, duration: 0.3 }, 9.5);
+      rig.poseTo(tl, "idle", 9.5, 0.25);
+      tl.set("#b4-p4", { opacity: 0 }, 9.5);
+      tl.set("#b4-p5", { opacity: 1 }, 9.5);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>

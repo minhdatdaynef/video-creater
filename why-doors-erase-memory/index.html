@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait" data-fps="24">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; font-family: "Montserrat", sans-serif; color: #111111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FAF9F6; }
+      .scene-slot { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.2" data-width="1080" data-height="1920" data-fps="24">
+      <div id="scene-b1" class="clip scene-slot" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="0" data-duration="5.5" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b2" class="clip scene-slot" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="5.5" data-duration="5.9" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b3" class="clip scene-slot" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="11.4" data-duration="6.7" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b4" class="clip scene-slot" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="18.1" data-duration="11.8" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b5" class="clip scene-slot" data-composition-id="b5" data-composition-src="compositions/b5.html" data-start="29.9" data-duration="13.4" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-b6" class="clip scene-slot" data-composition-id="b6" data-composition-src="compositions/b6.html" data-start="43.3" data-duration="8.9" data-track-index="0" data-track-kind="graphics"></div>
+
+      <!-- Voiceover Clips (en-US-AndrewNeural --rate=+6%, trailing silence <= 0.15s) -->
+      <audio id="vo-b1" class="clip" src="assets/vo/b1.mp3" data-start="0.05" data-duration="5.184" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b2" class="clip" src="assets/vo/b2.mp3" data-start="5.55" data-duration="5.448" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b3" class="clip" src="assets/vo/b3.mp3" data-start="11.45" data-duration="6.288" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b4" class="clip" src="assets/vo/b4.mp3" data-start="18.15" data-duration="11.328" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b5" class="clip" src="assets/vo/b5.mp3" data-start="29.95" data-duration="12.984" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-b6" class="clip" src="assets/vo/b6.mp3" data-start="43.52" data-duration="8.544" data-volume="1" data-track-index="1"></audio>
+
+      <!-- Action SFX + Subtle Pulse BGM -->
+      <audio id="sfx-pop-1" class="clip" src="assets/sfx/pop.wav" data-start="5.50" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-pop-2" class="clip" src="assets/sfx/pop.wav" data-start="11.40" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-pop-3" class="clip" src="assets/sfx/pop.wav" data-start="18.10" data-duration="0.05" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sfx-snap-1" class="clip" src="assets/sfx/snap.wav" data-start="25.25" data-duration="0.18" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.wav" data-start="29.90" data-duration="0.25" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-smash-1" class="clip" src="assets/sfx/smash.wav" data-start="43.95" data-duration="0.45" data-volume="0.75" data-track-index="2"></audio>
+      <audio id="bgm-bed" class="clip" src="assets/sfx/bed.wav" data-start="0" data-duration="52.2" data-volume="0.30" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

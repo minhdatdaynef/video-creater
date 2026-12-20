@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../lib/wiredbias-rig-pro.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0E17; font-family: "Montserrat", sans-serif; color: #FAF9F6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B0E17; perspective: 1400px; }
+
+      #camera-world {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .bg-layer {
+        position: absolute;
+        inset: -40px;
+        width: 1160px;
+        height: 2000px;
+        background-size: cover;
+        background-position: center;
+        will-change: transform, opacity;
+      }
+      #env-kitchen { background-image: url("../assets/bg/kitchen.jpg"); opacity: 1; }
+      #env-corridor { background-image: url("../assets/bg/corridor.jpg"); opacity: 0; visibility: hidden; transform-origin: 540px 760px; }
+      #env-vault { background-image: url("../assets/bg/vault.jpg"); opacity: 0; visibility: hidden; }
+
+      #fridge-light-cone {
+        position: absolute;
+        left: 160px;
+        top: 660px;
+        width: 650px;
+        height: 860px;
+        background: radial-gradient(ellipse at 72% 45%, rgba(254, 240, 138, 0.34), rgba(251, 191, 36, 0.08) 55%, rgba(251, 191, 36, 0) 78%);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+      #vault-pulse {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, rgba(45, 212, 191, 0.14), rgba(217, 56, 30, 0.08) 45%, rgba(11, 14, 23, 0) 75%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0) 56%, rgba(11, 14, 23, 0.42) 100%);
+        pointer-events: none;
+      }
+
+      #actor-stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      /* Shorts Safe-Zone Editorial HUD Layer (y=288..1238, left=110, width=780) */
+      .hud-wrap {
+        position: absolute;
+        left: 110px;
+        width: 780px;
+        pointer-events: none;
+      }
+
+      #header-zone { top: 288px; height: 200px; }
+      .hdr-card {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.90);
+        border: 3px solid rgba(248, 250, 252, 0.18);
+        border-radius: 24px;
+        padding: 26px 34px;
+        box-shadow: 0 22px 46px rgba(2, 6, 23, 0.34);
+      }
+      .hidden { opacity: 0; visibility: hidden; }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #2DD4BF;
+        margin-bottom: 10px;
+      }
+      .kicker-hot { color: #FF6B4A; }
+      .headline {
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: #FAF9F6;
+      }
+      .hl-hot { color: #FF6B4A; }
+      .hl-teal { color: #2DD4BF; }
+
+      /* Middle Panels strictly <= 240px tall inside y=492..736 so Mascot head (y>=848) NEVER overlaps */
+      #mid-zone { top: 492px; height: 248px; perspective: 1100px; }
+      .mid-panel { position: absolute; left: 0; right: 0; top: 0; opacity: 0; visibility: hidden; transform-style: preserve-3d; }
+
+      .dark-card {
+        background: rgba(15, 23, 42, 0.93);
+        border: 3px solid rgba(255, 255, 255, 0.22);
+        border-radius: 24px;
+        padding: 20px 28px;
+        box-shadow: 0 22px 44px rgba(2, 6, 23, 0.40);
+      }
+      .mono-lg { font-family: "JetBrains Mono", monospace; font-size: 38px; font-weight: 800; color: #FAF9F6; }
+      .mono-sm { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #93C5FD; margin-bottom: 8px; }
+
+      /* B1 */
+      #p-b1-q { top: 20px; display: flex; justify-content: center; opacity: 1; visibility: visible; }
+      .glass-chip {
+        background: rgba(15, 23, 42, 0.92);
+        border: 4px solid #FF6B4A;
+        border-radius: 999px;
+        padding: 16px 46px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 44px;
+        font-weight: 800;
+        color: #FF6B4A;
+        box-shadow: 0 18px 38px rgba(15, 23, 42, 0.34);
+      }
+      #p-b1-slots { top: 22px; display: flex; gap: 22px; justify-content: center; }
+      .empty-slot { width: 148px; height: 102px; border-radius: 18px; background: rgba(15, 23, 42, 0.85); border: 4px dashed #FF6B4A; }
+      #p-b1-water { top: 10px; border-color: #2DD4BF; text-align: center; }
+
+      /* B2 */
+      #p-b2-retrace { top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .room-badge { padding: 14px 22px; border-radius: 14px; background: #1E293B; border: 3px solid #2DD4BF; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #2DD4BF; }
+      .room-badge-hot { border-color: #FF6B4A; color: #FF6B4A; }
+      #p-b2-steps { top: 10px; text-align: center; border-color: #60A5FA; }
+
+      /* B3 */
+      #p-b3-interrupt { top: 10px; display: flex; gap: 22px; }
+      .cross-box { flex: 1; background: rgba(15, 23, 42, 0.92); border: 3px solid #FF6B4A; border-radius: 20px; padding: 26px 16px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 800; color: #93C5FD; text-decoration: line-through; text-decoration-color: #FF6B4A; text-decoration-thickness: 5px; }
+      #p-b3-proof { top: 0px; padding: 14px 24px; }
+      .proof-grid { display: flex; gap: 22px; align-items: flex-end; height: 174px; }
+      .proof-col { flex: 1; background: rgba(30, 41, 59, 0.90); border: 2px solid rgba(148, 163, 184, 0.28); border-radius: 18px; padding: 12px; height: 170px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+      .proof-title-teal { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #2DD4BF; }
+      .proof-title-hot { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #FF6B4A; }
+      .proof-sub { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: #FAF9F6; }
+      .bar-track { width: 100%; height: 60px; display: flex; align-items: flex-end; justify-content: center; }
+      .bar-teal { width: 124px; height: 24px; border-radius: 10px; background: linear-gradient(180deg, #2DD4BF, #0F766E); }
+      .bar-hot { width: 124px; height: 56px; border-radius: 10px; background: linear-gradient(180deg, #FF6B4A, #B91C1C); transform-origin: bottom center; }
+
+      /* B4 */
+      #p-b4-tape { top: 12px; text-align: center; }
+      .tape-split { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 10px; }
+      .tape-piece { padding: 14px 28px; border-radius: 14px; background: #1E293B; border: 3px solid #93C5FD; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #FAF9F6; }
+      #p-b4-folders { top: 10px; border-color: #2DD4BF; text-align: center; }
+      #p-b4-reset { top: 10px; border-color: #FF6B4A; text-align: center; }
+
+      /* B5 (Dark Vault) */
+      #p-b5-lock { top: 14px; border-color: #FF6B4A; text-align: center; }
+      #p-b5-tabs { top: 4px; }
+      .tab-row {
+        width: 100%;
+        height: 62px;
+        border-radius: 16px;
+        padding: 0 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      #vt-1 { background: #0F2933; border: 3px solid #2DD4BF; color: #FAF9F6; }
+      #vt-laser { width: 100%; height: 6px; border-radius: 99px; background: #FF6B4A; box-shadow: 0 0 22px #FF6B4A; margin-bottom: 10px; opacity: 0; visibility: hidden; }
+      #vt-2 { background: #111827; border: 3px solid #2DD4BF; color: #2DD4BF; opacity: 0; visibility: hidden; }
+      #vt-3 { background: #D9381E; border: 3px solid #FAF9F6; color: #FAF9F6; margin-bottom: 0; opacity: 0; visibility: hidden; }
+      #p-b5-stamp { top: 18px; background: #D9381E; border: 4px solid #FAF9F6; text-align: center; }
+
+      /* B6 */
+      #p-b6-reset { top: 4px; padding: 16px 28px; background: #7F1D1D; border-color: #FF6B4A; text-align: center; }
+      #p-b6-cue { top: 2px; padding: 16px 28px; border-color: #2DD4BF; text-align: center; }
+      #p-b6-loop { top: 4px; padding: 16px 28px; border-color: #FF6B4A; text-align: center; }
+
+      /* Bottom Safe-Zone Pill (y=1168..1238) */
+      #pill-zone { top: 1168px; height: 70px; }
+      .bottom-pill {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.94);
+        border: 3px solid rgba(248, 250, 252, 0.22);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #FF6B4A;
+        box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42);
+      }
+      .pill-teal { color: #2DD4BF; border-color: rgba(45, 212, 191, 0.45); }
+      .pill-blue { color: #93C5FD; border-color: rgba(147, 197, 253, 0.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="master" data-duration="50.7">
+      <div id="camera-world">
+        <div id="env-kitchen" class="bg-layer"></div>
+        <div id="fridge-light-cone"></div>
+        <div id="env-corridor" class="bg-layer"></div>
+        <div id="env-vault" class="bg-layer"></div>
+        <div id="vault-pulse"></div>
+      </div>
+
+      <div id="vignette"></div>
+
+      <svg id="actor-stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <g id="mascot-layer"></g>
+      </svg>
+
+      <!-- Top Header Cards -->
+      <div id="header-zone" class="hud-wrap">
+        <div id="hdr-1" class="hdr-card">
+          <div class="kicker kicker-hot">01 · BRAIN WIPE</div>
+          <div class="headline">ZERO CLUE WHY <span class="hl-hot">YOU'RE IN HERE.</span></div>
+        </div>
+        <div id="hdr-2" class="hdr-card hidden">
+          <div class="kicker">02 · FALSE FIX</div>
+          <div class="headline">STEP BACK? <span class="hl-hot">STILL GONE.</span></div>
+        </div>
+        <div id="hdr-3" class="hdr-card hidden">
+          <div class="kicker">03 · THE PROOF</div>
+          <div class="headline">ONE DOOR = <span class="hl-hot">2–3X ERRORS.</span></div>
+        </div>
+        <div id="hdr-4" class="hdr-card hidden">
+          <div class="kicker">04 · SYSTEM RESET</div>
+          <div class="headline">NOT FORGETFUL. <span class="hl-teal">RESET.</span></div>
+        </div>
+        <div id="hdr-5" class="hdr-card hidden">
+          <div class="kicker kicker-hot">05 · EVENT BOUNDARY</div>
+          <div class="headline">WALK BACK <span class="hl-hot">FAILS.</span></div>
+        </div>
+        <div id="hdr-6" class="hdr-card hidden">
+          <div class="kicker">06 · BEAT THE RESET</div>
+          <div class="headline">SAY IT ALOUD <span class="hl-teal">FIRST.</span></div>
+        </div>
+      </div>
+
+      <!-- Middle 3D Holographic UI Panels (all strictly <= 240px height inside y=492..736) -->
+      <div id="mid-zone" class="hud-wrap">
+        <div id="p-b1-q" class="mid-panel"><div class="glass-chip">[ ? ]</div></div>
+        <div id="p-b1-slots" class="mid-panel">
+          <div class="empty-slot"></div><div class="empty-slot"></div><div class="empty-slot"></div>
+        </div>
+        <div id="p-b1-water" class="mid-panel dark-card">
+          <div class="mono-sm">00:05 AGO MEMORY</div>
+          <div class="mono-lg hl-teal">WATER ✓</div>
+        </div>
+
+        <div id="p-b2-retrace" class="mid-panel dark-card">
+          <div class="room-badge">START ROOM</div>
+          <div class="mono-lg hl-hot">← RETRACE</div>
+          <div class="room-badge room-badge-hot">STILL [ ? ]</div>
+        </div>
+        <div id="p-b2-steps" class="mid-panel dark-card">
+          <div class="mono-sm">SAME 5 STEPS BACK</div>
+          <div class="mono-lg hl-hot">STILL LOCKED</div>
+        </div>
+
+        <div id="p-b3-interrupt" class="mid-panel">
+          <div class="cross-box">TIME</div>
+          <div class="cross-box">DISTANCE</div>
+        </div>
+        <div id="p-b3-proof" class="mid-panel dark-card">
+          <div class="proof-grid">
+            <div class="proof-col">
+              <div class="proof-title-teal">0 DOORS</div>
+              <div class="bar-track"><div class="bar-teal"></div></div>
+              <div class="proof-sub">HOLDS</div>
+            </div>
+            <div class="proof-col">
+              <div class="proof-title-hot">1 DOOR</div>
+              <div class="bar-track"><div id="proof-bar-hot" class="bar-hot"></div></div>
+              <div class="proof-sub">2–3X SPIKE</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="p-b4-tape" class="mid-panel dark-card">
+          <div class="mono-sm">MEMORY IS NOT ONE VIDEO</div>
+          <div class="tape-split">
+            <div class="tape-piece">ROOM 1</div>
+            <div class="mono-lg hl-hot">|</div>
+            <div class="tape-piece">ROOM 2</div>
+          </div>
+        </div>
+        <div id="p-b4-folders" class="mid-panel dark-card">
+          <div class="mono-sm">SAVED IN CHUNKS</div>
+          <div class="mono-lg hl-teal">TEMP ROOM FOLDERS</div>
+        </div>
+        <div id="p-b4-reset" class="mid-panel dark-card">
+          <div class="mono-sm">DOORFRAME = SWITCH</div>
+          <div class="mono-lg hl-hot">CLEARS FOR NEXT ROOM</div>
+        </div>
+
+        <div id="p-b5-lock" class="mid-panel dark-card">
+          <div class="mono-sm">ROOM 1 FOLDER</div>
+          <div class="mono-lg hl-hot">LOCKED SHUT</div>
+        </div>
+        <div id="p-b5-tabs" class="mid-panel">
+          <div id="vt-1" class="tab-row"><span>TAB 1 · WATER</span><span class="hl-teal">CLOSED</span></div>
+          <div id="vt-laser"></div>
+          <div id="vt-2" class="tab-row"><span>TAB 2 · BOUNDARY #2</span><span>NEW</span></div>
+          <div id="vt-3" class="tab-row"><span>TAB 3 · [ BLANK ]</span><span>RESET</span></div>
+        </div>
+        <div id="p-b5-stamp" class="mid-panel dark-card">
+          <div class="mono-sm" style="color:#FAF9F6;">CONFIRMED MECHANISM</div>
+          <div class="mono-lg">THE DOORWAY EFFECT</div>
+        </div>
+
+        <div id="p-b6-reset" class="mid-panel dark-card">
+          <div class="mono-sm" style="color:#FCA5A5;">BREAK THE AUTO-WIPE</div>
+          <div class="mono-lg">RESET INTERRUPTED!</div>
+        </div>
+        <div id="p-b6-cue" class="mid-panel dark-card">
+          <div class="mono-sm hl-teal">ANCHOR LOCKED BEFORE CROSSING</div>
+          <div class="mono-lg">"NEED WATER" ✓</div>
+        </div>
+        <div id="p-b6-loop" class="mid-panel dark-card">
+          <div class="mono-sm hl-hot">EMPTY-HANDED · ZERO ANCHOR</div>
+          <div class="mono-lg">ONE SECOND LATER →</div>
+        </div>
+      </div>
+
+      <!-- Bottom Shorts Safe-Zone Pills -->
+      <div id="pill-zone" class="hud-wrap">
+        <div id="pill-1a" class="bottom-pill">KITCHEN · MEMORY: 0 CLUE</div>
+        <div id="pill-1b" class="bottom-pill pill-blue hidden">00:05 AGO: WATER · WHAT ERASED IT?</div>
+
+        <div id="pill-2a" class="bottom-pill hidden">RETRACE YOUR STEPS? → STILL GONE</div>
+        <div id="pill-2b" class="bottom-pill pill-blue hidden">HOW DID 5 STEPS WIPE IT?</div>
+
+        <div id="pill-3a" class="bottom-pill pill-blue hidden">NOT TIME · NOT DISTANCE</div>
+        <div id="pill-3b" class="bottom-pill hidden">SAME PATH · 1 DOOR: 2–3X ERRORS</div>
+
+        <div id="pill-4a" class="bottom-pill hidden">NOT ONE SMOOTH VIDEO</div>
+        <div id="pill-4b" class="bottom-pill pill-teal hidden">TEMP ROOM FOLDERS</div>
+        <div id="pill-4c" class="bottom-pill hidden">DOORFRAME = SYSTEM RESET</div>
+        <div id="pill-4d" class="bottom-pill pill-teal hidden">CLEARS SPACE FOR NEXT ROOM</div>
+
+        <div id="pill-5a" class="bottom-pill hidden">WALK BACK NEVER REOPENS</div>
+        <div id="pill-5b" class="bottom-pill pill-blue hidden">EVENT BOUNDARY CLOSES TABS</div>
+        <div id="pill-5c" class="bottom-pill hidden">STEP BACK = 2ND BOUNDARY</div>
+        <div id="pill-5d" class="bottom-pill hidden">BURIED UNDER 3RD BLANK TAB</div>
+
+        <div id="pill-6a" class="bottom-pill pill-teal hidden">SAY WHAT YOU NEED ALOUD</div>
+        <div id="pill-6b" class="bottom-pill pill-teal hidden">OR HOLD A CUE CROSSING</div>
+        <div id="pill-6c" class="bottom-pill hidden">EMPTY-HANDED · ONE SECOND LATER →</div>
+      </div>
+    </div>
+
+    <script>
+      const mascotLayer = document.getElementById("mascot-layer");
+      // Keep rig.anchor scale: 1.72 constant across entire 50.7s timeline so svgOrigin NEVER shifts y!
+      const rig = window.WiredBiasPro.create(mascotLayer, { x: 390, y: 1154, scale: 1.72, dark: false, initialMood: "huh" });
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["master"] = tl;
+      tl.set(rig.anchor, { x: 390, y: 1154, scale: 1.72, svgOrigin: "0 0" }, 0);
+
+      // Deterministic dark skin + micro-boil even on arbitrary random seeks
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        rig.applyBoilAt(t);
+        rig.setDark(t >= 28.85 && t < 42.00);
+      });
+
+      rig.scheduleMoods(tl, [
+        [0.00, "huh"],
+        [1.80, "panic"],
+        [3.15, "happy"],
+        [4.45, "omg"],
+        [5.30, "curious"],
+        [8.15, "huh"],
+        [10.90, "angry"],
+        [14.80, "omg"],
+        [17.35, "curious"],
+        [24.45, "panic"],
+        [28.85, "oops"],
+        [31.70, "panic"],
+        [34.30, "huh"],
+        [36.90, "panic"],
+        [39.35, "omg"],
+        [42.00, "angry"],
+        [44.20, "yay"],
+        [46.85, "huh"]
+      ]);
+
+      function swapGroup(hideSel, showSel, atT) {
+        tl.set(hideSel, { autoAlpha: 0 }, atT);
+        tl.set(showSel, { autoAlpha: 1 }, atT);
+      }
+
+      // ================================================================
+      // BEAT 1 (0.00 - 5.30s): Kitchen Fridge Hook
+      // ================================================================
+      rig.setPoseImmediate("huh");
+      tl.to("#env-kitchen", { scale: 1.07, duration: 5.0, ease: "sine.inOut" }, 0);
+      tl.to("#fridge-light-cone", { opacity: 1, scale: 1.08, duration: 2.4, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0);
+
+      // 1.75s: Empty dashed memory slots
+      tl.set("#p-b1-q", { autoAlpha: 0 }, 1.75);
+      tl.fromTo("#p-b1-slots", { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(1.4)" }, 1.78);
+      rig.poseTo(tl, "panic", 1.80, 0.22);
+
+      // 3.05s: 00:05 AGO WATER -> then glitch shock
+      tl.set("#p-b1-slots", { autoAlpha: 0 }, 3.00);
+      tl.fromTo("#p-b1-water", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.5)" }, 3.04);
+      swapGroup("#pill-1a", "#pill-1b", 2.65);
+      rig.poseTo(tl, "present", 3.15, 0.24);
+      rig.poseTo(tl, "omg", 4.45, 0.22, "back.out(1.5)");
+
+      // ================================================================
+      // BEAT 2 (5.30 - 10.90s): Retrace Steps Back -> Still Gone
+      // ================================================================
+      swapGroup("#hdr-1", "#hdr-2", 5.30);
+      swapGroup("#pill-1b", "#pill-2a", 5.30);
+      tl.set("#p-b1-water", { autoAlpha: 0 }, 5.28);
+
+      // Camera swipe Kitchen -> Corridor
+      tl.to("#env-kitchen", { x: -120, opacity: 0, duration: 0.36, ease: "power2.inOut" }, 5.15);
+      tl.set("#fridge-light-cone", { autoAlpha: 0 }, 5.32);
+      tl.fromTo("#env-corridor", { autoAlpha: 0, x: 90, scale: 1.06 }, { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.42, ease: "power3.out" }, 5.20);
+
+      tl.fromTo("#p-b2-retrace", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.30 }, 5.35);
+      tl.set(rig.anchor, { x: 650, y: 1152 }, 5.30);
+      rig.addWalkCycle(tl, 5.40, 8.05, 0.26);
+      tl.to(rig.anchor, { x: 320, y: 1148, duration: 2.65, ease: "sine.inOut" }, 5.40);
+
+      // 8.10s: 5 Steps -> STILL LOCKED
+      tl.set("#p-b2-retrace", { autoAlpha: 0 }, 8.08);
+      tl.fromTo("#p-b2-steps", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.30, ease: "back.out(1.4)" }, 8.12);
+      swapGroup("#pill-2a", "#pill-2b", 8.05);
+      rig.poseTo(tl, "shrug", 8.15, 0.25);
+
+      // ================================================================
+      // BEAT 3 (10.90 - 17.35s): Interrupt & Scientific Proof
+      // ================================================================
+      swapGroup("#hdr-2", "#hdr-3", 10.90);
+      swapGroup("#pill-2b", "#pill-3a", 10.90);
+      tl.set("#p-b2-steps", { autoAlpha: 0 }, 10.88);
+      tl.to("#env-corridor", { scale: 1.05, duration: 6.4, ease: "sine.inOut" }, 10.90);
+
+      tl.fromTo("#p-b3-interrupt", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 10.94);
+      rig.poseTo(tl, "angry", 10.95, 0.24);
+
+      // 13.10s: Proof HUD (0 DOORS vs 1 DOOR: 2-3X)
+      tl.set("#p-b3-interrupt", { autoAlpha: 0 }, 13.08);
+      tl.fromTo("#p-b3-proof", { autoAlpha: 0, rotationX: 18, y: 22 }, { autoAlpha: 1, rotationX: 4, y: 0, duration: 0.40, ease: "power3.out" }, 13.12);
+      tl.fromTo("#proof-bar-hot", { scaleY: 0.28 }, { scaleY: 1, duration: 0.45, ease: "back.out(1.6)" }, 15.20);
+      swapGroup("#pill-3a", "#pill-3b", 13.30);
+      rig.poseTo(tl, "panic", 14.80, 0.24);
+
+      // ================================================================
+      // BEAT 4 (17.35 - 28.85s): System Reset & Approach Red Doorway
+      // ================================================================
+      swapGroup("#hdr-3", "#hdr-4", 17.35);
+      swapGroup("#pill-3b", "#pill-4a", 17.35);
+      tl.set("#p-b3-proof", { autoAlpha: 0 }, 17.33);
+
+      // 17.40s: Not One Smooth Video
+      tl.fromTo("#p-b4-tape", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.30 }, 17.40);
+      rig.poseTo(tl, "idle", 17.40, 0.25);
+
+      // 20.15s: Temp Room Folders
+      tl.set("#p-b4-tape", { autoAlpha: 0 }, 20.10);
+      tl.fromTo("#p-b4-folders", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.30 }, 20.14);
+      swapGroup("#pill-4a", "#pill-4b", 20.30);
+      rig.poseTo(tl, "present", 20.20, 0.25);
+
+      // 23.00s: Mascot walks toward red doorway as Doorframe = System Reset
+      tl.set("#p-b4-folders", { autoAlpha: 0 }, 22.98);
+      tl.fromTo("#p-b4-reset", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.30, ease: "back.out(1.4)" }, 23.02);
+      swapGroup("#pill-4b", "#pill-4c", 23.30);
+      swapGroup("#pill-4c", "#pill-4d", 26.20);
+
+      rig.addWalkCycle(tl, 23.20, 28.40, 0.26);
+      tl.to(rig.anchor, { x: 540, y: 1134, duration: 5.20, ease: "sine.inOut" }, 23.20);
+      rig.poseTo(tl, "panic", 28.45, 0.22);
+
+      // ================================================================
+      // BEAT 5 (28.85 - 42.00s): HERO DOORWAY FLY-THROUGH -> DARK VAULT CLIMAX
+      // ================================================================
+      tl.set("#p-b4-reset", { autoAlpha: 0 }, 28.45);
+      tl.to("#env-corridor", { scale: 6.4, transformOrigin: "540px 760px", duration: 0.80, ease: "power3.in" }, 28.45);
+      tl.to("#env-corridor", { autoAlpha: 0, duration: 0.30 }, 28.95);
+      tl.fromTo("#env-vault", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1.03, duration: 0.65, ease: "power2.out" }, 28.75);
+      tl.fromTo("#vault-pulse", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 28.85);
+
+      swapGroup("#hdr-4", "#hdr-5", 28.85);
+      swapGroup("#pill-4d", "#pill-5a", 28.85);
+      tl.set(rig.anchor, { x: 540, y: 1152 }, 28.85);
+      rig.poseTo(tl, "oops", 28.90, 0.25, "back.out(1.4)");
+
+      // 29.00s: Room 1 Locked
+      tl.fromTo("#p-b5-lock", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.30 }, 29.00);
+
+      // 31.65s: Tabs Stack + Boundaries
+      tl.set("#p-b5-lock", { autoAlpha: 0 }, 31.62);
+      tl.fromTo("#p-b5-tabs", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.30 }, 31.66);
+      swapGroup("#pill-5a", "#pill-5b", 31.85);
+      rig.poseTo(tl, "panic", 31.70, 0.22);
+
+      // 34.15s: Laser closes Tab 1 + Tab 2 appears
+      tl.fromTo("#vt-laser", { autoAlpha: 0, scaleX: 0.1 }, { autoAlpha: 1, scaleX: 1, duration: 0.20, ease: "power4.out" }, 34.15);
+      tl.to("#vt-1", { opacity: 0.38, duration: 0.35 }, 34.20);
+      tl.fromTo("#vt-2", { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.30, ease: "power2.out" }, 34.50);
+      swapGroup("#pill-5b", "#pill-5c", 34.85);
+
+      // 36.90s: Tab 3 Blank buries it
+      tl.fromTo("#vt-3", { autoAlpha: 0, y: -22 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "back.out(1.4)" }, 36.90);
+      swapGroup("#pill-5c", "#pill-5d", 37.85);
+      rig.poseTo(tl, "panic", 36.90, 0.24);
+
+      // 39.35s: Stamp THE DOORWAY EFFECT
+      tl.set("#p-b5-tabs", { autoAlpha: 0 }, 39.32);
+      tl.fromTo("#p-b5-stamp", { autoAlpha: 0, scale: 0.78 }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "back.out(1.5)" }, 39.36);
+      rig.poseTo(tl, "omg", 39.38, 0.24);
+
+      // ================================================================
+      // BEAT 6 (42.00 - 50.70s): Smash Reset + Anchor Cue + Causal Loop
+      // ================================================================
+      tl.set("#p-b5-stamp", { autoAlpha: 0 }, 41.98);
+      tl.set("#vault-pulse", { autoAlpha: 0 }, 41.98);
+      tl.to("#env-vault", { autoAlpha: 0, duration: 0.35 }, 41.85);
+      tl.set("#env-kitchen", { x: 0, scale: 1.04 }, 41.95);
+      tl.to("#env-kitchen", { opacity: 1, scale: 1.0, duration: 0.45, ease: "power2.out", immediateRender: false }, 41.95);
+      tl.set("#fridge-light-cone", { autoAlpha: 1, opacity: 1 }, 41.98);
+
+      swapGroup("#hdr-5", "#hdr-6", 42.00);
+      swapGroup("#pill-5d", "#pill-6a", 42.00);
+
+      // 42.05s: Windup & Smash RESET card
+      tl.set(rig.anchor, { x: 250, y: 1154 }, 42.00);
+      tl.fromTo("#p-b6-reset", { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.26 }, 42.05);
+      rig.poseTo(tl, "panic", 42.05, 0.20);
+      rig.poseTo(tl, "oops", 42.65, 0.22, "back.out(1.5)");
+
+      // 44.30s: Anchor Locked "NEED WATER" ✓
+      tl.set("#p-b6-reset", { autoAlpha: 0 }, 44.28);
+      tl.fromTo("#p-b6-cue", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.30, ease: "back.out(1.5)" }, 44.32);
+      swapGroup("#pill-6a", "#pill-6b", 44.30);
+      rig.poseTo(tl, "yay", 44.32, 0.26, "back.out(1.6)");
+
+      // 46.85s: Walk empty-handed -> 48.65s: [ ? ] back into exact Frame 0 spot (x=390, y=1154, huh)
+      tl.set("#p-b6-cue", { autoAlpha: 0 }, 46.82);
+      tl.fromTo("#p-b6-loop", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.26 }, 46.86);
+      swapGroup("#pill-6b", "#pill-6c", 46.85);
+      rig.addWalkCycle(tl, 46.90, 50.10, 0.26);
+      tl.to(rig.anchor, { x: 390, y: 1154, duration: 3.20, ease: "power2.out" }, 46.90);
+
+      tl.set("#p-b6-loop", { autoAlpha: 0 }, 48.65);
+      tl.fromTo("#p-b1-q", { autoAlpha: 0, scale: 0.72 }, { autoAlpha: 1, scale: 1, duration: 0.30, ease: "back.out(1.4)", immediateRender: false }, 48.68);
+      rig.poseTo(tl, "huh", 50.15, 0.35, "power2.out");
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>
